@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 120
     env:
       PYTHONUTF8: "1"
+      TEXLIVE_PREFETCH: "0"        # parallel prefetch (aria2c) hung on this runner at the first package
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +51,7 @@ jobs:
         run: |
           choco install poppler libreoffice-fresh -y --no-progress 2>&1 | Tee-Object -Append -FilePath setup.log
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      # TeX Live from CTAN: the MiKTeX package on Chocolatey times out on this runner
+      # TeX Live from one fixed CTAN mirror: the MiKTeX package on Chocolatey times out on this runner
       - name: TeX Live
         id: texlive
         timeout-minutes: 40
@@ -59,14 +60,14 @@ jobs:
           $ErrorActionPreference = "Stop"
           try {
             "TEXLIVE: download" | Tee-Object -Append -FilePath setup.log
-            curl.exe -sSfL --retry 5 -o install-tl.zip https://mirror.ctan.org/systems/texlive/tlnet/install-tl.zip
+            curl.exe -sSfL --retry 5 -o install-tl.zip https://mirrors.mit.edu/CTAN/systems/texlive/tlnet/install-tl.zip
             "TEXLIVE: unpack" | Tee-Object -Append -FilePath setup.log
             Expand-Archive install-tl.zip -DestinationPath $env:RUNNER_TEMP\install-tl
             $installer = Get-ChildItem $env:RUNNER_TEMP\install-tl -Recurse -Filter install-tl-windows.bat | Select-Object -First 1
             @("selected_scheme scheme-basic", "TEXDIR C:/texlive", "tlpdbopt_install_docfiles 0",
               "tlpdbopt_install_srcfiles 0") | Set-Content texlive.profile -Encoding ascii
             "TEXLIVE: install $($installer.FullName)" | Tee-Object -Append -FilePath setup.log
-            & $installer.FullName -no-gui -profile texlive.profile 2>&1 | Tee-Object -Append -FilePath setup.log
+            & $installer.FullName -no-gui -profile texlive.profile -prefetch 0 -repository https://mirrors.mit.edu/CTAN/systems/texlive/tlnet 2>&1 | Tee-Object -Append -FilePath setup.log
             $bin = "C:\texlive\bin\windows"
             $bin | Out-File -Append -FilePath $env:GITHUB_PATH
             "TEXLIVE: collections" | Tee-Object -Append -FilePath setup.log
