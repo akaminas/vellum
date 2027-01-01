@@ -93,9 +93,9 @@ def panel_b(V, ax):
     ax.annotate("if every tonne\nemitted had stayed", (GY[-12], EMIT_PPM[-12]), xytext=(1985, 5.15), textcoords="data",
                 ha="center", va="bottom", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.15,
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkA=1, shrinkB=2, relpos=(0.6, 0)))
-    ax.annotate("taken up by\nocean and land", (2008, 3.0), ha="center", va="center", fontsize=V.sz["annotation"],
+    ax.annotate("taken up by\nocean and land", (2012, 3.9), ha="center", va="center", fontsize=V.sz["annotation"],
                 color=V.secondary, linespacing=1.15, zorder=4)
-    ax.annotate("what stayed\nin the air", (1966, 0.95), xytext=(1962, 2.6), textcoords="data", ha="left", va="bottom",
+    ax.annotate("what stayed\nin the air", (1966, 0.95), xytext=(1962, 3.9), textcoords="data", ha="left", va="bottom",
                 fontsize=V.sz["annotation"], color=V.ink, linespacing=1.15,
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkA=1, shrinkB=2, relpos=(0.2, 0)))
     ax.set_xlim(GY[0] - 1, GY[-1] + 1); ax.set_xticks([1960, 1980, 2000, 2020])
@@ -126,8 +126,7 @@ def panel_d(V, ax):
     ax.scatter(CUM[~recent], TEMP[~recent], s=10, color=V.rule, edgecolor="none", zorder=2)
     V.dot(ax, CUM[recent], TEMP[recent], V.tone(1), s=16, z=4, ring=0.7)
     xs = np.array([0, 2900]); ax.plot(xs, ICPT + SLOPE * xs, color=V.ink, lw=1.0, zorder=3)
-    ax.annotate(f"{1000 * SLOPE:.2f} °C per {num(1000)} Gt\nr = {R:.2f}", (2900, ICPT + SLOPE * 2900), xytext=(-2, 10),
-                textcoords="offset points", ha="right", va="bottom", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.15)
+    ax.annotate(f"{1000 * SLOPE:.2f} °C per {num(1000)} Gt\nr = {R:.2f}", (80, 1.57), ha="left", va="top", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.15)
     ax.annotate(f"{TY[-1] - 9}–{TY[-1]}", (CUM[-6], TEMP[-6]), xytext=(-30, 8), textcoords="offset points", ha="right",
                 va="bottom", fontsize=V.sz["unit_line"], color=V.ink,
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkA=1, shrinkB=3))

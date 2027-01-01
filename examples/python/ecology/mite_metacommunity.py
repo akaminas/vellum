@@ -113,8 +113,11 @@ def panel_b(V, ax):
         ax.annotate("", d, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=V.ink if sig else V.muted, lw=0.9 if sig else 0.6,
                                                          mutation_scale=7, shrinkA=0, shrinkB=0), zorder=5)
         txt = f"{lab}\nr² = {R2V[v]:.2f}" + ("" if sig else f", p = {PV[v]:.2f}")
-        if sig: text(V, ax, d[0] * 1.06, d[1] - 0.05, txt, color=V.ink, ha="right", va="top", linespacing=1.0, path_effects=halo(V))
-        else: text(V, ax, d[0] + 0.06, d[1] - 0.02, txt, color=V.muted, ha="left", va="top", linespacing=1.0, path_effects=halo(V))
+        if sig: text(V, ax, d[0] * 1.06, d[1] + 0.05, txt, color=V.ink, ha="right", va="bottom", linespacing=1.0, path_effects=halo(V))
+        else:                                                           # below the cloud of cores, joined to its arrow
+            ax.annotate(txt, d, xytext=(0.22, -0.8), textcoords="data", ha="left", va="top", fontsize=V.sz["annotation"],
+                        color=V.muted, linespacing=1.0, path_effects=halo(V),
+                        arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.4, shrinkA=1, shrinkB=2, relpos=(0, 1)))
     for f, labs in (("Topo", ("Blanket", "Hummock")),):
         for lv in labs:
             i = list(CEN["level"]).index(f + lv); c = (CEN["nmds1"][i], CEN["nmds2"][i])

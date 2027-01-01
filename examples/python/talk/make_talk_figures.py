@@ -73,9 +73,14 @@ WBAR = r"mean fitness $\bar{w}$"
 NOTE = f"illustrative simulation, seed {SEED}\n" + r"step $G\,\nabla\ln\bar{w}$" + f" with $G$ = {G}, drift sd {DRIFT}"
 
 
+def size(V, name):
+    """A slide figure, 4.8 in high: the size token's 5.2 in runs into the footer under a frame title."""
+    return V.size(name)[0], 4.8
+
+
 def draw_reveal(V, k):
     """Mean fitness against generation for the first k populations; axes and label places fixed for every step."""
-    fig, ax = plt.subplots(figsize=V.size("slide")); fig.subplots_adjust(left=0.07, right=0.72, top=0.87, bottom=0.17)
+    fig, ax = plt.subplots(figsize=size(V, "slide")); fig.subplots_adjust(left=0.07, right=0.72, top=0.87, bottom=0.17)
     ax.set_xlim(0, T); ax.set_ylim(0, 1.05); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}")
     ends = [f[-1] for f in fits]; ys = list(ends)   # label places fixed from all four; a later label steps below one it would hit
@@ -98,7 +103,7 @@ def draw_reveal(V, k):
 
 def draw_surface(V, azim):
     """The landscape as a flat-shaded surface coloured by height (lagoon), orthographic, elevation 24."""
-    fig = plt.figure(figsize=V.size("slide_half"))
+    fig = plt.figure(figsize=size(V, "slide_half"))
     ax = V.axes3d(fig, rect=(0.03, 0.05, 0.80, 0.90), azim=azim, labels=("trait $z_1$", "trait $z_2$", WBAR))
     V.surface3d(ax, Z1, Z2, W, cmap=V.cmap_gradient("lagoon"), vmin=0, vmax=WMAX)
     ax.set_xticks([-1, 0, 1]); ax.set_yticks([-1, 0, 1]); ax.set_zticks([0, 0.5, 1])
@@ -110,7 +115,7 @@ def draw_surface(V, azim):
 
 def draw_twin(V):
     """The heat-map twin: same gradient and limits, contours, the basin boundary, the four paths and the two peaks."""
-    fig, ax = plt.subplots(figsize=V.size("slide_half")); fig.subplots_adjust(left=0.13, right=0.86, top=0.90, bottom=0.14)
+    fig, ax = plt.subplots(figsize=size(V, "slide_half")); fig.subplots_adjust(left=0.13, right=0.86, top=0.90, bottom=0.14)
     im = ax.imshow(W, origin="lower", extent=[LO, HI, LO, HI], cmap=V.cmap_gradient("lagoon"), vmin=0, vmax=WMAX)
     ax.contour(Z1, Z2, W, levels=7, colors=V.surface, linewidths=0.5 * V.scale, alpha=0.8)
     ax.contour(B1, B2, basin, levels=[0.5], colors=V.ink, linewidths=V.thin, linestyles=[V.dotted])

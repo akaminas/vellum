@@ -41,7 +41,7 @@ def draw(V):
         ax.scatter(k + off / pt_per_x, v, s=26, color=V.tone(k), edgecolor=V.surface, linewidth=0.5, zorder=3)
         half = np.abs(off).max() / pt_per_x + 0.07
         ax.plot([k - half, k + half], [MED[o]] * 2, color=V.ink, lw=V.lw * 1.6, solid_capstyle="butt", zorder=4)
-        ax.text(k + half + 0.03, MED[o], f"median {MED[o]:.0f}", ha="left", va="center", fontsize=V.sz["annotation"], color=V.ink,
+        ax.text(k + half + 0.03, MED[o], f"median\n{MED[o]:.0f}", linespacing=1.1, ha="left", va="center", fontsize=V.sz["annotation"], color=V.ink,
                 path_effects=[vellum.pe.withStroke(linewidth=2.5, foreground=V.surface)], zorder=5)
     ax.set_xticks(range(3)); ax.set_xticklabels([f"{o}\n{len(MPG[o])} cars" for o in ORIGINS], color=V.ink, fontsize=V.sz["annotation"])
     ax.set_yticks([10, 20, 30, 40]); ax.grid(False, axis="x")

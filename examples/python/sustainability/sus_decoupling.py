@@ -118,7 +118,7 @@ def panel_a(V, ax):
             ha="right", va="bottom", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.2, zorder=6)
     bubbles(V, ax, [r["gdp"] for r in ROWS], [r["co2"] for r in ROWS], [r["pop"] for r in ROWS], [r["cont"] for r in ROWS])
     at = {r["c"]: r for r in ROWS}
-    for c, dx, dy, ha in (("China", 10, 6, "left"), ("India", -12, 8, "right"), ("United States", -14, 9, "right"),
+    for c, dx, dy, ha in (("China", 10, 6, "left"), ("India", -12, 8, "right"), ("United States", -16, -3, "right"),
                           ("United Kingdom", -10, -8, "right"), ("Germany", 11, -6, "left"), ("Nigeria", -10, 9, "right"),
                           ("Ethiopia", -6, 9, "right"), ("Ukraine", 8, -8, "left"), ("Romania", 9, -7, "left"),
                           ("Brazil", -11, 7, "right")):

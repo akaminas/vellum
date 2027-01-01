@@ -77,7 +77,7 @@ def draw(V):
     ax.text2D(*max(tops), f"{NAMES[2]} (mm)", transform=ax.transData, fontsize=V.sz["unit_line"], color=V.muted, ha="left", va="bottom")
     # b and c: two projections, where the overlap can be read
     axb = fig.add_axes([0.545, 0.17, 0.19, 0.52]); axc = fig.add_axes([0.785, 0.17, 0.19, 0.52])
-    for a, (i, j), claim in ((axb, (0, 1), f"b  Length and depth: {pct(ACC_B)}"), (axc, (1, 2), f"c  Depth and flipper: {pct(ACC_C)}")):
+    for a, (i, j), claim in ((axb, (0, 1), f"b  Length, depth: {pct(ACC_B)}"), (axc, (1, 2), f"c  Depth, flipper: {pct(ACC_C)}")):
         for k, s in enumerate(SPECIES):
             P = X[SP == s]; V.dot(a, P[:, i], P[:, j], V.tone(k), s=14)
         a.set_xlim(*lim[i]); a.set_ylim(*lim[j]); a.set_xlabel(f"{NAMES[i]} (mm)")

@@ -74,10 +74,10 @@ def panel_a(V, ax):
         else:
             ax.scatter(X[i], Y[i], s=s[i], color=V.tone("coral") if POL[i] else grey(V), edgecolor=V.surface, lw=0.9,
                        zorder=4 if POL[i] else 3)
-    lab = {1: ("source, site 1", (6, -4), "left", "top"), 30: ("mouth into the Saône, site 30", (2, -9), "left", "top"),
+    lab = {1: ("source, site 1", (8, 1), "left", "center"), 30: ("mouth into the Saône, site 30", (2, -9), "left", "top"),
            8: ("site 8: no fish", (8, 0), "left", "center"), 16: ("16", (7, 0), "left", "center"),
            23: ("23", (5, 6), "left", "bottom"), 24: ("24", (0, 8), "center", "bottom"), 25: ("25", (-4, 7), "right", "bottom"),
-           26: ("26", (-6, -7), "right", "top"), 22: ("22", (8, 0), "left", "center")}
+           26: ("26", (5, -8), "left", "top"), 22: ("22", (8, 0), "left", "center")}
     for k, (t, off, ha, va) in lab.items():
         i = k - 1
         ax.annotate(t, (X[i], Y[i]), xytext=off, textcoords="offset points", ha=ha, va=va, fontsize=V.sz["annotation"],
@@ -165,7 +165,6 @@ def panel_d(V, ax):
     ax.bar(x[ok], sne[ok], bottom=sim[ok], width=0.72, color=np.array(c_sne)[ok], edgecolor="none", zorder=2)
     for i in np.where(~ok)[0]:
         text(V, ax, x[i], 0.02, "×", color=V.muted, ha="center", va="bottom")
-    text(V, ax, 8, 0.45, "× site 8\nhas no fish", color=V.muted, ha="center", va="bottom", linespacing=1.0, size=V.sz["unit_line"])
     ax.annotate(f"22 → 23: {B_IN:.2f},\n{NEST_IN * 100:.0f} % of it\nnestedness: species lost,\nnot replaced", (22.5, B_IN),
                 xytext=(-8, -2), textcoords="offset points", ha="right", va="top", fontsize=V.sz["annotation"], color=V.ink,
                 linespacing=1.0, path_effects=halo(V))
@@ -174,9 +173,9 @@ def panel_d(V, ax):
     # key, direct, on the first clear bar pair
     ax.set_xlim(0.8, NS + 0.2); ax.set_ylim(0, 1.0); ax.set_yticks([0, 0.5, 1.0])
     ax.set_xticks([1, 10, 20, 23, 26, 30]); ax.set_xlabel("between neighbouring sites, source to mouth")
-    text(V, ax, 1.0, 0.97, "lower part: turnover (Simpson)\nupper part: nestedness", color=V.muted, ha="left", va="top", linespacing=1.05,
+    text(V, ax, 1.0, 0.97, "lower part: turnover (Simpson)\nupper part: nestedness\n×: next to site 8, which has no fish", color=V.muted, ha="left", va="top", linespacing=1.05,
          size=V.sz["unit_line"])
-    head(V, ax, "d", "Pollution removes species, it does not swap them", unit="Sørensen dissimilarity to the next site")
+    head(V, ax, "d", "Species are lost, not replaced", unit="Sørensen dissimilarity to the next site")
 
 
 # ---------------------------------------------------------------- e  RDA
@@ -185,23 +184,24 @@ def panel_e(V, ax):
     ax.plot(pts[:, 0], pts[:, 1], color=V.grid, lw=0.6, zorder=1)                           # sites joined in river order
     V.dot(ax, pts[~pol, 0], pts[~pol, 1], grey(V), s=14, z=3, ring=0.7)
     V.dot(ax, pts[pol, 0], pts[pol, 1], V.tone("coral"), s=22, z=4, ring=0.8)
-    for k in (1, 30):
+    for k, off in ((1, (-7, -9)), (30, (4, 3))):
         i = list(s).index(k)
-        ax.annotate(f"{k}", pts[i], xytext=(4, 3), textcoords="offset points", fontsize=V.sz["unit_line"], color=V.secondary)
+        ax.annotate(f"{k}", pts[i], xytext=off, textcoords="offset points", fontsize=V.sz["unit_line"], color=V.secondary)
     names = {"dfs": "distance\nfrom source", "oxy": "oxygen", "bdo": "oxygen\ndemand"}
     lim = np.abs(pts).max() * 1.25; L = 0.8 * lim
     for v, x0, y0 in zip(RA["variable"], RA["rda1"], RA["rda2"]):
         d = np.array([x0, y0]) * L
         ax.annotate("", d, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=V.ink, lw=0.9, mutation_scale=7,
                                                          shrinkA=0, shrinkB=0), zorder=5)
-        text(V, ax, d[0] * 1.1, d[1] * 1.1, names[v], ha="left" if d[0] > 0 else "right", va="center", color=V.ink,
-             linespacing=1.0, path_effects=halo(V))
+        up_left = d[0] < 0 < d[1]                                     # oxygen: above its tip, clear of the upstream sites
+        text(V, ax, d[0] * 1.1, d[1] * 1.1 + (0.16 * lim if up_left else -0.1 * lim if v == "dfs" else 0), names[v], ha="left" if d[0] > 0 else "right",
+             va="center", color=V.ink, linespacing=1.0, path_effects=halo(V))
     ax.axhline(0, color=V.grid, lw=0.6, zorder=0); ax.axvline(0, color=V.grid, lw=0.6, zorder=0)
     ax.set_xlim(-lim, lim); ax.set_ylim(min(pts[:, 1].min(), -lim * 0.5) * 1.15, max(pts[:, 1].max(), lim * 0.5) * 1.15)
     ax.set_aspect("equal", adjustable="datalim")
     ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
     ax.set_xlabel(f"RDA 1, {RFIT['axis1'][0] * 100:.0f} % of variation")
-    head(V, ax, "e", f"Three variables explain {RFIT['adj_r2'][0] * 100:.0f} %",
+    head(V, ax, "e", f"Three variables: {RFIT['adj_r2'][0] * 100:.0f} %",
          unit=f"RDA 2, {RFIT['axis2'][0] * 100:.0f} % · sites joined in river order")
 
 
@@ -228,17 +228,17 @@ def panel_f(V, ax):
     text(V, ax, -0.03, 0.0, pct(FR["residual"]) + "\nunexplained", color=V.muted, ha="right", va="bottom", size=V.sz["unit_line"],
          linespacing=1.0)
     ax.set_xlim(-0.45, 1.45); ax.set_ylim(-0.14, 1.12); ax.set_aspect("equal"); ax.axis("off")
-    head(V, ax, "f", "Space and habitat overlap", unit="square: all · areas: adjusted R²")
+    head(V, ax, "f", "Shared variation", unit="square: all · areas: adjusted R²")
 
 
 def draw(V):
-    fig = plt.figure(figsize=(7.2, 9.7))
+    fig = plt.figure(figsize=(7.2, 10.2))
     a = axes_in(fig, 0.30, 1.30, 2.55, 2.28)
     b1 = axes_in(fig, 3.55, 1.30, 3.50, 1.00); b2 = axes_in(fig, 3.55, 2.62, 3.50, 0.42); b3 = axes_in(fig, 3.55, 3.30, 3.50, 0.42)
-    c = axes_in(fig, 1.30, 4.62, 5.40, 2.25); cc = axes_in(fig, 6.82, 4.95, 0.07, 1.10)
-    d = axes_in(fig, 0.42, 7.72, 2.85, 1.35)
-    e = axes_in(fig, 3.55, 7.72, 1.75, 1.35)
-    f = axes_in(fig, 5.55, 7.72, 1.65, 1.10)
+    c = axes_in(fig, 1.30, 4.62, 5.40, 2.75); cc = axes_in(fig, 6.82, 4.95, 0.07, 1.10)
+    d = axes_in(fig, 0.42, 8.22, 2.85, 1.35)
+    e = axes_in(fig, 3.55, 8.22, 1.75, 1.35)
+    f = axes_in(fig, 5.55, 8.22, 1.65, 1.10)
     panel_a(V, a); panel_b(V, b1, b2, b3); panel_c(V, fig, c, cc); panel_d(V, d); panel_e(V, e); panel_f(V, f)
     V.title(fig, TITLE, SUB, footer(SOURCE, __file__), x=0.012)
     return fig
