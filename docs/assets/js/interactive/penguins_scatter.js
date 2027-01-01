@@ -2,7 +2,7 @@
 // and the within-species correlation for each species. Data: docs/data/penguins.json (Gorman, Williams and Fraser 2014),
 // the 342 birds with all four measures.
 //
-// Vellum rules on show: ringed dots in the species tones (Adelie teal, Chinstrap terracotta, Gentoo indigo: slot order,
+// Vellum rules on show: ringed dots in the species tones (Adelie jade, Chinstrap coral, Gentoo violet: slot order,
 // and a filter never repaints a survivor), fit lines in the tone, direct species labels instead of a legend, nearest-
 // point hover within 24 px, highlight one species with the rest faded to the grid colour, a claim recomputed for the
 // chosen axes, and Simpson's paradox stated and drawn (the pooled fit, dotted, in rule grey) when the pooled
@@ -12,7 +12,7 @@ import * as V from "../vellum-web.js";
 
 const NAME = "penguins_scatter";
 const SOURCE = "Gorman, Williams and Fraser (2014), PLoS ONE 9(3): e90081; Palmer Station LTER; via vega-datasets 2.8.0";
-const SPECIES = ["Adelie", "Chinstrap", "Gentoo"];        // slots 1 to 3: teal, terracotta, indigo
+const SPECIES = ["Adelie", "Chinstrap", "Gentoo"];        // slots 1 to 3: jade, coral, violet
 const MEASURES = [
   { key: "Beak Length (mm)", name: "beak length", unit: "mm", d: 1 },
   { key: "Beak Depth (mm)", name: "beak depth", unit: "mm", d: 1 },

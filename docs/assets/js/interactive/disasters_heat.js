@@ -3,7 +3,7 @@
 // without its "All natural disasters" rows.
 //
 // Vellum rules on show (1325.10, 1338.12, 1338.13): one named gradient for magnitude, applied across cells and never
-// inside one; 1.2 pt surface gaps between cells; a cell with no record in the card colour with a terracotta hatch, never
+// inside one; 1.2 pt surface gaps between cells; a cell with no record in the card colour with a coral hatch, never
 // a stop of the gradient; a legend bar with labelled ends and ticks, where a small marker shows the hovered value;
 // per-cell tooltips with the same detail on keyboard focus (arrow keys move between cells).
 
@@ -123,7 +123,7 @@ export async function mount(node) {
     svg.setAttribute("role", "group");
     svg.setAttribute("aria-label", `${titleText}. Heat map: use the arrow keys to move between cells.`);
     const defs = V.el("defs", {}, svg), hatchId = `${NAME}-hatch`;
-    // a missing cell: the card colour with a hatch in the terracotta tone, never a stop of the gradient
+    // a missing cell: the card colour with a hatch in the coral tone, never a stop of the gradient
     const pat = V.el("pattern", { id: hatchId, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
     V.el("rect", { width: 6, height: 6, fill: P.card }, pat);
     V.el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: P.tone[1], "stroke-width": 1.4 }, pat);

@@ -3,7 +3,7 @@
 // The colours come from vellum.json (the same file every other tool is generated from), so a web figure and a
 // matplotlib figure share their values exactly. The helpers are the anatomy of a Vellum figure as functions:
 // hairline horizontal grid, bottom spine in the grid colour, muted ticks without marks, a unit line in place of a
-// rotated y label, ringed dots, direct end labels pushed apart with leaders, and a tooltip that leads with the value.
+// rotated y label, outlined dots, direct end labels pushed apart with leaders, and a tooltip that leads with the value.
 //
 //   import * as V from "./vellum-web.js";
 //   const P = await V.palette();                 // the current twin (light or dark), from <html data-theme>
@@ -29,14 +29,14 @@ export function mode() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-// The palette of one twin, by job. tone for lines and dots, tint for areas, deep for emphasis and text on a tint.
+// The palette of one twin, by job. tint for containers, fill for bodies, tone for lines, deep for outlines and text on a tint.
 export async function palette(m = mode()) {
   const S = await spec();
   const M = S[m];
   const N = M.neutrals;
   const P = {
     mode: m, names: S.order, ...N,
-    tone: M.tone, tint: M.tint, deep: M.deep,
+    tone: M.tone, fill: M.fill, tint: M.tint, deep: M.deep,
     sequential: M.sequential, diverging: M.diverging, status: M.status,
     gradients: Object.fromEntries(Object.entries(S.gradients).map(([k, g]) => [k, g[m]])),
     marks: S.marks, sizes: S.sizes,
@@ -170,9 +170,16 @@ export function axes(g, P, { x, y, xticks, yticks, xfmt = (v) => fmt(v), yfmt = 
   return ax;
 }
 
-// A marker ringed in the surface colour, so it stays legible where it crosses a line.
+// The outline of a filled shape: the deep step of its own family, else the surface colour.
+export function edgeOf(color, P) {
+  for (const row of [P.fill, P.tone, P.tint]) { const k = row.indexOf(color); if (k >= 0) return P.deep[k]; }
+  return P.surface;
+}
+
+// A marker with an outline in the deep step of its hue; a tone is drawn in the brighter fill step.
 export function dot(g, cx, cy, color, P, r = 4.5) {
-  return el("circle", { cx, cy, r, fill: color, stroke: P.surface, "stroke-width": 1.8 }, g);
+  const k = P.tone.indexOf(color);
+  return el("circle", { cx, cy, r, fill: k >= 0 ? P.fill[k] : color, stroke: edgeOf(color, P), "stroke-width": 1.2 }, g);
 }
 
 // A line through points [[x, y], ...] in data space, already scaled by the caller's x and y.

@@ -9,8 +9,6 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/vellum-tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
@@ -37,19 +35,19 @@
       <div class="start-panel">
         <span class="mono-label">New to Vellum</span>
         <a class="start-item" href="guide.html">
-          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-teal);--ic-tint:var(--v-teal-tint);--ic-deep:var(--v-teal-deep)">
+          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-jade);--ic-tint:var(--v-jade-tint);--ic-deep:var(--v-jade-deep)">
             <circle cx="24" cy="24" r="24" style="fill:var(--ic-tint)"/>
             <path d="M6 18h36M6 26h36M6 34h36" style="stroke:var(--v-surface);stroke-width:1"/>
             <path d="M11 34 20 28 28 26 37 14" style="fill:none;stroke:var(--ic);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"/>
             <circle cx="11" cy="34" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
             <circle cx="20" cy="28" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
             <circle cx="28" cy="26" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
-            <circle cx="37" cy="14" r="4.6" style="fill:var(--v-terracotta);stroke:var(--ic-tint);stroke-width:1.6"/>
+            <circle cx="37" cy="14" r="4.6" style="fill:var(--v-coral);stroke:var(--ic-tint);stroke-width:1.6"/>
           </svg>
           <span class="start-text"><b>Guide</b></span>
         </a>
         <a class="start-item" href="about.html">
-          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-terracotta);--ic-tint:var(--v-terracotta-tint);--ic-deep:var(--v-terracotta-deep)">
+          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-coral);--ic-tint:var(--v-coral-tint);--ic-deep:var(--v-coral-deep)">
             <circle cx="24" cy="24" r="24" style="fill:var(--ic-tint)"/>
             <path d="M6 20h36M6 30h36" style="stroke:var(--v-surface);stroke-width:1"/>
             <path d="M14 15 23 34" style="fill:none;stroke:var(--ic-deep);stroke-width:3;stroke-linecap:round"/>
@@ -109,7 +107,7 @@
   <div class="split">
     <div class="prose">
       <p>Download the style files and unzip them into your project. There is no package to install beyond your plotting library: each file is loaded from the folder it sits in.</p>
-      <p>Fonts: Palatino Linotype and Corbel on Windows; TeX Gyre Pagella and Lato elsewhere.</p>
+      <p>Font: Arial or Helvetica; Liberation Sans on Linux; TeX Gyre Heros in LaTeX.</p>
       <div class="cta-row mt-2"><a class="btn-solid" href="downloads/vellum-style.zip">Download the style files</a></div>
       <p class="small mt-2"><a href="tools.html#downloads">What each file holds</a></p>
     </div>
@@ -130,7 +128,7 @@ import vellum
 V = vellum.use("light")        <span class="c"># the style, the palette, the helpers</span></code></pre></div>
         <div role="tabpanel"><pre data-copy><code>source("vellum/vellum.R")
 library(ggplot2)
-vellum_fonts()                 <span class="c"># registers Palatino and Corbel for the png device</span></code></pre></div>
+vellum_fonts()                 <span class="c"># registers the faces for the png device</span></code></pre></div>
         <div role="tabpanel"><pre data-copy><code><span class="c">% vellum-colors.sty next to the .tex file</span>
 \usepackage{tikz}
 \usepackage{pgfplots}\pgfplotsset{compat=1.18}
@@ -151,10 +149,10 @@ vellum-office.tsv           <span class="c">every colour as hex and RGB, for a B
   </div>
   <p class="prose">The claim is the one sentence a reader should leave with. Write it before you plot, at the top of the script, where it becomes the title.</p>
   <p class="claim-build" aria-label="Carbon dioxide at Mauna Loa rose in every year from 1959 to 2019, by 96 ppm in all">
-    <span class="cb" style="--t:var(--v-teal-tint);--d:var(--v-teal-deep)"><span>Carbon dioxide at Mauna Loa</span><small>what</small></span>
-    <span class="cb" style="--t:var(--v-terracotta-tint);--d:var(--v-terracotta-deep)"><span>rose</span><small>a verb</small></span>
-    <span class="cb" style="--t:var(--v-indigo-tint);--d:var(--v-indigo-deep)"><span>in every year from 1959 to 2019,</span><small>where and when</small></span>
-    <span class="cb" style="--t:var(--v-ochre-tint);--d:var(--v-ochre-deep)"><span>by 96 ppm in all</span><small>how much</small></span>
+    <span class="cb" style="--t:var(--v-jade-tint);--d:var(--v-jade-deep)"><span>Carbon dioxide at Mauna Loa</span><small>what</small></span>
+    <span class="cb" style="--t:var(--v-coral-tint);--d:var(--v-coral-deep)"><span>rose</span><small>a verb</small></span>
+    <span class="cb" style="--t:var(--v-violet-tint);--d:var(--v-violet-deep)"><span>in every year from 1959 to 2019,</span><small>where and when</small></span>
+    <span class="cb" style="--t:var(--v-amber-tint);--d:var(--v-amber-deep)"><span>by 96 ppm in all</span><small>how much</small></span>
   </p>
   <div class="split">
     <div>
@@ -206,13 +204,13 @@ labs(title = claim, subtitle = "parts per million",
     <table class="verbs">
       <thead><tr><th>your claim says</th><th>the job</th><th>start with</th></tr></thead>
       <tbody>
-        <tr><td class="serif">rose, fell, doubled, since</td><td><span class="fi-key" style="--ic:var(--v-indigo)"></span><a href="forms.html#time">change over time</a></td><td>line chart; slope chart for two moments</td></tr>
-        <tr><td class="serif">more than, the most, ranks first</td><td><span class="fi-key" style="--ic:var(--v-moss)"></span><a href="forms.html#compare">comparison</a></td><td>sorted bars; a dot plot beyond twelve categories</td></tr>
-        <tr><td class="serif">varies, spreads, most lie between</td><td><span class="fi-key" style="--ic:var(--v-ochre)"></span><a href="forms.html#distribution">distribution</a></td><td>histogram; beeswarm, box or violin by sample size</td></tr>
-        <tr><td class="serif">rises with, predicts, tracks</td><td><span class="fi-key" style="--ic:var(--v-secondary)"></span><a href="forms.html#relation">relation</a></td><td>scatter with ringed dots; a heat map when dense</td></tr>
-        <tr><td class="serif">makes up, the share of</td><td><span class="fi-key" style="--ic:var(--v-terracotta)"></span><a href="forms.html#whole">part of a whole</a></td><td>stacked bar; a pie only up to six slices</td></tr>
-        <tr><td class="serif">is highest in, where</td><td><span class="fi-key" style="--ic:var(--v-mauve)"></span><a href="forms.html#maps">position</a></td><td>choropleth in classes; a bubble map of ringed dots</td></tr>
-        <tr><td class="serif">descends from, flows to, links</td><td><span class="fi-key" style="--ic:var(--v-teal)"></span><a href="forms.html#networks">trees, flow, networks</a></td><td>tree, Sankey or network</td></tr>
+        <tr><td class="serif">rose, fell, doubled, since</td><td><span class="fi-key" style="--ic:var(--v-violet)"></span><a href="forms.html#time">change over time</a></td><td>line chart; slope chart for two moments</td></tr>
+        <tr><td class="serif">more than, the most, ranks first</td><td><span class="fi-key" style="--ic:var(--v-leaf)"></span><a href="forms.html#compare">comparison</a></td><td>sorted bars; a dot plot beyond twelve categories</td></tr>
+        <tr><td class="serif">varies, spreads, most lie between</td><td><span class="fi-key" style="--ic:var(--v-amber)"></span><a href="forms.html#distribution">distribution</a></td><td>histogram; beeswarm, box or violin by sample size</td></tr>
+        <tr><td class="serif">rises with, predicts, tracks</td><td><span class="fi-key" style="--ic:var(--v-secondary)"></span><a href="forms.html#relation">relation</a></td><td>scatter with outlined dots; a heat map when dense</td></tr>
+        <tr><td class="serif">makes up, the share of</td><td><span class="fi-key" style="--ic:var(--v-coral)"></span><a href="forms.html#whole">part of a whole</a></td><td>stacked bar; a pie only up to six slices</td></tr>
+        <tr><td class="serif">is highest in, where</td><td><span class="fi-key" style="--ic:var(--v-berry)"></span><a href="forms.html#maps">position</a></td><td>choropleth in classes; a bubble map of outlined dots</td></tr>
+        <tr><td class="serif">descends from, flows to, links</td><td><span class="fi-key" style="--ic:var(--v-jade)"></span><a href="forms.html#networks">trees, flow, networks</a></td><td>tree, Sankey or network</td></tr>
         <tr><td class="serif">one number</td><td><span class="fi-key" style="--ic:var(--v-rule)"></span><a href="forms.html#zero">no figure</a></td><td>the sentence itself, or a stat tile</td></tr>
       </tbody>
     </table>
@@ -257,7 +255,7 @@ ggsave("co2.pdf", width = 10, height = 5.2, device = cairo_pdf)</code></pre>
   </div>
   <p class="prose">You never start from an empty file, and you never need most of the repository. Four layers, and what to do with each:</p>
   <div class="layers">
-    <div class="layer" style="--k:var(--v-teal)">
+    <div class="layer" style="--k:var(--v-jade)">
       <span class="mono-label">Use as it is</span>
       <h3><code>style/</code></h3>
       <p>Colours, type, sizes and the helpers that draw the anatomy. Load it; never edit it.</p>
@@ -267,7 +265,7 @@ ggsave("co2.pdf", width = 10, height = 5.2, device = cairo_pdf)</code></pre>
       <h3><code>examples/</code></h3>
       <p>Take the script nearest your form and keep its <code>draw(V)</code> function. Leave out <code>_common</code>, <code>META</code> and <code>save()</code>: they file figures into this site.</p>
     </div>
-    <div class="layer" style="--k:var(--v-terracotta)">
+    <div class="layer" style="--k:var(--v-coral)">
       <span class="mono-label">Write yourself</span>
       <h3>your script</h3>
       <p>The data, the claim, the form, the ticks and limits, and which series get a label.</p>
@@ -284,8 +282,8 @@ ggsave("co2.pdf", width = 10, height = 5.2, device = cairo_pdf)</code></pre>
       <h3 class="mt-0">An example, trimmed</h3>
       <p class="secondary">From <a href="https://github.com/akaminas/vellum/blob/main/examples/python/science/co2_keeling.py"><code>co2_keeling.py</code></a>, reduced to what a figure of your own keeps.</p>
       <ul class="who-key">
-        <li><span style="--k:var(--v-teal)"></span>a Vellum helper draws it</li>
-        <li><span style="--k:var(--v-terracotta)"></span>you decide it</li>
+        <li><span style="--k:var(--v-jade)"></span>a Vellum helper draws it</li>
+        <li><span style="--k:var(--v-coral)"></span>you decide it</li>
         <li><span style="--k:var(--v-rule)"></span>copied from the example as it is</li>
       </ul>
       <h3>The nearest example</h3>
@@ -325,7 +323,7 @@ ggsave("co2.pdf", width = 10, height = 5.2, device = cairo_pdf)</code></pre>
         <tr><td>series colours in slot order</td><td><code>V.tone(k)</code> <code>V.tint(k)</code></td><td><code>scale_colour_vellum()</code></td><td>the <code>vellum</code> cycle list</td></tr>
         <tr><td>claim title, subtitle, footer</td><td><code>V.title(fig, claim, sub, source)</code></td><td><code>labs(title, subtitle, caption)</code></td><td>the frame title or the caption</td></tr>
         <tr><td>unit line, no rotated label</td><td><code>V.panel(ax, unit=…)</code></td><td><code>labs(subtitle = …)</code></td><td>the axis <code>title</code></td></tr>
-        <tr><td>ringed end dot</td><td><code>V.dot(ax, x, y, colour)</code></td><td><code>geom_point_vellum()</code></td><td></td></tr>
+        <tr><td>outlined end dot</td><td><code>V.dot(ax, x, y, colour)</code></td><td><code>geom_point_vellum()</code></td><td></td></tr>
         <tr><td>direct end labels</td><td><code>V.endlabel</code> <code>V.endlabels</code></td><td><code>label_ends_vellum()</code></td><td></td></tr>
         <tr><td>dotted reference line</td><td><code>V.reference(ax, y=…, text=…)</code></td><td></td><td></td></tr>
         <tr><td>git stamp in the footer</td><td><code>vellum.stamp()</code></td><td></td><td></td></tr>
@@ -383,7 +381,7 @@ ggsave("co2.pdf", width = 10, height = 5.2, device = cairo_pdf)</code></pre>
       <li><a href="forms.html">Forms</a></li><li><a href="tools.html">Tools</a></li><li><a href="checklist.html">Checklist</a></li>
       <li><a href="https://github.com/akaminas/vellum">GitHub</a></li><li><a href="downloads/vellum-style.zip">Download</a></li>
     </ul>
-    <p class="footer-stamp">Built from <code>style/vellum.json</code> · git dc52f5c</p>
+    <p class="footer-stamp">Built from <code>style/vellum.json</code> · git c625bd8</p>
   </div>
 </footer>
 <!--/footer-->

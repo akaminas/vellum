@@ -2,34 +2,34 @@
 .sheet {
   color-scheme: light;
   --v-surface: #FFFFFF;
-  --v-card: #FAF6EE;
-  --v-grid: #E6E0D4;
-  --v-rule: #C7C3BD;
-  --v-muted: #8A857C;
-  --v-secondary: #5A5650;
-  --v-ink: #2A2825;
-  --v-teal: #419BA0;
-  --v-teal-tint: #A5D5D7;
-  --v-teal-deep: #004C50;
-  --v-terracotta: #A1644F;
-  --v-terracotta-tint: #E8C0B2;
-  --v-terracotta-deep: #613425;
-  --v-indigo: #415688;
-  --v-indigo-tint: #BBCBEC;
-  --v-indigo-deep: #304168;
-  --v-ochre: #806629;
-  --v-ochre-tint: #DAC9A6;
-  --v-ochre-deep: #533F0D;
-  --v-mauve: #AD78A1;
-  --v-mauve-tint: #E0BFD8;
-  --v-mauve-deep: #593351;
-  --v-moss: #567E4D;
-  --v-moss-tint: #BAD3B4;
-  --v-moss-deep: #2D4B27;
+  --v-card: #F7F5FA;
+  --v-grid: #E9E6EE;
+  --v-rule: #C6C1CE;
+  --v-muted: #6F6A7A;
+  --v-secondary: #4F4A59;
+  --v-ink: #231F2B;
+  --v-coral: #C6553A;
+  --v-coral-tint: #FFDED5;
+  --v-coral-deep: #772C1A;
+  --v-jade: #00A6A0;
+  --v-jade-tint: #C5F0ED;
+  --v-jade-deep: #005350;
+  --v-violet: #663E9E;
+  --v-violet-tint: #EAE0FF;
+  --v-violet-deep: #523779;
+  --v-amber: #C98700;
+  --v-amber-tint: #F8E3C6;
+  --v-amber-deep: #624000;
+  --v-leaf: #336700;
+  --v-leaf-tint: #DAEED0;
+  --v-leaf-deep: #2B5409;
+  --v-berry: #CC5C8D;
+  --v-berry-tint: #FFDBE8;
+  --v-berry-deep: #73294B;
 }
 
 /* report.css: an A4 report in the Vellum style (note 1331.02).
-   A4, 20 mm margins, 12 columns with 4 mm gutters; body 10.5 pt Corbel (then Lato) at 1.35; headings in Palatino,
+   A4, 20 mm margins, 12 columns with 4 mm gutters; body 10.5 pt Arial (or Liberation Sans) at 1.35; headings in Arial,
    section 22 pt and subsection 14 pt; captions 9 pt in secondary; figures span 8 or 12 columns, notes and tiles 4.
    The sheets are print and stay light in every theme: the light tokens are fixed on .sheet (generated block above).
    Only the backdrop around them follows the site's dark mode. */
@@ -96,10 +96,10 @@ h2 .num { color: var(--v-muted); margin-right: 4mm; }
 .summary li { counter-increment: claim; position: relative; padding-left: 6mm; margin: 0 0 1.3mm; text-wrap: pretty; }
 .summary li::before { content: counter(claim); position: absolute; left: 0; font-family: var(--v-font-title); color: var(--v-muted); }
 
-/* ---- stat tiles and key messages: cream cards; a key message has the 2 pt teal rule on the left, nothing else */
+/* ---- stat tiles and key messages: cream cards; a key message has the 2 pt jade rule on the left, nothing else */
 .tile, .key { background: var(--v-card); padding: 2.4mm 3.5mm 0.8mm; margin: 0 0 2.6mm; }
 .tiles { padding-top: 1mm; }
-.key { border-left: 2pt solid var(--v-teal); }
+.key { border-left: 2pt solid var(--v-jade); }
 .tile .n, .key .n {
   font-size: 20pt; line-height: 1; color: var(--v-ink); margin: 0 0 1.2mm;
   font-variant-numeric: lining-nums tabular-nums;

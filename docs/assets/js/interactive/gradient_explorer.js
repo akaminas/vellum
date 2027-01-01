@@ -1,8 +1,8 @@
 // gradient_explorer.js: a colour scale taken apart into its 256 steps, its greyscale, and its OKLCH lightness and chroma.
 //
-// Five Vellum scales (lagoon, ember, shore, the single-family teal ramp, the diverging scale; the current twin's stops
+// Five Vellum scales (lagoon, ember, shore, the single-family jade ramp, the diverging scale; the current twin's stops
 // from vellum.json) and two counterexamples: jet, the rainbow, defined piecewise-linearly as matplotlib defines it, and
-// teal joined straight to terracotta in RGB. The verdict under the controls is computed from the scale: lightness in
+// jade joined straight to coral in RGB. The verdict under the controls is computed from the scale: lightness in
 // order or not, the smallest lightness step between stored stops, and where the chroma goes.
 import * as V from "../vellum-web.js";
 
@@ -23,7 +23,7 @@ const CSS = `
 .vgrad .verdict svg { flex: none; margin-top: 4px; }
 .vgrad .vplot { position: relative; }
 .vgrad .hit:focus { outline: none; }
-.vgrad .hit:focus-visible .focusring { stroke: var(--v-teal); stroke-width: 2; }
+.vgrad .hit:focus-visible .focusring { stroke: var(--v-jade); stroke-width: 2; }
 .vgrad details.data-table { margin-top: 16px; }
 .vgrad details.data-table summary { cursor: pointer; color: var(--v-secondary); font-size: 0.92rem; }
 .vgrad details.data-table .table-wrap { margin: 12px 0 0; }
@@ -51,10 +51,10 @@ function scales(P) {
     st("lagoon", "lagoon", "vellum", P.gradients.lagoon),
     st("ember", "ember", "vellum", P.gradients.ember),
     st("shore", "shore", "vellum", P.gradients.shore),
-    st("teal", "teal ramp", "vellum", P.sequential.teal),
+    st("jade", "jade ramp", "vellum", P.sequential.jade),
     st("diverging", "diverging", "vellum", P.diverging, "div"),
     { id: "jet", label: "jet", group: "counter", kind: "jet", stops: null, rgb: (t) => ["r", "g", "b"].map((k) => interp(JET[k], t)) },
-    st("join", "teal straight to terracotta", "counter", [P.tone[0], P.tone[1]], "join"),
+    st("join", "jade straight to coral", "counter", [P.tone[0], P.tone[1]], "join"),
   ];
 }
 
@@ -178,7 +178,7 @@ function draw(node, width, P, state) {
     ends.forEach(([d, col]) => V.dot(c.cg, x(1), c.y(arr(d)[N - 1]), col, P, 4));
     if (!narrow) V.endLabels(c.cg, ends.map(([d, , label]) => ({ x: x(1), y: c.y(arr(d)[N - 1]), text: label })), P, { gap: 15, size: 12.5 });
   }
-  if (narrow) V.note(g, 0, H - 4, `teal line: ${sc.label}; grey line: ${cmp.label}`, P, { baseline: "auto" });
+  if (narrow) V.note(g, 0, H - 4, `jade line: ${sc.label}; grey line: ${cmp.label}`, P, { baseline: "auto" });
 
   // ---- crosshair through all panels, snapped to the 256 steps; arrow keys move it
   const tip = V.tooltip(box);

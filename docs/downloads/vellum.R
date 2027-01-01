@@ -3,51 +3,55 @@
 #   source("vellum.R")
 #   ggplot(d, aes(x, y, colour = series)) + geom_line(linewidth = vellum$lw) + scale_colour_vellum() + theme_vellum() +
 #     labs(title = "The claim, in one sentence", subtitle = "unit line or settings", caption = "source and git stamp", y = NULL)
-# Needs ggplot2 and scales. Fonts: Palatino Linotype and Corbel on Windows; use ragg::agg_png or ggsave(device = ragg::agg_png) so the
+# Needs ggplot2 and scales. Fonts: Arial (or Helvetica, Liberation Sans); use ragg::agg_png or ggsave(device = ragg::agg_png) so the
 # system fonts are found; for PDF use cairo_pdf.
 
 vellum <- list(
   mode = "light",
-  surface = "#FFFFFF", card = "#FAF6EE", grid = "#E6E0D4", rule = "#C7C3BD",
-  muted = "#8A857C", secondary = "#5A5650", ink = "#2A2825",
-  names = c("teal", "terracotta", "indigo", "ochre", "mauve", "moss"),
-  tone = c("#419BA0", "#A1644F", "#415688", "#806629", "#AD78A1", "#567E4D"),
-  tint = c("#A5D5D7", "#E8C0B2", "#BBCBEC", "#DAC9A6", "#E0BFD8", "#BAD3B4"),
-  deep = c("#004C50", "#613425", "#304168", "#533F0D", "#593351", "#2D4B27"),
-  diverging = c("#784634", "#995D48", "#B97A65", "#D29C8A", "#E8C0B2", "#E1DDD8", "#A5D5D7", "#73B9BC", "#429CA0", "#1B7D82", "#066166"),
+  surface = "#FFFFFF", card = "#F7F5FA", grid = "#E9E6EE", rule = "#C6C1CE",
+  muted = "#6F6A7A", secondary = "#4F4A59", ink = "#231F2B",
+  names = c("coral", "jade", "violet", "amber", "leaf", "berry"),
+  tone = c("#C6553A", "#00A6A0", "#663E9E", "#C98700", "#336700", "#CC5C8D"),
+  fill = c("#F4957D", "#2AC3BC", "#CDB2FF", "#D19945", "#A8DC8C", "#E286AB"),
+  tint = c("#FFDED5", "#C5F0ED", "#EAE0FF", "#F8E3C6", "#DAEED0", "#FFDBE8"),
+  deep = c("#772C1A", "#005350", "#523779", "#624000", "#2B5409", "#73294B"),
+  diverging = c("#8B3722", "#B14A31", "#D3694F", "#EC8E76", "#FAB8A8", "#E6E3EA", "#8BDCD6", "#2AC3BB", "#00A19B", "#00807B", "#00635F"),
   status = c(good = "#007835", warning = "#DAB327", serious = "#CA6719", critical = "#B02A2D"),
-  title_font = "Palatino Linotype", body_font = "Corbel",
-  lw = 0.64, thin = 0.28, band_alpha = 0.55
+  title_font = "Arial", body_font = "Arial",
+  lw = 0.72, thin = 0.28, band_alpha = 0.7,
+  outline = 0.36
 )
 vellum$sequential <- list(
-  teal = c("#D2EEF0", "#A5D5D7", "#73B9BC", "#429CA0", "#1B7D82", "#066166", "#034649"),
-  terracotta = c("#FBE2D9", "#E8C0B2", "#D29C8A", "#B97A65", "#995D48", "#784634", "#583224"),
-  indigo = c("#DEE8FD", "#BBCBEC", "#95ABD8", "#738BC0", "#566DA0", "#41547F", "#2E3C5D"),
-  ochre = c("#F1E7D2", "#DAC9A6", "#BFA878", "#A4884D", "#856B2F", "#68521E", "#4C3A13"),
-  mauve = c("#F5E1F0", "#E0BFD8", "#C79BBD", "#AD78A1", "#8D5B82", "#6F4566", "#50314A"),
-  moss = c("#DEEDDA", "#BAD3B4", "#94B68C", "#709967", "#537B4B", "#3E5F37", "#2C4526")
+  coral = c("#FFE0D8", "#FAB8A8", "#EC8E76", "#D3694F", "#B14A31", "#8B3722", "#64281A"),
+  jade = c("#CBF1EE", "#8BDCD6", "#2AC3BB", "#00A19B", "#00807B", "#00635F", "#004744"),
+  violet = c("#EBE3FF", "#D2BFF8", "#B699EB", "#9A76D4", "#7C58B3", "#60438D", "#453065"),
+  amber = c("#F8E5CB", "#EAC490", "#D79F4C", "#BB7E00", "#956300", "#734C00", "#543600"),
+  leaf = c("#DDEED4", "#B4D7A2", "#89BC6D", "#659E41", "#48801F", "#356312", "#274710"),
+  berry = c("#FFDDE9", "#F6B5CD", "#E68AAF", "#CC6490", "#AA4673", "#863359", "#60263F")
 )
 
 vellum_dark <- list(
   mode = "dark",
-  surface = "#2A2520", card = "#342F2A", grid = "#413C36", rule = "#5A544D",
-  muted = "#A29E96", secondary = "#C9C4BB", ink = "#ECE7DF",
-  names = c("teal", "terracotta", "indigo", "ochre", "mauve", "moss"),
-  tone = c("#8AE2E7", "#E8A68F", "#8099CF", "#E1C487", "#B984AD", "#93BD89"),
-  tint = c("#3F6C6E", "#7D5A4E", "#556380", "#706142", "#76596F", "#546B4F"),
-  deep = c("#BFEFF2", "#FFDCD0", "#D8E5FF", "#F4E3BF", "#FBD9F2", "#D4EDCE"),
-  diverging = c("#E8C0B2", "#D29C8A", "#B97A65", "#995D48", "#784634", "#585550", "#066166", "#1B7D82", "#429CA0", "#73B9BC", "#A5D5D7"),
+  surface = "#1F1C26", card = "#2A2633", grid = "#37323F", rule = "#524C5E",
+  muted = "#A29CAC", secondary = "#C9C4D1", ink = "#EFECF4",
+  names = c("coral", "jade", "violet", "amber", "leaf", "berry"),
+  tone = c("#FF9B81", "#22D2CA", "#A584DC", "#C78B28", "#ABE48C", "#EA86AF"),
+  fill = c("#E88A73", "#1DBCB5", "#9578C7", "#A97416", "#89BC6D", "#D2789D"),
+  tint = c("#563229", "#104643", "#423656", "#4E3919", "#304426", "#54313F"),
+  deep = c("#FFD7CC", "#B4EFEA", "#E6DAFF", "#F9DCB6", "#D1EBC3", "#FFD4E3"),
+  diverging = c("#FAB8A8", "#EC8E76", "#D3694F", "#B14A31", "#8B3722", "#55505E", "#00635F", "#00807B", "#00A19B", "#2AC3BB", "#8BDCD6"),
   status = c(good = "#5FC27A", warning = "#DAB327", serious = "#F08A3C", critical = "#F06B6B"),
-  title_font = "Palatino Linotype", body_font = "Corbel",
-  lw = 0.64, thin = 0.28, band_alpha = 0.55
+  title_font = "Arial", body_font = "Arial",
+  lw = 0.72, thin = 0.28, band_alpha = 0.7,
+  outline = 0.36
 )
 vellum_dark$sequential <- list(
-  teal = c("#034649", "#066166", "#1B7D82", "#429CA0", "#73B9BC", "#A5D5D7", "#D2EEF0"),
-  terracotta = c("#583224", "#784634", "#995D48", "#B97A65", "#D29C8A", "#E8C0B2", "#FBE2D9"),
-  indigo = c("#2E3C5D", "#41547F", "#566DA0", "#738BC0", "#95ABD8", "#BBCBEC", "#DEE8FD"),
-  ochre = c("#4C3A13", "#68521E", "#856B2F", "#A4884D", "#BFA878", "#DAC9A6", "#F1E7D2"),
-  mauve = c("#50314A", "#6F4566", "#8D5B82", "#AD78A1", "#C79BBD", "#E0BFD8", "#F5E1F0"),
-  moss = c("#2C4526", "#3E5F37", "#537B4B", "#709967", "#94B68C", "#BAD3B4", "#DEEDDA")
+  coral = c("#64281A", "#8B3722", "#B14A31", "#D3694F", "#EC8E76", "#FAB8A8", "#FFE0D8"),
+  jade = c("#004744", "#00635F", "#00807B", "#00A19B", "#2AC3BB", "#8BDCD6", "#CBF1EE"),
+  violet = c("#453065", "#60438D", "#7C58B3", "#9A76D4", "#B699EB", "#D2BFF8", "#EBE3FF"),
+  amber = c("#543600", "#734C00", "#956300", "#BB7E00", "#D79F4C", "#EAC490", "#F8E5CB"),
+  leaf = c("#274710", "#356312", "#48801F", "#659E41", "#89BC6D", "#B4D7A2", "#DDEED4"),
+  berry = c("#60263F", "#863359", "#AA4673", "#CC6490", "#E68AAF", "#F6B5CD", "#FFDDE9")
 )
 
 # ggplot linewidth is in mm; the style's 1.6 pt line is 0.56 mm.
@@ -77,9 +81,9 @@ theme_vellum <- function(base_size = 9, V = vellum) {
       axis.text = ggplot2::element_text(colour = V$muted, size = base_size - 1),
       axis.title = ggplot2::element_text(colour = V$muted, size = base_size),
       axis.title.y = ggplot2::element_blank(),   # the unit goes in the subtitle or a unit line
-      plot.title = ggplot2::element_text(family = V$title_font, colour = V$ink, size = base_size + 4, hjust = 0),
+      plot.title = ggplot2::element_text(family = V$title_font, face = "bold", colour = V$ink, size = base_size + 2, hjust = 0),
       plot.subtitle = ggplot2::element_text(colour = V$muted, size = base_size, margin = ggplot2::margin(b = 10)),
-      plot.caption = ggplot2::element_text(colour = V$muted, size = base_size - 2.5, hjust = 0),
+      plot.caption = ggplot2::element_text(colour = V$muted, size = base_size - 2, hjust = 0),
       plot.title.position = "plot", plot.caption.position = "plot",
       strip.text = ggplot2::element_text(colour = V$ink, face = "bold", hjust = 0, size = base_size),
       legend.position = "none",   # direct labels instead; set legend.position in labs() when there are more than four series
@@ -91,16 +95,18 @@ theme_vellum <- function(base_size = 9, V = vellum) {
 
 scale_colour_vellum <- function(V = vellum, ...) ggplot2::scale_colour_manual(values = V$tone, ...)
 scale_fill_vellum   <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$tint, ...)
+scale_fill_vellum_fill <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$fill, ...)
+scale_colour_vellum_deep <- function(V = vellum, ...) ggplot2::scale_colour_manual(values = V$deep, ...)
 scale_fill_vellum_tone <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$tone, ...)
-scale_colour_vellum_seq <- function(family = "teal", V = vellum, ...) ggplot2::scale_colour_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
-scale_fill_vellum_seq   <- function(family = "teal", V = vellum, ...) ggplot2::scale_fill_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
+scale_colour_vellum_seq <- function(family = "jade", V = vellum, ...) ggplot2::scale_colour_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
+scale_fill_vellum_seq   <- function(family = "jade", V = vellum, ...) ggplot2::scale_fill_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
 scale_fill_vellum_div   <- function(V = vellum, ...) ggplot2::scale_fill_gradientn(colours = V$diverging, ...)
 scale_colour_vellum_div <- function(V = vellum, ...) ggplot2::scale_colour_gradientn(colours = V$diverging, ...)
 
-# A ringed point: draw the surface ring under the point.
+# An outlined point (shape 21): map the same variable to fill and colour, with scale_fill_vellum_fill() and
+# scale_colour_vellum_deep().
 geom_point_vellum <- function(mapping = NULL, data = NULL, size = 2, V = vellum, ...) {
-  list(ggplot2::geom_point(mapping, data, size = size + 0.8, colour = V$surface, ...),
-       ggplot2::geom_point(mapping, data, size = size, ...))
+  ggplot2::geom_point(mapping, data, size = size, shape = 21, stroke = V$outline, ...)
 }
 
 # Direct labels at the line ends (needs the last point per series; ggrepel is optional).
@@ -111,14 +117,14 @@ label_ends_vellum <- function(d, x, y, label, V = vellum, nudge = 0.01) {
 
 # Gradients: multi-hue sequential scales, nine stops, lightness monotone. Use for magnitude only, never as a decoration.
 vellum$gradients <- list(
-  lagoon = c("#E4EFE2", "#BADEC5", "#8FCBB5", "#66B6AC", "#459FA4", "#378598", "#386C86", "#3A536B", "#383D48"),
-  ember = c("#F1EADC", "#E8CFB0", "#DDB38E", "#CF9777", "#BC7D67", "#A46662", "#87545D", "#664554", "#443941"),
-  shore = c("#F1EADC", "#DBD5AF", "#BCC18E", "#98AF77", "#739C6A", "#508864", "#37725F", "#2D5A54", "#314041")
+  lagoon = c("#E6EEE1", "#B2E2B8", "#74D3A7", "#11C0A3", "#00A59E", "#0088A2", "#1F6A9F", "#424D7A", "#3F3B46"),
+  ember = c("#F2EADD", "#F5CB9E", "#F2AA73", "#E9895A", "#D66C51", "#BB5550", "#994750", "#733E4B", "#46393E"),
+  shore = c("#F3EADD", "#E7D29A", "#C7C068", "#9BB149", "#68A244", "#348E4B", "#007851", "#0F5E4F", "#31413F")
 )
 vellum_dark$gradients <- list(
-  lagoon = c("#333B31", "#34533E", "#2F6A58", "#2D8178", "#3B969A", "#5BA8BC", "#84B9D6", "#AFCBE7", "#D7DEEC"),
-  ember = c("#3D372C", "#5B462B", "#7A5533", "#976344", "#B2745F", "#C98883", "#D99FA9", "#E2BBCB", "#E7D9E3"),
-  shore = c("#3D372C", "#514B2A", "#5E6232", "#657A45", "#6A9362", "#72AB85", "#84C0AA", "#A3D2CB", "#D0E2E3")
+  lagoon = c("#343A30", "#2A5633", "#006F4C", "#008570", "#009A94", "#00ADCD", "#72B8F3", "#B6C5F9", "#E0DBEA"),
+  ember = c("#3D372C", "#654216", "#8B4B0A", "#AE5423", "#CC6349", "#E27871", "#EF939A", "#F3B3C1", "#EAD9DF"),
+  shore = c("#3E372D", "#5A480F", "#676000", "#687C00", "#5F983A", "#5AB26C", "#68C79C", "#91D8C6", "#D0E3E1")
 )
 scale_fill_vellum_grad   <- function(name = "lagoon", V = vellum, ...) ggplot2::scale_fill_gradientn(colours = V$gradients[[name]], ...)
 scale_colour_vellum_grad <- function(name = "lagoon", V = vellum, ...) ggplot2::scale_colour_gradientn(colours = V$gradients[[name]], ...)

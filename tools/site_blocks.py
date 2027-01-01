@@ -43,10 +43,10 @@ def t_families():
     rows = []
     for i, f in enumerate(SPEC["families"]):
         l, d = f["light"], f["dark"]
-        rows.append([str(i + 1), f'<strong>{f["name"]}</strong>', f'{f["hue"]}°', sw(l["tone"]), sw(l["tint"]), sw(l["deep"]),
-                     sw(d["tone"]), sw(d["tint"]), sw(d["deep"])])
-    return table(["slot", "family", "hue", "tone", "tint", "deep", "dark tone", "dark tint", "dark deep"], rows,
-                 caption="tone for lines, dots and bars · tint for bands and fills · deep for emphasis and text on a tint")
+        rows.append([str(i + 1), f'<strong>{f["name"]}</strong>', f'{f["hue"]}°', sw(l["tint"]), sw(l["fill"]), sw(l["tone"]), sw(l["deep"]),
+                     sw(d["tint"]), sw(d["fill"]), sw(d["tone"]), sw(d["deep"])])
+    return table(["slot", "family", "hue", "tint", "fill", "tone", "deep", "dark tint", "dark fill", "dark tone", "dark deep"], rows,
+                 caption="tint for containers and bands · fill for bars, dots and shapes · tone for lines · deep for outlines and text on a tint")
 
 
 def t_contrast():

@@ -4,7 +4,7 @@
 // layout is a force simulation computed here, seeded and run to rest before the first paint, with no animation. Nodes
 // are ringed dots sized modestly by degree and coloured by the six largest groups of the data set in slot order (the
 // rest in rule grey); edges are 0.4 px rule grey at 0.6 opacity, a little wider for pairs that meet in many chapters.
-// Hover, tap or search a character: it and its neighbours turn terracotta, the rest fades to the grid colour, and
+// Hover, tap or search a character: it and its neighbours turn coral, the rest fades to the grid colour, and
 // their names appear. Keyboard: tab to the graph, then the arrow keys step through the characters by degree.
 import * as V from "../vellum-web.js";
 
@@ -23,7 +23,7 @@ const CSS = `
 .vnet .graph { position: relative; touch-action: manipulation; }
 .vnet .graph .vtip { left: auto; }
 .vnet .gg:focus { outline: none; }
-.vnet .gg:focus-visible .focusring { stroke: var(--v-teal); stroke-width: 2; }
+.vnet .gg:focus-visible .focusring { stroke: var(--v-jade); stroke-width: 2; }
 .vnet details.data-table { margin-top: 14px; }
 .vnet details.data-table summary { cursor: pointer; color: var(--v-secondary); font-size: 0.92rem; }
 .vnet details.data-table .table-wrap { margin: 12px 0 0; max-width: 560px; }
@@ -186,7 +186,7 @@ function draw(node, width, P, D, state) {
   };
   restLabels();
 
-  // ---- focus: the character and its neighbours in terracotta, everything else in the grid colour
+  // ---- focus: the character and its neighbours in coral, everything else in the grid colour
   const tip = V.tooltip(box);
   let cur = null;
   const focusOn = (n) => {

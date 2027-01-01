@@ -103,7 +103,7 @@
   "tool": "matplotlib",
   "data": "Fossil CO2 by country, 2022, Global Carbon Project via Our World in Data; Natural Earth 110m",
   "script": "examples/python/forms/bubblemap.py",
-  "alt": "Equal Earth world map with a bubble per country sized by fossil CO2 emitted in 2022. China, the United States and India, in terracotta, are 54 % of the world total of 37 billion tonnes.",
+  "alt": "Equal Earth world map with a bubble per country sized by fossil CO2 emitted in 2022. China, the United States and India, in coral, are 54 % of the world total of 37 billion tonnes.",
   "files": {
    "light": "figures/forms/bubblemap_light.png",
    "dark": "figures/forms/bubblemap_dark.png",
@@ -258,7 +258,7 @@
   "id": "stackedbar",
   "group": "forms",
   "title": "Coal makes 75 % of India's electricity; water makes 89 % of Norway's",
-  "subtitle": "Share of electricity generation by source, 2023, ten countries sorted by fossil share · warm: fossil, cool: low-carbon",
+  "subtitle": "Share of electricity generation by source, 2023, ten countries sorted by fossil share · coal, gas and oil first",
   "kind": "scientific",
   "form": "stacked bar chart (100 %)",
   "medium": "screen",

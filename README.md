@@ -3,9 +3,10 @@
 **One visual style for every figure, and a written reason for every rule.**
 
 Vellum is a visual language for scientific figures, reports, conference posters, slides and infographics: a white page,
-warm cream cards, six muted earth pigments and a serif claim over a sans body. Its colours were searched in a perceptual
-colour space (OKLCH) and checked for colour-vision deficiency and contrast. Its anatomy is fixed, so a reader who has seen
-one figure knows where to look in the next.
+lilac-grey cards, six soft hue families, flat fills with a deep outline of the same hue, rounded containers and a sans
+serif throughout. The look follows flat biological illustration (as in BioRender figures; no BioRender asset is used).
+Its colours were searched in OKLCH and checked for colour-vision deficiency and contrast. The figure rules, each with its
+source, are on the [Principles page](https://akaminas.github.io/vellum/principles.html).
 
 **The site, with the rules, the reasoning and every worked example: https://akaminas.github.io/vellum/**
 
@@ -13,14 +14,28 @@ New here? Start with the guide, from a claim to a finished figure in seven steps
 
 ## The style in one paragraph
 
-Each of six hue families (teal, terracotta, indigo, ochre, mauve, moss) has three steps of one hue angle: a pastel
-**tint** for areas, a muted **tone** for lines, dots and bars, and a **deep** step for emphasis and for text on a tint.
-Chroma is held low on purpose, and neighbouring series alternate in lightness, which is how a muted palette stays
-distinguishable: the smallest colour distance between neighbouring series is ΔE 18.3 (floor 15), and 11.4 under
-protanopia or deuteranopia (target 8). Every figure has the same parts: a claim in Palatino at the top left, a unit line
-in place of a rotated y label, direct labels at the line ends instead of a legend, a horizontal hairline grid, no frame,
-and a footer naming the data, the script and the git commit. A dark twin on warm charcoal uses the same hue angles for
-talks and screens.
+Six hue families, in slot order coral, jade, violet, amber, leaf, berry, have four steps each: **tint** for containers and
+bands, **fill** for bars, dots and shapes, **tone** for lines, **deep** for outlines and text on a tint. Neighbouring tones
+differ by at least ΔE 25.6 in normal vision and 13.4 under simulated protanopia or deuteranopia (light twin). Some fills
+are below 3:1 against white, so filled shapes carry the deep outline. Every figure has a claim in bold sans at the top
+left, a unit line in place of a rotated y label, direct labels, a horizontal hairline grid, no frame, and a footer naming
+the data, the script and the git commit. A dark twin uses the same hue angles.
+
+### Renamed in this version
+
+Code written against the earlier palette must use the new family names. The mapping is by slot, not by appearance:
+
+| old | new |
+|---|---|
+| teal | jade |
+| terracotta | coral |
+| indigo | violet |
+| ochre | amber |
+| mauve | berry |
+| moss | leaf |
+
+The slot order also changed (coral is now first, and leaf comes before berry), so integer slots (`V.tone(0)`) draw
+different hues from before.
 
 ## What is in the repository
 
@@ -28,16 +43,16 @@ talks and screens.
 |---|---|
 | `style/vellum.json` | every colour of both twins, the slot order, gradients, fonts, mark and type sizes. The single source of truth. |
 | `style/vellum.py` | matplotlib: `V = vellum.use("light")` sets the style and returns the palette with the anatomy as helpers |
-| `style/vellum.R` | ggplot2: `theme_vellum()`, colour and fill scales, gradients, ringed points, end labels |
+| `style/vellum.R` | ggplot2: `theme_vellum()`, colour and fill scales, gradients, outlined points, end labels |
 | `style/vellum-colors.sty` | LaTeX: xcolor names, pgfplots styles and colormaps, TikZ node styles, `\vellumbeamer` |
 | `style/vellum.css` | the palette and gradients as CSS variables, light and dark |
 | `style/vellum-office.tsv` | every colour as hex and RGB for PowerPoint, Word, Excel, Canva and Google |
-| `style/vellum-web.js` | SVG on the web: reads `vellum.json`, draws the anatomy (axes, unit line, ringed dots, end labels, tooltips) and does the colour science |
+| `style/vellum-web.js` | SVG on the web: reads `vellum.json`, draws the anatomy (axes, unit line, outlined dots, end labels, tooltips) and does the colour science |
 | `generators/` | the seeded palette search and the scripts that write every file in `style/` except `vellum.py` |
 | `examples/` | the scripts that draw every figure on the site: `python/`, `latex/`, `r/` |
 | `data/` | the datasets the examples use, with their sources and licences in `data/SOURCES.md` |
 | `docs/` | the website, served by GitHub Pages; plain HTML, CSS and JavaScript with no build step at serve time |
-| `tools/` | `build_site.py` assembles the site; `render.py` renders HTML to PNG and PDF with headless Edge or Chrome |
+| `tools/` | `build_site.py` assembles the site; `render.py` renders HTML to PNG and PDF with headless Edge, Chrome or Chromium |
 
 ## Quick start
 
@@ -69,7 +84,7 @@ ggplot(d, aes(year, ppm)) + geom_line(colour = vellum$tone[1], linewidth = vellu
 \begin{axis}[vellum, xlabel={year}, title={parts per million}] \addplot table {co2.dat}; \end{axis}
 ```
 
-Fonts: Palatino Linotype and Corbel on Windows; TeX Gyre Pagella and Lato in LaTeX and on the web.
+Fonts: Arial or Helvetica (Liberation Sans on Linux); TeX Gyre Heros in LaTeX.
 
 ## Rebuilding everything
 
@@ -82,7 +97,8 @@ python make_assets.py ../style/vellum.json ../style
 cd ..
 
 # every example figure, the report, infographics, decks, poster and the site (Python 3.13 with matplotlib,
-# numpy, scipy and Pillow; lualatex and pdftoppm for LaTeX; R with ggplot2; Edge or Chrome for HTML renders)
+# numpy, scipy and Pillow; lualatex and pdftoppm for LaTeX; R with ggplot2; Edge, Chrome or Chromium for HTML renders, found on the PATH
+# or set with VELLUM_BROWSER)
 python tools/build_all.py
 cd docs && python -m http.server 8000      # then open http://localhost:8000
 ```
@@ -94,8 +110,7 @@ Each figure's footer carries the git commit of the inputs it was drawn from (`st
 
 Code (`style/`, `generators/`, `examples/`, `tools/`, `docs/assets/js/`) is under the MIT licence in `LICENSE`. The text
 of the site and the example figures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The datasets
-keep their own licences, listed in `data/SOURCES.md`. TeX Gyre Pagella, served as the web fallback for Palatino, is under
-the GUST Font License (`docs/assets/fonts/GUST-FONT-LICENSE.txt`).
+keep their own licences, listed in `data/SOURCES.md`.
 
 ## References
 

@@ -1,7 +1,7 @@
 /* site.css: the Vellum site.
    Figure colours are the --v-* variables of vellum-tokens.css, generated from style/vellum.json. The page itself uses a
    few site tokens below: a soft paper background, white panels that match the figures' surface, hairline borders and one
-   accent (the indigo deep step). In the dark theme the panels take the figures' charcoal. */
+   accent (the coral tone). In the dark theme the panels take the figures' charcoal. */
 
 :root {
   --measure: 68ch;
@@ -17,13 +17,13 @@
   --t-small: 0.9rem;
   --t-tiny: 0.8rem;
   color-scheme: light;
-  --bg: #F6F5F2; --panel: #FFFFFF; --line: #E4E0D8; --soft: #EFEDE8;
-  --accent: var(--v-indigo-deep); --accent-soft: #E6E9F1;
+  --bg: #F8F7FA; --panel: #FFFFFF; --line: #E9E6EE; --soft: #F1EFF6;
+  --accent: var(--v-coral); --accent-soft: #FCEAE4;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #211E1B; --panel: #2A2520; --line: #39342F; --soft: #2F2A25;
-  --accent: #A9B9DF; --accent-soft: #333847;
+  --bg: #19161F; --panel: #1F1C26; --line: #37323F; --soft: #2A2633;
+  --accent: var(--v-coral); --accent-soft: #3D2B2E;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -38,7 +38,7 @@ img, svg { max-width: 100%; }
 img { height: auto; display: block; }
 
 /* ---------------------------------------------------------------- type */
-h1, h2, .serif { font-family: var(--v-font-title); font-weight: 400; color: var(--v-ink); letter-spacing: -0.005em; }
+h1, h2, .serif { font-family: var(--v-font-title); font-weight: 700; color: var(--v-ink); letter-spacing: -0.005em; }
 h1 { font-size: var(--t-h1); line-height: 1.12; margin: 0 0 16px; }
 h2 { font-size: var(--t-h2); line-height: 1.2; margin: 72px 0 12px; }
 h3 { font-family: var(--v-font-body); font-weight: 700; font-size: var(--t-h3); line-height: 1.35; margin: 40px 0 8px; color: var(--v-ink); }
@@ -52,7 +52,7 @@ small, .small { font-size: var(--t-small); }
 .secondary { color: var(--v-secondary); }
 .lead { font-size: 1.2rem; line-height: 1.55; color: var(--v-secondary); max-width: 60ch; }
 .eyebrow { display: block; font-size: var(--t-small); color: var(--v-muted); margin: 0 0 8px; letter-spacing: 0.01em; }
-/* links take the indigo tone, as in the thesis; in the dark twin its deep step, which reads on charcoal.
+/* links take the violet tone, as in the thesis; in the dark twin its deep step, which reads on charcoal.
    A variable rather than a dark-mode selector, so classed links (buttons, cards, nav) keep their own colours. */
 :root { --link: var(--accent); }
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -154,11 +154,11 @@ a.card:hover { border-color: var(--v-rule); }
 .key p { color: var(--v-ink); }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .tile .value { font-family: var(--v-font-title); font-size: 2.6rem; line-height: 1.05; color: var(--v-ink); display: block; font-variant-numeric: lining-nums; }
-.tile .value.hl { color: var(--v-terracotta); }
+.tile .value.hl { color: var(--v-coral); }
 .tile .label { display: block; color: var(--v-muted); font-size: var(--t-small); margin-top: 8px; }
 .tile .compare { display: block; color: var(--v-secondary); font-size: var(--t-small); margin-top: 2px; }
-.tint-teal { background: var(--v-teal-tint); color: var(--v-teal-deep); }
-.tint-terracotta { background: var(--v-terracotta-tint); color: var(--v-terracotta-deep); }
+.tint-jade { background: var(--v-jade-tint); color: var(--v-jade-deep); }
+.tint-coral { background: var(--v-coral-tint); color: var(--v-coral-deep); }
 
 /* numbered list of rules, the style's "how it works" blocks */
 .rules { counter-reset: r; list-style: none; padding: 0; max-width: var(--measure); }
@@ -170,8 +170,8 @@ a.card:hover { border-color: var(--v-rule); }
 }
 .never { list-style: none; padding: 0; }
 .never li { padding-left: 28px; position: relative; }
-.never li::before { content: ""; position: absolute; left: 4px; top: 0.75em; width: 12px; height: 1.6px; background: var(--v-terracotta); transform: rotate(-45deg); }
-.never li::after { content: ""; position: absolute; left: 4px; top: 0.75em; width: 12px; height: 1.6px; background: var(--v-terracotta); transform: rotate(45deg); }
+.never li::before { content: ""; position: absolute; left: 4px; top: 0.75em; width: 12px; height: 1.6px; background: var(--v-coral); transform: rotate(-45deg); }
+.never li::after { content: ""; position: absolute; left: 4px; top: 0.75em; width: 12px; height: 1.6px; background: var(--v-coral); transform: rotate(45deg); }
 
 /* the seven marks on the home page */
 .marks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--gutter); max-width: none; }
@@ -495,8 +495,8 @@ dialog.lightbox .lb-links { display: flex; gap: 14px; }
 /* ================================================================ sleek layer
    The page takes the figures' own surface, so a figure sits on the page without a frame. Panels are a faint tone of
    the page with no borders; navigation and section labels are small spaced capitals; work is shown image first. */
-:root { --bg: #FFFFFF; --panel: #F7F6F3; --soft: #F3F1EC; --line: #ECE9E3; }
-:root[data-theme="dark"] { --bg: #2A2520; --panel: #302B26; --soft: #34302A; --line: #3A352F; }
+:root { --bg: #FFFFFF; --panel: #F7F5FA; --soft: #F1EFF6; --line: #E9E6EE; }
+:root[data-theme="dark"] { --bg: #1F1C26; --panel: #2A2633; --soft: #322E3C; --line: #37323F; }
 
 .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .header-in { height: 76px; }
@@ -576,8 +576,8 @@ main h2 { border-bottom: 0; padding-bottom: 0; }
 .facts code { display: none; }
 
 /* work tiles: a visible frame; a click opens the figure in the lightbox */
-:root { --frame: #D9D5CC; }
-:root[data-theme="dark"] { --frame: #4D463F; }
+:root { --frame: #D9D5E2; }
+:root[data-theme="dark"] { --frame: #4A4456; }
 .work-tile, .sel-tile { border: 1px solid var(--frame) !important; border-radius: 6px; background: var(--v-surface); cursor: zoom-in; transition: border-color 0.2s, box-shadow 0.2s; }
 .sel-tile::after { display: none; }
 .work-tile:hover, .sel-tile:hover { border-color: var(--accent) !important; box-shadow: 0 10px 30px -18px rgba(30, 26, 22, 0.5); }
@@ -621,7 +621,7 @@ dialog.lightbox .lb-links a:hover { color: var(--accent); }
 .hero-pair { margin-top: 0; }
 
 /* ================================================================ start: the Start tab, the guide, the about page
-   The tab is a <details> first in the nav row. Its terracotta dot marks it as the one thing claimed in the header:
+   The tab is a <details> first in the nav row. Its coral dot marks it as the one thing claimed in the header:
    where a newcomer begins. */
 .start { position: relative; flex: none; margin-left: auto; }
 .start + .nav { margin-left: -12px; }
@@ -632,7 +632,7 @@ dialog.lightbox .lb-links a:hover { color: var(--accent); }
 .start > summary::-webkit-details-marker { display: none; }
 .start > summary:hover, .start[open] > summary { color: var(--accent); }
 .start:has(.start-item[aria-current="page"]) > summary { box-shadow: inset 0 -2px 0 var(--accent); }
-.start-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--v-terracotta); box-shadow: 0 0 0 2px var(--bg); }
+.start-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--v-coral); box-shadow: 0 0 0 2px var(--bg); }
 .start-chev { flex: none; width: 10px; height: 10px; margin-left: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .start[open] .start-chev { transform: rotate(180deg); }
 .start-panel {
@@ -654,14 +654,14 @@ dialog.lightbox .lb-links a:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .start[open] .start-panel { animation: none; } }
 
-/* the guide: the route, a line with a ringed dot per step, ending in terracotta at the figure */
+/* the guide: the route, a line with a ringed dot per step, ending in coral at the figure */
 .route { list-style: none; padding: 0; margin: 48px auto 0; max-width: 1040px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); position: relative; text-align: center; }
-.route::before { content: ""; position: absolute; left: 6.25%; right: 6.25%; top: 42px; height: 2px; border-radius: 1px; background: var(--v-teal); }
+.route::before { content: ""; position: absolute; left: 6.25%; right: 6.25%; top: 42px; height: 2px; border-radius: 1px; background: var(--v-jade); }
 .route li { margin: 0; }
 .route a { display: flex; flex-direction: column; align-items: center; padding: 0 4px; text-decoration: none; color: var(--v-secondary); }
 .route-n { height: 28px; font-family: var(--v-font-title); font-size: 1.35rem; line-height: 1; color: var(--accent); }
-.route-dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 8px 0 12px; border-radius: 50%; background: var(--v-teal); box-shadow: 0 0 0 3px var(--bg); transition: transform 0.2s; }
-.route-end .route-dot { width: 18px; height: 18px; margin: 6px 0 10px; background: var(--v-terracotta); }
+.route-dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 8px 0 12px; border-radius: 50%; background: var(--v-jade); box-shadow: 0 0 0 3px var(--bg); transition: transform 0.2s; }
+.route-end .route-dot { width: 18px; height: 18px; margin: 6px 0 10px; background: var(--v-coral); }
 .route-end .route-label { color: var(--v-ink); }
 .route-label { font-size: 0.86rem; line-height: 1.35; }
 .route a:hover .route-dot { transform: scale(1.3); }
@@ -677,7 +677,7 @@ dialog.lightbox .lb-links a:hover { color: var(--accent); }
 
 .step-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; align-items: start; margin: 112px 0 28px; }
 .step-n { font-family: var(--v-font-title); font-size: 3.8rem; line-height: 0.85; color: var(--accent); text-align: right; font-variant-numeric: lining-nums; }
-.step-n.step-end { justify-self: end; width: 22px; height: 22px; margin-top: 10px; border-radius: 50%; background: var(--v-terracotta); }
+.step-n.step-end { justify-self: end; width: 22px; height: 22px; margin-top: 10px; border-radius: 50%; background: var(--v-coral); }
 .step-head .mono-label { margin: 4px 0 8px; }
 .step-head h2 { margin: 0; text-wrap: balance; }
 .step .tabs { margin-top: 0; }
@@ -706,8 +706,8 @@ table.verbs td.serif { font-size: 1.05rem; }
 .who-key span { flex: none; width: 3px; height: 16px; border-radius: 1px; background: var(--k); }
 pre.who { font-size: 0.82rem; line-height: 1.65; }
 pre.who .ln { display: block; margin-left: -20px; padding-left: 17px; border-left: 3px solid transparent; }
-pre.who .vl { border-left-color: var(--v-teal); }
-pre.who .yo { border-left-color: var(--v-terracotta); }
+pre.who .vl { border-left-color: var(--v-jade); }
+pre.who .yo { border-left-color: var(--v-coral); }
 pre.who .cp { border-left-color: var(--v-rule); }
 
 /* the about page: one paragraph, its opening question in ink, then the maker */
@@ -725,8 +725,8 @@ pre.who .cp { border-left-color: var(--v-rule); }
 .drawn-arrow { display: block; overflow: visible; }
 .arrow-wide { width: 100%; max-width: 420px; margin: 0 0 -6px auto; }
 .arrow-tall { display: none; width: 190px; margin: 0 auto -4px 8px; }
-.arrow-line, .arrow-head { fill: none; stroke: var(--v-terracotta); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.arrow-dot { fill: var(--v-terracotta); stroke: var(--v-card); stroke-width: 2.5; }
+.arrow-line, .arrow-head { fill: none; stroke: var(--v-coral); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.arrow-dot { fill: var(--v-coral); stroke: var(--v-card); stroke-width: 2.5; }
 .drawn-arrow.will-draw .arrow-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .drawn-arrow.will-draw .arrow-head { opacity: 0; }
 .drawn-arrow.will-draw.drawn .arrow-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(0.55, 0.1, 0.3, 1); }
@@ -734,7 +734,7 @@ pre.who .cp { border-left-color: var(--v-rule); }
 .creator-tab {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 18px 28px 20px; border-radius: 12px 12px 0 0; background: var(--bg);
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--v-ink); text-decoration: none;
-  box-shadow: inset 0 3px 0 var(--v-terracotta); transition: padding 0.2s, color 0.2s;
+  box-shadow: inset 0 3px 0 var(--v-coral); transition: padding 0.2s, color 0.2s;
 }
 .creator-tab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .creator-tab:hover, .creator-tab:focus-visible { color: var(--accent); padding-bottom: 26px; }
@@ -745,3 +745,4 @@ pre.who .cp { border-left-color: var(--v-rule); }
   .arrow-wide { display: none; }
   .arrow-tall { display: block; }
 }
+.src { font-weight: 700; text-decoration: none; }

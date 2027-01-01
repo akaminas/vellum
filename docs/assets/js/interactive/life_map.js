@@ -1,9 +1,9 @@
 // life_map.js: a world choropleth of life expectancy at birth, 1950 to 2023, in the Equal Earth projection.
 //
 // Outlines from Natural Earth at 1:110 million (docs/data/world-110m.json, made by tools/make_world.py), values from
-// Our World in Data. Five classes of the teal ramp at the quintiles of the 2023 values, held fixed when the reader
+// Our World in Data. Five classes of the jade ramp at the quintiles of the 2023 values, held fixed when the reader
 // moves the year so that a colour means the same in 1950 as in 2023. Land without a value is the card colour with a
-// terracotta hatch. Small countries vanish on a world map, so a strip of ringed dots per continent sits under it; a
+// coral hatch. Small countries vanish on a world map, so a strip of ringed dots per continent sits under it; a
 // hover on either finds the country in both. Keyboard: tab to the map, then the arrow keys step through the countries
 // in rank order.
 import * as V from "../vellum-web.js";
@@ -21,8 +21,8 @@ const CSS = `
 .vmap .yr input[type=range] { flex: 1 1 120px; min-width: 0; -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
 .vmap .yr input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--v-grid); border-radius: 2px; }
 .vmap .yr input[type=range]::-moz-range-track { height: 4px; background: var(--v-grid); border-radius: 2px; }
-.vmap .yr input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--v-teal); border: 2px solid var(--v-surface); }
-.vmap .yr input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--v-teal); border: 2px solid var(--v-surface); }
+.vmap .yr input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--v-jade); border: 2px solid var(--v-surface); }
+.vmap .yr input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--v-jade); border: 2px solid var(--v-surface); }
 .vmap .yr output { font-family: var(--v-font-title); font-size: 1.6rem; color: var(--v-ink); font-variant-numeric: lining-nums; min-width: 3ch; }
 .vmap .readout { color: var(--v-secondary); font-size: 0.95rem; margin: 0 0 10px; max-width: 80ch; }
 .vmap .ptitle { font-weight: 700; color: var(--v-ink); font-size: 0.95rem; margin: 22px 0 2px; }
@@ -30,7 +30,7 @@ const CSS = `
 .vmap .psub { color: var(--v-muted); font-size: 0.85rem; margin: 0 0 6px; max-width: 80ch; }
 .vmap .mapbox, .vmap .stripbox { position: relative; touch-action: manipulation; }
 .vmap .mapg:focus { outline: none; }
-.vmap .mapg:focus-visible .focusring { stroke: var(--v-teal); stroke-width: 2; }
+.vmap .mapg:focus-visible .focusring { stroke: var(--v-jade); stroke-width: 2; }
 .vmap .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .vmap .tables.narrow { grid-template-columns: minmax(0, 1fr); }
 .vmap details.data-table { margin-top: 18px; }
@@ -125,7 +125,7 @@ let uid = 0;
 
 function draw(node, width, P, D, state) {
   const id = `vmap-hatch-${++uid}`, narrow = width < 620;
-  const ramp = P.sequential.teal.slice(1, 6);   // five steps of the teal ramp; dark twin: dark (less) to bright (more)
+  const ramp = P.sequential.jade.slice(1, 6);   // five steps of the jade ramp; dark twin: dark (less) to bright (more)
   const fill = (c, y) => { const v = c.values.get(y); return Number.isFinite(v) ? ramp[classOf(v, D.breaks)] : `url(#${id})`; };
   const r23 = ranked(D, BASE), hi = r23[0], lo = r23[r23.length - 1];
   const claim = `In ${BASE} life expectancy at birth ran from ${V.fmt(lo.values.get(BASE), 1)} years in ${lo.name} to ${V.fmt(hi.values.get(BASE), 1)} in ${hi.name}`;
@@ -212,7 +212,7 @@ function draw(node, width, P, D, state) {
     V.text(sg, -10, rowY[j] + rowH[j] / 2, ct, P, { size: 12.5, anchor: "end" });
   });
   const dotg = V.el("g", {}, sg);
-  const halo = V.el("circle", { r: dr + 1.2, fill: P.tone[1], stroke: P.surface, "stroke-width": 1.8, "pointer-events": "none", visibility: "hidden" }, sg);   // the highlighted country, in terracotta
+  const halo = V.el("circle", { r: dr + 1.2, fill: P.tone[1], stroke: P.surface, "stroke-width": 1.8, "pointer-events": "none", visibility: "hidden" }, sg);   // the highlighted country, in coral
   let dots = [];   // [{c, x, y}] in strip coordinates, for the nearest-dot hover
 
   // ---- tables

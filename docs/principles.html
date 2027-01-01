@@ -9,14 +9,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/vellum-tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="module" src="assets/js/site.js"></script>
 <!--/head-->
 <title>Principles · Vellum</title>
-<meta name="description" content="How a Vellum figure is made: the recipe, the removal test and the practices it avoids.">
+<meta name="description" content="The Vellum rules for scientific figures, with the source of each: message, encoding, colour, shape, type, layout, honesty, files.">
 </head>
 <body>
 <!--#header-->
@@ -37,19 +35,19 @@
       <div class="start-panel">
         <span class="mono-label">New to Vellum</span>
         <a class="start-item" href="guide.html">
-          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-teal);--ic-tint:var(--v-teal-tint);--ic-deep:var(--v-teal-deep)">
+          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-jade);--ic-tint:var(--v-jade-tint);--ic-deep:var(--v-jade-deep)">
             <circle cx="24" cy="24" r="24" style="fill:var(--ic-tint)"/>
             <path d="M6 18h36M6 26h36M6 34h36" style="stroke:var(--v-surface);stroke-width:1"/>
             <path d="M11 34 20 28 28 26 37 14" style="fill:none;stroke:var(--ic);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"/>
             <circle cx="11" cy="34" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
             <circle cx="20" cy="28" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
             <circle cx="28" cy="26" r="3.6" style="fill:var(--ic);stroke:var(--ic-tint);stroke-width:1.4"/>
-            <circle cx="37" cy="14" r="4.6" style="fill:var(--v-terracotta);stroke:var(--ic-tint);stroke-width:1.6"/>
+            <circle cx="37" cy="14" r="4.6" style="fill:var(--v-coral);stroke:var(--ic-tint);stroke-width:1.6"/>
           </svg>
           <span class="start-text"><b>Guide</b></span>
         </a>
         <a class="start-item" href="about.html">
-          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-terracotta);--ic-tint:var(--v-terracotta-tint);--ic-deep:var(--v-terracotta-deep)">
+          <svg class="start-ic" viewBox="0 0 48 48" aria-hidden="true" style="--ic:var(--v-coral);--ic-tint:var(--v-coral-tint);--ic-deep:var(--v-coral-deep)">
             <circle cx="24" cy="24" r="24" style="fill:var(--ic-tint)"/>
             <path d="M6 20h36M6 30h36" style="stroke:var(--v-surface);stroke-width:1"/>
             <path d="M14 15 23 34" style="fill:none;stroke:var(--ic-deep);stroke-width:3;stroke-linecap:round"/>
@@ -87,61 +85,127 @@
 
 <header class="page-head">
   <span class="eyebrow">Principles</span>
-  <h1>Principles</h1>
+  <h1>Rules for scientific figures</h1>
+  <p class="small muted">Each rule names its source: <a class="src" href="#references" title="Rougier et al. 2014">R</a>, <a class="src" href="#references" title="Zabala, course slides">Z</a>, <a class="src" href="#references" title="Science figure guide">S</a>, <a class="src" href="#references" title="Nature Reviews figure guides">N</a> (see <a href="#references">references</a>), or Vellum for a design decision of this style, which is a convention, not an empirical finding.</p>
   <ul class="toc">
-    <li><a href="#recipe">Recipe</a></li>
-    <li><a href="#removal">Removal test</a></li>
+    <li><a href="#message">Message</a></li>
+    <li><a href="#encoding">Encoding</a></li>
+    <li><a href="#colour-rules">Colour</a></li>
+    <li><a href="#shape">Shape</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#layout">Layout</a></li>
+    <li><a href="#honesty">Honesty</a></li>
+    <li><a href="#files">Files and journals</a></li>
+    <li><a href="#test">Tests</a></li>
     <li><a href="#never">Never</a></li>
     <li><a href="#references">References</a></li>
   </ul>
 </header>
 
-<h2 id="recipe">Recipe</h2>
+<h2 id="message">Message</h2>
 <ol class="rules">
-  <li>Write the claim in one sentence; it is the title.</li>
-  <li>Pick the form by the job of the data. <a href="forms.html">Chart forms</a>.</li>
-  <li>Pick the medium and take its sizes. <a href="media.html">Media</a>.</li>
-  <li>Assign tones in slot order, six at most.</li>
-  <li>Build the anatomy: title, unit line, end labels, hairline grid, footer. <a href="anatomy.html">Anatomy</a>.</li>
-  <li>Run the checklist and look at the render. <a href="checklist.html">Checklist</a>.</li>
-  <li>Save PDF for print and PNG at 300 dpi for screens.</li>
+  <li>Name the audience and the medium before drawing; a talk figure is not a paper figure. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>One figure, one point. Write it in a sentence; on screen it is the title, in a journal it opens the caption. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Ask whether a figure is needed: one or two numbers go in the text, exact values and small data sets in a table. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Every figure has a caption saying how to read it: symbols, intervals, sample, transformations. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
 </ol>
-
-<h2 id="removal">Removal test</h2>
-<div class="split">
-  <div class="prose">
-    <p>Remove the element or make it one flat colour. If no information is lost, delete it.</p>
-  </div>
-  <div>
-    <ul class="never">
-      <li>a gradient background</li>
-      <li>3D on 2D data</li>
-      <li>a glow, shadow, bevel or reflection</li>
-      <li>an outline on a bar or dot</li>
-      <li>a box around the plot</li>
-      <li>a legend for four series or fewer</li>
-    </ul>
-  </div>
-</div>
+<h2 id="encoding">Encoding</h2>
+<ol class="rules">
+  <li>Order quantities on position first, then length, then angle and area; colour intensity and volume are read least accurately. Channel effectiveness after Munzner. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Identity (hue, shape) for categories, magnitude channels (position, length, lightness) for ordered values; do not mix them. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>The simplest form that carries the message; dot plot with intervals for estimates, the observations shown for small samples. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Show variability. A bar of means hides it; use points, intervals, box or violin. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>A histogram's bin count changes its apparent shape. √N bins is a starting heuristic; check that the reading survives other widths. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Heat maps and maps: say how values were normalised and how rows were ordered; a map only when place is the message. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+</ol>
+<h2 id="colour-rules">Colour</h2>
+<ol class="rules">
+  <li>Every colour has a reason. If none, it is grey or ink. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Highlight and grey: the claimed series in its family, everything else in rule grey. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Sequential for low to high, diverging about a meaningful midpoint, qualitative for categories. No jet or rainbow. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Colour groups and relationships, consistently across panels and figures; not every element needs its own. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Never rely on colour alone, and not on red against green: add shape, position, label or hatch. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>The figure works in greyscale, except very complex ones. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Six families in a fixed order (coral, jade, violet, amber, leaf, berry), four steps each: <b>tint</b> for containers and bands, <b>fill</b> for bars, dots and shapes, <b>tone</b> for lines, <b>deep</b> for outlines and text on a tint. <span class="small muted">[Vellum]</span></li>
+</ol>
+<h2 id="shape">Shape: the flat-illustration mechanics</h2>
+<ol class="rules">
+  <li>Flat, soft fills with a deep outline of the same hue (0.9 pt). A fill may fall below 3:1 against the page only when that outline carries the edge. <span class="small muted">[Vellum]</span></li>
+  <li>Rounded corners (3 pt) on containers: boxes, cells, compartments. Never on bars or anything whose end is read as a value. <span class="small muted">[Vellum]</span></li>
+  <li>Markers: fill plus deep ring when there are at most 400 points of at least 12 pt². Denser clouds have no outline; use transparency or density. <span class="small muted">[Vellum]</span> <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Icons and drawings give context (a membrane, a nucleus); they do not replace a word that is shorter and clearer. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>No gradient, shadow, glow, bevel or 3D that carries no data. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>The look follows flat biological illustration; no BioRender asset is used. Nature Reviews states that BioRender figures will be redrawn; check a journal's terms before submitting any. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+</ol>
+<h2 id="type">Type and lines</h2>
+<ol class="rules">
+  <li>Sans serif: Arial or Helvetica (Liberation Sans where neither is installed). <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+  <li>Labels 6 to 9 pt at final size, panel letters 10 pt bold, at most three sizes in a journal figure. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+  <li>Nature Reviews sets all text at 8 pt, headings bold, and does not use italics or size for emphasis; follow it there. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Single-letter variables italic, multi-letter upright, vectors bold; units with superscripts: kJ mol⁻¹. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>No tilted text; avoid vertical text (unit line above the axis instead). <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a> <a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Text in ink or muted, not in series colours; on a tint, the deep step. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span> <span class="small muted">[Vellum]</span></li>
+  <li>No line thinner than 0.28 pt at final size. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+</ol>
+<h2 id="layout">Layout</h2>
+<ol class="rules">
+  <li>Read from top left, left to right or top to bottom; a circle only for a cycle or a radial design with a clear focus. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>At most six panels on a full page; lists of about five items. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Align to a grid with the software's tools, not by eye; equal spacing; white space separates. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Give the space to the data; no wasted white area, no uneven type across panels. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+  <li>Visual weight follows importance: the finding is the most salient thing. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a> <a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Label series directly; consistent colour, shape, orientation and order across panels. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+</ol>
+<h2 id="honesty">Honesty</h2>
+<ol class="rules">
+  <li>Bars start at zero. A cut range on another mark is stated. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Disc area, not radius, is proportional to the value. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>No pie or 3D chart to compare quantities. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Do not trust defaults: set ticks, ranges, sizes and colours deliberately, and check automatic rescaling. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Panels compared by eye share axes, or say that they do not. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Image processing must not add, remove or move information. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+</ol>
+<h2 id="files">Files and journals</h2>
+<ol class="rules">
+  <li>Graphs as vector (PDF, EPS, AI; SVG for the web), saved from the program that made them; photographs at 300 dpi or more at final size, never upsampled. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a> <a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Labels, arrows and scale bars stay editable on their own layer; do not flatten or outline them. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a> <a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Send panels as separate files as well as the assembled figure when asked. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span></li>
+  <li>Science: 9 cm (one column) or 18.3 cm (two), RGB. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span> Nature Reviews: at most 180 × 215 mm, CMYK. <span class="small muted">[<a class="src" href="#references" title="Nature Reviews figure guides">N</a>]</span> The colour modes conflict: follow the target journal, and proof CMYK, which mutes these fills.</li>
+  <li>Delete unused data and hidden objects from submitted files. <span class="small muted">[<a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+</ol>
+<h2 id="test">Before it leaves</h2>
+<ol class="rules">
+  <li>Look at it at final size. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Greyscale and colour-vision simulation. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a> <a class="src" href="#references" title="Science figure guide">S</a>]</span></li>
+  <li>Ask someone who has not seen the data what it says; compare with the claim. <span class="small muted">[<a class="src" href="#references" title="Zabala, course slides">Z</a> <a class="src" href="#references" title="Rougier et al. 2014">R</a>]</span></li>
+  <li>Removal test: delete any element whose removal loses no information. The deep outline stays only where it separates a fill from the page. <span class="small muted">[<a class="src" href="#references" title="Rougier et al. 2014">R</a> <a class="src" href="#references" title="Zabala, course slides">Z</a>]</span></li>
+  <li>Run the <a href="checklist.html">checklist</a>. <span class="small muted">[Vellum]</span></li>
+</ol>
 
 <h2 id="never">Never</h2>
 <ul class="never">
-  <li>a dashed gridline</li>
-  <li>a rainbow scale</li>
-  <li>a pie with more than six slices</li>
-  <li>a noun-phrase title</li>
-  <li>text in a series colour</li>
+  <li>a rainbow or jet scale</li>
+  <li>a pie or 3D chart for comparison</li>
+  <li>a radius-scaled circle</li>
+  <li>a truncated bar</li>
+  <li>colour as the only code, or red against green</li>
+  <li>tilted text</li>
   <li>a seventh series colour</li>
-  <li>a circular form unless the angle means something</li>
-  <li>3D axes, except a surface or 3D scatter with a 2D twin</li>
+  <li>a flattened label on a photograph</li>
+  <li>a noun-phrase title on a slide or screen</li>
 </ul>
 
 <h2 id="references">References</h2>
 <div class="prose">
   <ul>
+    <li>R: Rougier, N. P., Droettboom, M. and Bourne, P. E. (2014). <a href="https://doi.org/10.1371/journal.pcbi.1003833">Ten simple rules for better figures</a>. PLOS Computational Biology 10(9), e1003833.</li>
+    <li>Z: Zabala, A. Designing more effective scientific figures. Cancer Research UK course slides (unpublished teaching material; not peer reviewed).</li>
+    <li>S: Science. Guide to preparing figures (author guide, 2025 copy).</li>
+    <li>N: Nature Reviews. Guide to designing figures; Guide to preparing figures (author guides).</li>
     <li>Ottosson, B. (2020). <a href="https://bottosson.github.io/posts/oklab/">A perceptual color space for image processing</a> (OKLab).</li>
     <li>Machado, G. M., Oliveira, M. M. and Fernandes, L. A. F. (2009). <a href="https://doi.org/10.1109/TVCG.2009.113">A physiologically-based model for simulation of color vision deficiency</a>. IEEE TVCG 15(6), 1291–1298.</li>
   </ul>
+  <p class="small muted">The journal guides are production rules for those journals, and change: check the current version before submitting.</p>
 </div>
 
 </main>
@@ -160,7 +224,7 @@
       <li><a href="forms.html">Forms</a></li><li><a href="tools.html">Tools</a></li><li><a href="checklist.html">Checklist</a></li>
       <li><a href="https://github.com/akaminas/vellum">GitHub</a></li><li><a href="downloads/vellum-style.zip">Download</a></li>
     </ul>
-    <p class="footer-stamp">Built from <code>style/vellum.json</code> · git dc52f5c</p>
+    <p class="footer-stamp">Built from <code>style/vellum.json</code> · git c625bd8</p>
   </div>
 </footer>
 <!--/footer-->
