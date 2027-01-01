@@ -51,25 +51,6 @@
   }
  },
  {
-  "id": "gradients",
-  "group": "colour",
-  "title": "Lightness carries the order, hue adds the range",
-  "subtitle": "The three named gradients over their greyscale, their OKLCH lightness and chroma, the jade ramp, the diverging scale and the grey middle of two joined complements",
-  "kind": "colour",
-  "form": "gradient sheet",
-  "medium": "screen",
-  "tool": "matplotlib",
-  "data": "style/vellum.json; OKLCH and luminance computed with generators/colorlab.py",
-  "script": "examples/python/colour/gradients_sheet.py",
-  "alt": "Three nine-stop gradients (lagoon, ember, shore) each over a greyscale strip that darkens evenly; lightness falls 0.072 per stop and chroma rises from 0.021 to 0.141 and back. Jade joined directly to coral in OKLab drops to chroma 0.034 in the middle (#928570).",
-  "note": "Light: mean lightness step 0.072 (smallest 0.070), chroma peak 0.141; jade–coral OKLab middle #928570 at C 0.034 (ends 0.113, 0.151). Dark: step 0.070, peak 0.140, middle #B7BBA7 at C 0.028.",
-  "files": {
-   "light": "figures/colour/gradients_light.png",
-   "dark": "figures/colour/gradients_dark.png",
-   "pdf": "figures/colour/gradients_light.pdf"
-  }
- },
- {
   "id": "lightness_trap",
   "group": "colour",
   "title": "At equal lightness six muted hues are six greys; alternating lightness separates them",
@@ -161,6 +142,25 @@
    "light": "figures/colour/palette_light.png",
    "dark": "figures/colour/palette_dark.png",
    "pdf": "figures/colour/palette_light.pdf"
+  }
+ },
+ {
+  "id": "gradients",
+  "group": "colour",
+  "title": "Lightness carries the order, hue adds the range",
+  "subtitle": "The three named gradients over their greyscale, their OKLCH lightness and chroma, the jade ramp, the diverging scale and the grey middle of two joined complements",
+  "kind": "colour",
+  "form": "gradient sheet",
+  "medium": "screen",
+  "tool": "matplotlib",
+  "data": "style/vellum.json; OKLCH and luminance computed with generators/colorlab.py",
+  "script": "examples/python/colour/gradients_sheet.py",
+  "alt": "Three nine-stop gradients (lagoon, ember, shore) each over a greyscale strip that darkens evenly; lightness falls 0.072 per stop and chroma rises from 0.021 to 0.141 and back. Jade joined directly to coral in OKLab drops to chroma 0.034 in the middle (#928570).",
+  "note": "Light: mean lightness step 0.072 (smallest 0.070), chroma peak 0.141; jade–coral OKLab middle #928570 at C 0.034 (ends 0.113, 0.151). Dark: step 0.070, peak 0.140, middle #B7BBA7 at C 0.028.",
+  "files": {
+   "light": "figures/colour/gradients_light.png",
+   "dark": "figures/colour/gradients_dark.png",
+   "pdf": "figures/colour/gradients_light.pdf"
   }
  }
 ]

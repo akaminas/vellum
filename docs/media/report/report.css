@@ -81,6 +81,8 @@ h1, h2, h3 { font-family: var(--v-font-title); font-weight: 400; color: var(--v-
 h1 { font-size: 28pt; line-height: 1.1; margin: 0 0 3.5mm; }
 h2 { font-size: 22pt; line-height: 1.15; margin: 4.5mm 0 2.4mm; }
 .grid > h2:first-child { margin-top: 0; }
+#page-3 h2 { margin: 3mm 0 1.6mm; }                    /* page 3 is the fullest: tighter, so the ask stays off the folio */
+#page-3 .sources p { line-height: 1.25; margin-bottom: 1.6mm; }
 h3 { font-size: 14pt; line-height: 1.2; margin: 0 0 1.8mm; }
 h4 { font: 700 10.5pt/1.3 var(--v-font-body); color: var(--v-ink); margin: 0 0 1mm; }
 h2 .num { color: var(--v-muted); margin-right: 4mm; }
