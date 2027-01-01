@@ -60,7 +60,8 @@ jobs:
         timeout-minutes: 20
         shell: pwsh
         run: |
-          tlmgr install standalone beamer beamerposter pgf pgfplots xcolor qrcode fontspec unicode-math tex-gyre firamath notomath lm-math geometry type1cm fp xkeyval etoolbox translator hyperref booktabs 2>&1 | Tee-Object -Append -FilePath setup.log
+          # what the .tex files read (lualatex -recorder), plus the Fira Math font
+          tlmgr install amscls amsfonts amsmath auxhook beamer beamerposter bigintcalc bitset cm epstopdf-pkg etoolbox firamath fontspec fp geometry gettitlestring graphics graphics-cfg graphics-def hycolor hyperref iftex infwarerr intcalc kvdefinekeys kvoptions kvsetkeys l3backend l3kernel l3packages latexconfig lm lm-math ltxcmds lua-uni-algos lualatex-math lualibs luaotfload luatex85 notomath pdfescape pdftexcmds pgf pgfplots qrcode refcount rerunfilecheck standalone stringenc tex-gyre tex-ini-files tools translator type1cm unicode-data unicode-math uniquecounter url xcolor xkeyval 2>&1 | Tee-Object -Append -FilePath setup.log
           lualatex --version
       - name: Build everything
         id: build
@@ -92,12 +93,20 @@ jobs:
               for block in fails[:8]:                 # GitHub keeps ten annotations a step
                   note(block[:200] + "\n...\n" + block[-1500:])
           PY
+      # renders only from a build that succeeded: otherwise docs/ and style/ are the committed files, not Windows output
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: vellum-windows
           path: |
             docs/
             style/
             build.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: vellum-windows-logs
+          path: |
+            build.log
             setup.log
+          if-no-files-found: ignore
