@@ -13,6 +13,7 @@ import html, json, os, re, shutil, subprocess, zipfile
 from PIL import Image
 import site_blocks as blocks
 import site_icons as icons
+import asset_version as assets
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOCS = os.path.join(REPO, "docs")
@@ -344,8 +345,22 @@ def pages(items):
     for m in missing: print("missing figure:", m)
 
 
+# ---------------------------------------------------------------- 5. cache busting
+
+def stamp_assets():
+    """?v=<hash> on every link to the site's CSS and JavaScript, and an import map for the modules' own imports."""
+    v = assets.version()
+    for p in assets.pages():
+        with open(p, encoding="utf-8") as f: t = f.read()
+        new = assets.LINK.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={v}{m.group(3)}", t)
+        new = fill(new, "importmap", assets.import_map(v))
+        if new != t: write(p, new)
+    return v
+
+
 if __name__ == "__main__":
     style(); data()
     items = manifests()
     pages(items)
+    stamp_assets()
     print(f"built: {len(items)} gallery items")
