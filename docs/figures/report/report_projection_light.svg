@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2027-01-01T17:54:04.450824</dc:date>
+    <dc:date>2027-01-01T18:26:57.690740</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -192,7 +192,7 @@ z
      <g id="line2d_5">
       <path d="M 21.6 149.38 
 L 249.080315 149.38 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_5">
@@ -261,7 +261,7 @@ z
      <g id="line2d_7">
       <path d="M 21.6 110.056923 
 L 249.080315 110.056923 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_6">
@@ -291,7 +291,7 @@ z
      <g id="line2d_9">
       <path d="M 21.6 70.733846 
 L 249.080315 70.733846 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #e9e6ee; stroke-width: 0.5; stroke-linecap: round"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_7">
@@ -305,7 +305,7 @@ L 249.080315 70.733846
    </g>
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="m139e322819" d="M 164.692456 -98.558939 
+     <path id="m770007f591" d="M 164.692456 -98.558939 
 L 164.692456 -92.455925 
 L 166.526975 -93.109683 
 L 168.361494 -93.763228 
@@ -400,8 +400,8 @@ L 164.692456 -98.558939
 z
 "/>
     </defs>
-    <g clip-path="url(#p1e82697135)">
-     <use xlink:href="#m139e322819" x="0" y="182.5" style="fill: #f8e3c6; fill-opacity: 0.7"/>
+    <g clip-path="url(#pf5f15591d1)">
+     <use xlink:href="#m770007f591" x="0" y="182.5" style="fill: #f8e3c6; fill-opacity: 0.7"/>
     </g>
    </g>
    <g id="line2d_11">
@@ -425,7 +425,7 @@ L 142.678232 94.94923
 L 150.016307 92.29701 
 L 157.354382 89.644789 
 L 164.692456 86.992568 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #c98700; stroke-width: 0.7; stroke-linecap: round"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #c98700; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="line2d_12">
     <path d="M 164.692456 86.992568 
@@ -473,7 +473,7 @@ L 239.907722 59.807303
 L 241.74224 59.144248 
 L 243.576759 58.481193 
 L 245.411278 57.818138 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke-dasharray: 0.7,2.1; stroke-dashoffset: 0; stroke: #c98700; stroke-width: 0.7"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke-dasharray: 0.7,2.1; stroke-dashoffset: 0; stroke: #c98700; stroke-width: 0.7"/>
    </g>
    <g id="patch_3">
     <path d="M 21.6 149.38 
@@ -505,7 +505,7 @@ L 172.030531 94.983601
 L 179.368606 103.254031 
 L 186.70668 89.295911 
 L 194.044755 85.130811 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #c6553a; stroke-width: 1.8; stroke-linecap: round"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #c6553a; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="text_8">
     <!-- world, 73.2 in 2023: -->
@@ -1948,11 +1948,11 @@ z
    <g id="line2d_14">
     <path d="M 194.044755 85.130811 
 L 194.044755 76.383684 
-" clip-path="url(#p1e82697135)" style="fill: none; stroke: #231f2b; stroke-width: 0.7"/>
+" clip-path="url(#pf5f15591d1)" style="fill: none; stroke: #231f2b; stroke-width: 0.7"/>
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m11e3dfe02b" d="M 0 2.738613 
+     <path id="mf817fff55b" d="M 0 2.738613 
 C 0.726289 2.738613 1.422928 2.450055 1.936492 1.936492 
 C 2.450055 1.422928 2.738613 0.726289 2.738613 0 
 C 2.738613 -0.726289 2.450055 -1.422928 1.936492 -1.936492 
@@ -1964,8 +1964,8 @@ C -1.422928 2.450055 -0.726289 2.738613 0 2.738613
 z
 " style="stroke: #772c1a; stroke-width: 0.9"/>
     </defs>
-    <g clip-path="url(#p1e82697135)">
-     <use xlink:href="#m11e3dfe02b" x="194.044755" y="85.130811" style="fill: #c6553a; stroke: #772c1a; stroke-width: 0.9"/>
+    <g clip-path="url(#pf5f15591d1)">
+     <use xlink:href="#mf817fff55b" x="194.044755" y="85.130811" style="fill: #c6553a; stroke: #772c1a; stroke-width: 0.9"/>
     </g>
    </g>
   </g>
@@ -2131,7 +2131,7 @@ z
    </g>
   </g>
   <g id="text_14">
-   <!-- Our World in Data (UN WPP 2024 and others), 2000–2023 · make_report.py · git 4f5aae4 -->
+   <!-- Our World in Data (UN WPP 2024 and others), 2000–2023 · make_report.py · git de57f30 -->
    <g style="fill: #6f6a7a" transform="translate(0 178.513047) scale(0.06 -0.06)">
     <defs>
      <path id="LiberationSans-32" d="M 4672 2222 
@@ -2450,18 +2450,18 @@ z
     <use xlink:href="#LiberationSans-4c" transform="translate(3525.578125 0)"/>
     <use xlink:href="#LiberationSans-57" transform="translate(3547.796875 0)"/>
     <use xlink:href="#LiberationSans-3" transform="translate(3575.578125 0)"/>
-    <use xlink:href="#LiberationSans-17" transform="translate(3603.359375 0)"/>
-    <use xlink:href="#LiberationSans-49" transform="translate(3658.96875 0)"/>
-    <use xlink:href="#LiberationSans-18" transform="translate(3686.75 0)"/>
-    <use xlink:href="#LiberationSans-44" transform="translate(3742.359375 0)"/>
-    <use xlink:href="#LiberationSans-44" transform="translate(3797.96875 0)"/>
-    <use xlink:href="#LiberationSans-48" transform="translate(3853.578125 0)"/>
-    <use xlink:href="#LiberationSans-17" transform="translate(3909.1875 0)"/>
+    <use xlink:href="#LiberationSans-47" transform="translate(3603.359375 0)"/>
+    <use xlink:href="#LiberationSans-48" transform="translate(3658.96875 0)"/>
+    <use xlink:href="#LiberationSans-18" transform="translate(3714.578125 0)"/>
+    <use xlink:href="#LiberationSans-1a" transform="translate(3770.1875 0)"/>
+    <use xlink:href="#LiberationSans-49" transform="translate(3825.796875 0)"/>
+    <use xlink:href="#LiberationSans-16" transform="translate(3853.578125 0)"/>
+    <use xlink:href="#LiberationSans-13" transform="translate(3909.1875 0)"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p1e82697135">
+  <clipPath id="pf5f15591d1">
    <rect x="21.6" y="47.14" width="227.480315" height="102.24"/>
   </clipPath>
  </defs>

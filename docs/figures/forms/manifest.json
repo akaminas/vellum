@@ -36,6 +36,24 @@
   }
  },
  {
+  "id": "beeswarm",
+  "group": "forms",
+  "title": "The median Japanese car did 32 miles to the gallon, the median American car 18",
+  "subtitle": "Fuel economy of 398 cars sold 1970–1982, one dot per car, by origin of the maker · bar: median",
+  "kind": "scientific",
+  "form": "beeswarm",
+  "medium": "screen",
+  "tool": "matplotlib",
+  "data": "Auto MPG, Quinlan (1993), 398 cars with a recorded fuel economy, 1970–1982",
+  "script": "examples/python/forms/beeswarm.py",
+  "alt": "Beeswarm of fuel economy by origin. Medians: American 18, European 26 and Japanese 32 miles per gallon.",
+  "files": {
+   "light": "figures/forms/beeswarm_light.png",
+   "dark": "figures/forms/beeswarm_dark.png",
+   "pdf": "figures/forms/beeswarm_light.pdf"
+  }
+ },
+ {
   "id": "boxplot",
   "group": "forms",
   "title": "Fish richness climbs from 5 species per site near the source to 22 near the mouth",
@@ -327,24 +345,6 @@
    "light": "figures/forms/violin_light.png",
    "dark": "figures/forms/violin_dark.png",
    "pdf": "figures/forms/violin_light.pdf"
-  }
- },
- {
-  "id": "beeswarm",
-  "group": "forms",
-  "title": "The median Japanese car did 32 miles to the gallon, the median American car 18",
-  "subtitle": "Fuel economy of 398 cars sold 1970–1982, one dot per car, by origin of the maker · bar: median",
-  "kind": "scientific",
-  "form": "beeswarm",
-  "medium": "screen",
-  "tool": "matplotlib",
-  "data": "Auto MPG, Quinlan (1993), 398 cars with a recorded fuel economy, 1970–1982",
-  "script": "examples/python/forms/beeswarm.py",
-  "alt": "Beeswarm of fuel economy by origin. Medians: American 18, European 26 and Japanese 32 miles per gallon.",
-  "files": {
-   "light": "figures/forms/beeswarm_light.png",
-   "dark": "figures/forms/beeswarm_dark.png",
-   "pdf": "figures/forms/beeswarm_light.pdf"
   }
  }
 ]
