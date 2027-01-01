@@ -1,4 +1,4 @@
-# Builds every example on Windows (real Arial, Edge, R, TeX Live) and keeps the renders as a downloadable artifact.
+# Builds every example on Windows (real Arial, Edge, R, TinyTeX) and keeps the renders as a downloadable artifact.
 # PowerPoint is not on the runner, so slide previews come from LibreOffice.
 name: windows
 on:
@@ -15,7 +15,6 @@ jobs:
     timeout-minutes: 120
     env:
       PYTHONUTF8: "1"
-      TEXLIVE_PREFETCH: "0"        # parallel prefetch (aria2c) hung on this runner at the first package
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,32 +50,18 @@ jobs:
         run: |
           choco install poppler libreoffice-fresh -y --no-progress 2>&1 | Tee-Object -Append -FilePath setup.log
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      # TeX Live from one fixed CTAN mirror: the MiKTeX package on Chocolatey times out on this runner
-      - name: TeX Live
+      # TinyTeX (a small TeX Live): running install-tl ourselves hung at its first package on this runner,
+      # and the MiKTeX package on Chocolatey timed out
+      - uses: r-lib/actions/setup-tinytex@v2
+        id: tinytex
+        timeout-minutes: 15
+      - name: LaTeX packages
         id: texlive
-        timeout-minutes: 40
+        timeout-minutes: 20
         shell: pwsh
         run: |
-          $ErrorActionPreference = "Stop"
-          try {
-            "TEXLIVE: download" | Tee-Object -Append -FilePath setup.log
-            curl.exe -sSfL --retry 5 -o install-tl.zip https://mirrors.mit.edu/CTAN/systems/texlive/tlnet/install-tl.zip
-            "TEXLIVE: unpack" | Tee-Object -Append -FilePath setup.log
-            Expand-Archive install-tl.zip -DestinationPath $env:RUNNER_TEMP\install-tl
-            $installer = Get-ChildItem $env:RUNNER_TEMP\install-tl -Recurse -Filter install-tl-windows.bat | Select-Object -First 1
-            @("selected_scheme scheme-basic", "TEXDIR C:/texlive", "tlpdbopt_install_docfiles 0",
-              "tlpdbopt_install_srcfiles 0") | Set-Content texlive.profile -Encoding ascii
-            "TEXLIVE: install $($installer.FullName)" | Tee-Object -Append -FilePath setup.log
-            & $installer.FullName -no-gui -profile texlive.profile -prefetch 0 -repository https://mirrors.mit.edu/CTAN/systems/texlive/tlnet 2>&1 | Tee-Object -Append -FilePath setup.log
-            $bin = "C:\texlive\bin\windows"
-            $bin | Out-File -Append -FilePath $env:GITHUB_PATH
-            "TEXLIVE: collections" | Tee-Object -Append -FilePath setup.log
-            & "$bin\tlmgr.bat" install collection-latexrecommended collection-latexextra collection-pictures collection-luatex collection-fontsrecommended collection-mathscience tex-gyre notomath firamath 2>&1 | Tee-Object -Append -FilePath setup.log
-            & "$bin\lualatex.exe" --version
-          } catch {
-            "TEXLIVE ERROR: $_" | Tee-Object -Append -FilePath setup.log
-            exit 1
-          }
+          tlmgr install standalone beamer beamerposter pgf pgfplots xcolor qrcode fontspec unicode-math tex-gyre firamath notomath lm-math geometry type1cm fp xkeyval etoolbox translator hyperref booktabs 2>&1 | Tee-Object -Append -FilePath setup.log
+          lualatex --version
       - name: Build everything
         id: build
         timeout-minutes: 40
