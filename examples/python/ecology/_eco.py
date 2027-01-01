@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *                                       # noqa: F401,F403
 from matplotlib import patheffects as pe
 import logging
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 ECO = os.path.join(DATA, "ecology")
 

@@ -150,7 +150,7 @@ for i, t in enumerate(TIPS):
 MAIN = {g: max(r, key=lambda r: r[1] - r[0]) for g, r in RUNS.items()}
 ORDER = sorted(RUNS, key=lambda g: sum(MAIN[g]) / 2)
 NUM = {g: i + 1 for i, g in enumerate(ORDER)}
-SLOTS = [0, 2, 3, 4, 5]                                                 # teal, indigo, ochre, mauve, moss; terracotta is the claim
+SLOTS = [0, 2, 3, 4, 5]                                                 # jade, violet, amber, berry, leaf; coral is the claim
 SLOT = {g: SLOTS[i % len(SLOTS)] for i, g in enumerate(ORDER)}
 REP = {g: next(t for t in TIPNAMES if GENUS(t) == rep) for g, _, rep in GROUPS}
 LETTER = {f: "ABCDEFG"[i] for i, f in enumerate(sorted(FAMILIES, key=lambda f: min(t.y for t in tips_of(ROOT) if FAMILY[GENUS(t.tip)] == f)))}

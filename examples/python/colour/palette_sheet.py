@@ -12,7 +12,7 @@ from _common import *
 from matplotlib.patches import Rectangle
 sys.path.insert(0, os.path.join(REPO, "generators"))
 import colorlab as CL
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "style/vellum.json, checks computed with generators/colorlab.py"
 W, H = 7.2, 9.15                     # inches; the sheet is drawn in inch coordinates, y downward
@@ -85,7 +85,7 @@ def draw(V):
                     color=V.ink if chip or c_ink >= c_sur else V.surface,
                     bbox=dict(boxstyle="round,pad=0.12,rounding_size=0.08", fc=V.card, ec="none") if chip else None)
     # diverging
-    header(ax, V, 6.25, "Diverging, terracotta to teal through a neutral", "polarity only; the neutral sits on the baseline")
+    header(ax, V, 6.25, "Diverging, coral to jade through a neutral", "polarity only; the neutral sits on the baseline")
     w = (X1 - X0) / 11
     for k, col in enumerate(V.diverging):
         ax.add_patch(Rectangle((X0 + k * w, 6.35), w - 0.025, 0.3, facecolor=col, edgecolor="none"))

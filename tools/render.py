@@ -16,9 +16,11 @@ BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 
 
 def browser():
-    for b in BROWSERS:
-        if os.path.exists(b): return b
-    sys.exit("no Edge or Chrome found")
+    """The first of: $VELLUM_BROWSER, Edge or Chrome on Windows, chrome or chromium on the PATH."""
+    found = [os.environ.get("VELLUM_BROWSER")] + BROWSERS + [shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser")]
+    for b in found:
+        if b and os.path.exists(b): return b
+    sys.exit("no Edge or Chrome found: set VELLUM_BROWSER to the executable")
 
 
 def url(path):
@@ -30,6 +32,7 @@ def run(args):
     profile = tempfile.mkdtemp(prefix="vellum-render-")   # one profile per call, so parallel renders never collide
     base = [browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}",
             "--run-all-compositor-stages-before-draw", "--virtual-time-budget=4000"]
+    if getattr(os, "geteuid", lambda: 1)() == 0: base.append("--no-sandbox")       # Chromium refuses to run as root otherwise
     try:
         subprocess.run(base + args, check=True, capture_output=True, timeout=120)
     finally:

@@ -1,5 +1,5 @@
 /* report.css: an A4 report in the Vellum style (note 1331.02).
-   A4, 20 mm margins, 12 columns with 4 mm gutters; body 10.5 pt Corbel (then Lato) at 1.35; headings in Palatino,
+   A4, 20 mm margins, 12 columns with 4 mm gutters; body 10.5 pt Arial (or Liberation Sans) at 1.35; headings in Arial,
    section 22 pt and subsection 14 pt; captions 9 pt in secondary; figures span 8 or 12 columns, notes and tiles 4.
    The sheets are print and stay light in every theme: the light tokens are fixed on .sheet (generated block above).
    Only the backdrop around them follows the site's dark mode. */
@@ -66,10 +66,10 @@ h2 .num { color: var(--v-muted); margin-right: 4mm; }
 .summary li { counter-increment: claim; position: relative; padding-left: 6mm; margin: 0 0 1.3mm; text-wrap: pretty; }
 .summary li::before { content: counter(claim); position: absolute; left: 0; font-family: var(--v-font-title); color: var(--v-muted); }
 
-/* ---- stat tiles and key messages: cream cards; a key message has the 2 pt teal rule on the left, nothing else */
+/* ---- stat tiles and key messages: cream cards; a key message has the 2 pt jade rule on the left, nothing else */
 .tile, .key { background: var(--v-card); padding: 2.4mm 3.5mm 0.8mm; margin: 0 0 2.6mm; }
 .tiles { padding-top: 1mm; }
-.key { border-left: 2pt solid var(--v-teal); }
+.key { border-left: 2pt solid var(--v-jade); }
 .tile .n, .key .n {
   font-size: 20pt; line-height: 1; color: var(--v-ink); margin: 0 0 1.2mm;
   font-variant-numeric: lining-nums tabular-nums;

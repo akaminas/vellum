@@ -13,7 +13,7 @@ import logging
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 from matplotlib.transforms import Affine2D, ScaledTranslation
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = "Hannah Fairfield, \"Driving Shifts Into Reverse\", The New York Times, 2 May 2010; via vega-datasets 2.8.0"
 D = load_json("driving.json")
@@ -125,8 +125,8 @@ def place_unit(fig, ax, V, text, color, side):
 META = dict(title=TITLE, subtitle=SUB, kind="scientific", form="line chart with a second y axis", medium="screen", tool="matplotlib",
             data="Miles driven per capita and petrol price in 2010 dollars, United States, 1956–2010 (Fairfield, NYT 2010; vega-datasets)",
             script=rel(__file__),
-            alt=(f"Two lines on two y axes, 1956 to 2010: miles driven per person (left axis, teal) rises from {miles[0]:,.0f} to a peak "
-                 f"of {miles.max():,.0f} in {PEAK_MILES}; the price of a gallon of petrol in 2010 dollars (right axis, terracotta) "
+            alt=(f"Two lines on two y axes, 1956 to 2010: miles driven per person (left axis, jade) rises from {miles[0]:,.0f} to a peak "
+                 f"of {miles.max():,.0f} in {PEAK_MILES}; the price of a gallon of petrol in 2010 dollars (right axis, coral) "
                  f"falls {-P:.0f} % from ${gas[at(Y0)]:.2f} in {Y0} to ${gas[at(Y1)]:.2f} in {Y1}, while driving per person rises "
                  f"{M:.0f} %. The price peaks at ${gas.max():.2f} in {Y2}."))
 

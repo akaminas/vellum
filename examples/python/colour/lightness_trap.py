@@ -1,7 +1,7 @@
 """lightness_trap.py: the equal-lightness trap of colour theory, step 4.
 
 a: the six Vellum hue angles in slot order rebuilt with colorlab at ONE OKLCH lightness (the mean lightness of the
-tones) and chroma 0.085. b: the Vellum tones themselves, whose lightness alternates. Each set colours the same four-line
+tones) and chroma 0.09. b: the Vellum tones themselves, whose lightness alternates. Each set colours the same four-line
 chart (period life expectancy of four continents, Our World in Data), is shown again in greyscale, and as six swatches over
 their greys, with the smallest distance between neighbouring slots computed in colour, in greyscale and under
 colour-vision deficiency. The left set is a demonstration and is not part of the palette.
@@ -12,7 +12,7 @@ from _common import *
 from matplotlib.patches import Rectangle
 sys.path.insert(0, os.path.join(REPO, "generators"))
 import colorlab as CL
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: UN WPP (2024) and others, processed by Our World in Data (CC BY 4.0); colours from style/vellum.json and colorlab"
 W, H = 7.2, 5.4
@@ -28,9 +28,9 @@ def grey(h):
 
 
 def sets(V):
-    """The equal-lightness set (same hues, one L, C 0.085) and the Vellum tones, with their neighbour distances."""
+    """The equal-lightness set (same hues, one L, C 0.09) and the Vellum tones, with their neighbour distances."""
     L = float(np.mean([CL.hex_to_oklch(t)[0] for t in V.tones()]))
-    eq = [CL.oklch_to_hex(L, 0.085, h) for h in HUES]; assert all(ok for _, ok in eq)    # all six inside sRGB
+    eq = [CL.oklch_to_hex(L, 0.09, h) for h in HUES]; assert all(ok for _, ok in eq)    # all six inside sRGB
     out = []
     for cols in ([h for h, _ in eq], V.tones()):
         pairs = list(zip(cols[:-1], cols[1:]))
@@ -58,7 +58,7 @@ def draw(V):
     L, (eq, ve) = sets(V)
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis("off"); ax.set_zorder(-1)
-    for k, (x, S, claim) in enumerate(((0.15, eq, f"a  Six hues at one lightness, L {L:.2f}, C 0.085"),
+    for k, (x, S, claim) in enumerate(((0.15, eq, f"a  Six hues at one lightness, L {L:.2f}, C 0.09"),
                                         (3.75, ve, "b  The Vellum tones, lightness alternating"))):
         ax.text(x, 1.02, claim, fontsize=V.sz["panel_title"], fontweight="bold", color=V.ink, va="baseline")
         a = chart(fig, V, x + 0.3, 1.38, S["cols"][:4], True)
@@ -91,7 +91,7 @@ def meta():
         data="Period life expectancy of four continents, UN WPP (2024) and others, processed by Our World in Data; colours from style/vellum.json "
              "and generators/colorlab.py",
         script=rel(__file__),
-        alt=f"Two versions of the same four-line chart. Left: the six Vellum hues rebuilt at one lightness (L {L:.2f}, C 0.085); in greyscale "
+        alt=f"Two versions of the same four-line chart. Left: the six Vellum hues rebuilt at one lightness (L {L:.2f}, C 0.09); in greyscale "
             f"the lines are the same grey (smallest neighbour distance {eq['grey']:.1f}). Right: the Vellum tones, whose lightness alternates; "
             f"in greyscale the lines stay apart (smallest distance {ve['grey']:.1f}).",
         note=f"Smallest neighbour distance (OKLab × 100), light twin. Equal lightness: {fmt(eq)}. Vellum tones: {fmt(ve)}. "

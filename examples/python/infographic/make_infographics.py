@@ -70,7 +70,7 @@ def kicker(g, y, left, right):
     return box("kick", g.x(0), y, g.w(12), 32, f"<span>{escape(left)}</span><span>{escape(right)}</span>")
 
 
-def section(g, y, h, n, title, lead, c0=0, span=12, tsize=30, lsize=19, lh=27, nw=48):
+def section(g, y, h, n, title, lead, c0=0, span=12, tsize=27, lsize=18, lh=27, nw=48):
     """A numbered section head: a rule, the number in muted small caps, a serif claim, one lead in secondary."""
     w = g.w(span) - nw - G
     fits(title, tsize, w, 1, "title"); fits(lead, lsize, w, 2)
@@ -102,7 +102,7 @@ def world_map(F, w, ox=0, oy=0, labels=(), small=False, tsize=15, lat0=-56, lat1
     k, _ = bins(F)
     parts = [f'<path d="{m.outline(lat0, lat1)}" fill="none" stroke="{"var(--v-grid)"}" stroke-width="1"/>']
     for e, geom in F["shapes"]:
-        fill = "var(--v-grid)" if e is None else "var(--v-teal-tint)" if k(e) == 0 else f"var(--fall-{k(e)})"
+        fill = "var(--v-grid)" if e is None else "var(--v-jade-tint)" if k(e) == 0 else f"var(--fall-{k(e)})"
         parts.append(f'<path d="{m.path(geom)}" fill="{fill}" stroke="var(--v-surface)" stroke-width="{0.5 if small else 0.7}" stroke-linejoin="round"/>')
     return m, parts
 
@@ -114,7 +114,7 @@ def legend_bar(F, x, y, sw, h, tsize, title=True):
     if title: p.append(T(x, y - 0.9 * tsize, "fall in life expectancy, years", tsize, "muted"))
     for i in range(NB):
         xx = x + i * (sw + 2) + (8 if i else 0)
-        p.append(RECT(xx, y, sw, h, "var(--v-teal-tint)" if i == 0 else f"var(--fall-{i})", raw=True))
+        p.append(RECT(xx, y, sw, h, "var(--v-jade-tint)" if i == 0 else f"var(--fall-{i})", raw=True))
     p.append(T(x + sw / 2, y + h + 0.85 * tsize, "none", tsize, "muted", "middle"))
     for j, t in enumerate(edges):
         xx = x + 8 + (j + 1) * (sw + 2) - 1
@@ -131,7 +131,7 @@ def pan_low(F, series):
 
 
 def story_main_chart(F, w, h, sm=15):
-    """01: the world line on top of the six UN regions, the pandemic fall in terracotta, milestones and the famine."""
+    """01: the world line on top of the six UN regions, the pandemic fall in coral, milestones and the famine."""
     Wd, R = F["world"], F["regions"]
     yr0, yr1 = F["start"], F["last"]
     base, low = F["base"], F["low"]
@@ -148,7 +148,7 @@ def story_main_chart(F, w, h, sm=15):
         p.append(L(X(yy), b, X(yy), b + 5, "rule", 1)); p.append(T(X(yy), b + 17, str(yy), sm, "muted", "middle"))
     p.append(T(0, 6, "life expectancy at birth, years", sm, "muted"))
     # the pandemic years as a faint band, named at its foot
-    p.append(RECT(X(base), t - 4, X(low) - X(base), b - t + 4, "terracotta-tint", op=0.4))
+    p.append(RECT(X(base), t - 4, X(low) - X(base), b - t + 4, "coral-tint", op=0.4))
     # regions, faint; end labels for regions and the world spread apart in one column
     ends = []
     for reg in REGIONS:
@@ -165,22 +165,22 @@ def story_main_chart(F, w, h, sm=15):
     # the world
     pre = [y for y in F["years"] if y <= base]; post = [y for y in F["years"] if y >= low]
     pan = [y for y in F["years"] if base <= y <= low]
-    p.append(PL([(X(y), Y(Wd[y])) for y in pre], "teal", 3.4))
-    p.append(PL([(X(y), Y(Wd[y])) for y in post], "teal", 3.4))
-    p.append(PL([(X(y), Y(Wd[y])) for y in pan], "terracotta", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in pre], "jade", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in post], "jade", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in pan], "coral", 3.4))
     # milestones: the first year at 50, 60 and 70 (70 below the line, where the plot is empty)
     for th, dy, a in ((50, -28, "start"), (60, -26, "end"), (70, 28, "start")):
         y = F["first"][th]; x0, y0 = X(y), Y(Wd[y])
         p.append(leader([(x0, y0 + (6 if dy > 0 else -6)), (x0, y0 + dy + (-9 if dy > 0 else 9))], 0.8))
         p.append(halo(x0 + (4 if a == "end" else -4), y0 + dy, f"{th} years in {y}", sm, "secondary", a))
-        p.append(RING(x0, y0, 4.2, "teal", 2))
+        p.append(RING(x0, y0, 4.2, "jade", 2))
     # the famine dip
     q0, q1 = F["prior"][:2]; cf = F["china_famine"]
     fx, fy = X(q1), Y(Wd[q1]); ly = Y(34)
     p.append(leader([(fx, fy + 6), (fx, ly - 20)], 0.8))
     p.append(halo(fx - 4, ly - 10, f"{q0 + 1}–{str(q1)[2:]}: {num(-F['prior_drop'])} years", sm, "ink"))
     p.append(halo(fx - 4, ly + 8, f"famine in China, where it fell {num(cf[0])}", sm, "muted"))
-    p.append(DOT(fx, fy, 4.6, "teal", 1.6))
+    p.append(DOT(fx, fy, 4.6, "jade", 1.6))
     # the pandemic fall and the record
     lx, lyy = X(low), Y(Wd[low]); bx0 = X(base) - 8
     p.append(leader([(lx, lyy - 7), (lx, t + 2), (bx0 + 4, t + 2)], 0.8))
@@ -188,8 +188,8 @@ def story_main_chart(F, w, h, sm=15):
              f'<tspan font-weight="700" fill="var(--v-ink)">{base + 1}–{str(low)[2:]}: {num(-F["drop"])} years,</tspan> '
              f'the deepest fall since {F["since"]}</text>')
     p.append(T(bx0, t + 21, f"then {num(Wd[yr1])} in {yr1}, a record", sm, "secondary", "end"))
-    p.append(DOT(lx, lyy, 5.6, "terracotta", 1.8))
-    p.append(DOT(X(yr1), Y(Wd[yr1]), 5.6, "teal", 1.8))
+    p.append(DOT(lx, lyy, 5.6, "coral", 1.8))
+    p.append(DOT(X(yr1), Y(Wd[yr1]), 5.6, "jade", 1.8))
     return svgdoc(w, h, p, "World and regional life expectancy, 1950 to the last year")
 
 
@@ -218,8 +218,8 @@ def story_map(F, w, top=20, sm=15):
 
 
 def story_regions(F, w, sm=15):
-    """03: for the world and six regions, the fall to the pandemic low (terracotta) and the net change by the last
-    year (teal), both against the last year before the pandemic; the level then in a column on the left."""
+    """03: for the world and six regions, the fall to the pandemic low (coral) and the net change by the last
+    year (jade), both against the last year before the pandemic; the level then in a column on the left."""
     R = dict(F["regions"]); R["World"] = F["world"]
     base, last = F["base"], F["last"]
     fall = {r: pan_low(F, R[r])[0] - R[r][base] for r in R}
@@ -235,17 +235,17 @@ def story_regions(F, w, sm=15):
     for v in range(lo, hi + 1):
         p.append(L(X(v), top - 18, X(v), yb, "rule" if v == 0 else "grid", 1))
     p.append(T(namew + lvw, top - 30, str(base), sm, "muted", "end"))
-    p.append(T(X(lo - 0.9), top - 30, f"fall to the low, then net change by {last}, years", sm, "muted"))
+    p.append(T(X(lo - 0.9), top - 30, f"fall, then net change by {last}, years", sm, "muted"))
     for i, reg in enumerate(rows):
         y = top + i * rh; wd = reg == "World"
         if wd: p.append(RECT(-6, y - rh / 2 + 2, w + 6, rh - 4, "card", rx=4))
         p.append(T(0, y, short(reg), sm + 1, "ink", weight=700 if wd else None))
         p.append(T(namew + lvw, y, num(R[reg][base]), sm, "secondary", "end"))
-        p.append(RECT(X(fall[reg]), y - 5, X(0) - X(fall[reg]), 10, "terracotta-tint"))
-        p.append(L(X(fall[reg]), y - 7, X(fall[reg]), y + 7, "terracotta", 2.4))
+        p.append(RECT(X(fall[reg]), y - 5, X(0) - X(fall[reg]), 10, "coral-tint"))
+        p.append(L(X(fall[reg]), y - 7, X(fall[reg]), y + 7, "coral", 2.4))
         p.append(T(X(fall[reg]) - 7, y, num(fall[reg]), sm, "ink", "end"))
-        p.append(L(X(0), y, X(net[reg]), y, "teal", 1.6))
-        p.append(DOT(X(net[reg]), y, 5.2, "teal", 1.6))
+        p.append(L(X(0), y, X(net[reg]), y, "jade", 1.6))
+        p.append(DOT(X(net[reg]), y, 5.2, "jade", 1.6))
         p.append(T(X(net[reg]) + 10, y, signed(net[reg]), sm, "ink"))
     return svgdoc(w, yb, p, "Fall and recovery of life expectancy by region"), yb
 
@@ -253,7 +253,7 @@ def story_regions(F, w, sm=15):
 def story_units(F, w, sm=15, ncol=30):
     """04: one square per country or territory, grouped: fell and recovered, fell and still below, did not fall."""
     st = F["status"]
-    groups = [("back", "teal"), ("below", "terracotta"), ("nofall", "rule")]
+    groups = [("back", "jade"), ("below", "coral"), ("nofall", "rule")]
     seq = [(g_, c) for g_, c in groups for e in F["countries"] if st[e] == g_]
     gap = 3; cell = (w - (ncol - 1) * gap) / ncol; nrow = -(-len(seq) // ncol)
     p = []
@@ -279,7 +279,7 @@ def story_units(F, w, sm=15, ncol=30):
 
 def story_multiples(F, w, h, cols=4, rows=2, y0=2015, sm=15):
     """05: the eight most populous mapped countries, from y0 to the last year; every panel spans the same number of
-    years of life expectancy, so the slopes compare; the dotted ochre line is the level of the year before."""
+    years of life expectancy, so the slopes compare; the dotted amber line is the level of the year before."""
     le = F["le"]; base, low, last = F["base"], F["low"], F["last"]
     yrs = list(range(y0, last + 1))
     cs = F["biggest"]
@@ -297,14 +297,14 @@ def story_multiples(F, w, h, cols=4, rows=2, y0=2015, sm=15):
         d = F["dip"][e]
         p.append(T(ox + pw, oy + 8, f"{num(d)} years" if d < 0 else "no fall", sm, "secondary", "end"))
         b = le[e][base]
-        p.append(L(X(yrs[0]), Y(b), X(last), Y(b), "ochre", 1.3, dash="1.3 3.9", cap="round"))
+        p.append(L(X(yrs[0]), Y(b), X(last), Y(b), "amber", 1.3, dash="1.3 3.9", cap="round"))
         pre = [y for y in yrs if y <= base]; pan = [y for y in yrs if base <= y <= low]; post = [y for y in yrs if y >= low]
-        p.append(PL([(X(y), Y(le[e][y])) for y in pre], "teal", 2.6))
-        p.append(PL([(X(y), Y(le[e][y])) for y in post], "teal", 2.6))
-        p.append(PL([(X(y), Y(le[e][y])) for y in pan], "terracotta", 2.6))
+        p.append(PL([(X(y), Y(le[e][y])) for y in pre], "jade", 2.6))
+        p.append(PL([(X(y), Y(le[e][y])) for y in post], "jade", 2.6))
+        p.append(PL([(X(y), Y(le[e][y])) for y in pan], "coral", 2.6))
         v, ylow = pan_low(F, le[e])
-        if d < 0: p.append(DOT(X(ylow), Y(v), 4.2, "terracotta", 1.4))
-        p.append(DOT(X(last), Y(le[e][last]), 4.2, "teal", 1.4))
+        if d < 0: p.append(DOT(X(ylow), Y(v), 4.2, "coral", 1.4))
+        p.append(DOT(X(last), Y(le[e][last]), 4.2, "jade", 1.4))
         p.append(T(X(last) + 9, Y(le[e][last]), num(le[e][last]), sm, "ink"))
     return svgdoc(w, h, p, "Life expectancy in the eight most populous countries since 2015")
 
@@ -317,16 +317,16 @@ def story(F):
     lab = fits(f"world life expectancy at birth, {base} to {low}, after seven decades of gains", 20, g.w(6), 2)
     hero = f'<span>{num(-F["drop"])}<span class="u">years</span></span><span class="lab">{escape(lab)}</span>'
     B.append(bx("num", g.x(0), 70, g.w(12), 100, hero, "font-size:96px;line-height:100px"))
-    B.append(bx("head", g.x(0), 176, g.w(12), 124, escape(fits(headline(F), 54, g.w(12), 2, "title")), "font-size:54px;line-height:62px"))
+    B.append(bx("head", g.x(0), 176, g.w(12), 124, escape(fits(headline(F), 50, g.w(12), 2, "title")), "font-size:50px;line-height:60px"))
     deck = (f"From {num(Wd[start])} years in {start}, the world gained {num(Wd[base] - Wd[start])} years of life expectancy by "
             f"{base}. Two pandemic years took {num(F['drop'])} of them back, to the level of {F['level']}. By {last} the loss "
             f"was made up, at {num(Wd[last])} years, a record.")
-    B.append(bx("deck", g.x(0), 302, g.w(11), 58, escape(fits(deck, 19, g.w(11), 2)), "font-size:19px;line-height:28px"))
+    B.append(bx("deck", g.x(0), 302, g.w(12), 58, escape(fits(deck, 18, g.w(12), 2)), "font-size:18px;line-height:28px"))
     gap = 14
     # 01
     y = 376
     B.append(section(g, y, 82, 1, "Seven decades of gains, then two years of loss",
-                     f"The world (teal) and the six UN regions (grey), {start} to {last}; the pandemic years shaded."))
+                     f"The world (jade) and the six UN regions (grey), {start} to {last}; the pandemic years shaded."))
     B.append(box("fig", g.x(0), y + 88, g.w(12), 292, story_main_chart(F, g.w(12), 292)))
     y += 88 + 292 + gap + 6
     # 02
@@ -339,11 +339,11 @@ def story(F):
     y += 66 + mh + gap
     # 03 and 04 side by side
     B.append(section(g, y, 82, 3, "All six regions fell, all recovered",
-                     f"Life expectancy in {base}; the fall and the net change.", 0, 6, 24, 17, 24, 36))
+                     f"Life expectancy in {base}; the fall and the net change.", 0, 6, 22, 17, 24, 36))
     rsvg, rh = story_regions(F, g.w(6))
     B.append(box("fig", g.x(0), y + 80, g.w(6), rh, rsvg))
     B.append(section(g, y, 82, 4, f"{F['pct_back']} % were at or above {base} by {last}",
-                     f"One square for each of the {F['n']} countries and territories.", 6, 6, 24, 17, 24, 36))
+                     f"One square per country or territory, {F['n']} in all.", 6, 6, 22, 17, 24, 36))
     usvg, uh = story_units(F, g.w(6))
     B.append(box("fig", g.x(6), y + 88, g.w(6), uh, usvg))
     y += max(80 + rh, 88 + uh) + gap
@@ -382,15 +382,15 @@ def spread_chart(F, w, h, sm=15, label_w=None):
     for yy in range(1950, 2021, 10):
         p.append(L(X(yy), b, X(yy), b + 5, "rule", 1)); p.append(T(X(yy), b + 17, str(yy), sm, "muted", "middle"))
     p.append(T(0, 6, "life expectancy at birth, years", sm, "muted"))
-    p.append(RECT(X(base), t, X(low) - X(base), b - t, "terracotta-tint", op=0.4))
+    p.append(RECT(X(base), t, X(low) - X(base), b - t, "coral-tint", op=0.4))
     band = lambda i: [(X(y), Y(S[y][i])) for y in yrs]
-    p.append(AREA(band(4), band(0), "teal-tint", op=0.45))
-    p.append(AREA(band(3), band(1), "teal-tint", op=0.9))
-    p.append(PL(band(2), "teal-deep", 1.2, dash="1.5 3.5"))
+    p.append(AREA(band(4), band(0), "jade-tint", op=0.45))
+    p.append(AREA(band(3), band(1), "jade-tint", op=0.9))
+    p.append(PL(band(2), "jade-deep", 1.2, dash="1.5 3.5"))
     pre = [y for y in yrs if y <= base]; post = [y for y in yrs if y >= low]; pan = [y for y in yrs if base <= y <= low]
-    p.append(PL([(X(y), Y(Wd[y])) for y in pre], "teal", 3.4))
-    p.append(PL([(X(y), Y(Wd[y])) for y in post], "teal", 3.4))
-    p.append(PL([(X(y), Y(Wd[y])) for y in pan], "terracotta", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in pre], "jade", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in post], "jade", 3.4))
+    p.append(PL([(X(y), Y(Wd[y])) for y in pan], "coral", 3.4))
     # direct labels at the right end, spread apart, each joined to its band or line
     q = S[yr1]
     labs = [(Y(q[4]), "90th percentile", num(q[4])), (Y((q[3] + q[1]) / 2), "middle half", f"{num(q[1], 0)}–{num(q[3], 0)}"),
@@ -414,13 +414,13 @@ def spread_chart(F, w, h, sm=15, label_w=None):
     p.append(T(r + 12, ky + 92, "gap", sm, "muted")); p.append(T(w, ky + 92, f"{num(le[hi_][yr1] - le[lo_][yr1])} years", sm, "ink", "end"))
     # annotations: the pandemic fall and the famine
     lx, ly = X(low), Y(Wd[low])
-    p.append(DOT(lx, ly, 5.4, "terracotta", 1.8)); p.append(DOT(X(yr1), Y(Wd[yr1]), 5.4, "teal", 1.8))
+    p.append(DOT(lx, ly, 5.4, "coral", 1.8)); p.append(DOT(X(yr1), Y(Wd[yr1]), 5.4, "jade", 1.8))
     tx = X(base) - 10
     p.append(leader([(lx, ly - 7), (lx, t + 4), (tx + 4, t + 4)], 0.8))
     p.append(T(tx, t + 4, f"{base + 1}–{str(low)[2:]}: {num(-F['drop'])} years", sm, "ink", "end", weight=700))
     p.append(T(tx, t + 22, f"deepest fall since {F['since']}", sm, "secondary", "end"))
     q1 = F["prior"][1]
-    p.append(DOT(X(q1), Y(Wd[q1]), 4.4, "teal", 1.6))
+    p.append(DOT(X(q1), Y(Wd[q1]), 4.4, "jade", 1.6))
     fy = Y(S[q1][0]) + 30
     p.append(leader([(X(q1), Y(Wd[q1]) + 6), (X(q1), fy - 10)], 0.8))
     p.append(halo(X(q1) - 4, fy, f"{q1}: famine in China; the world fell {num(F['prior_drop'])}", sm, "secondary"))
@@ -445,10 +445,10 @@ def falls_bars(F, w, n=8, sm=15):
     for i, e in enumerate(cs):
         y = top + i * rh; d = F["dip"][e]
         p.append(T(0, y, e, sm + 1, "ink"))
-        p.append(RECT(X(d), y - 6, X(0) - X(d), 12, "terracotta-tint"))
-        p.append(L(X(d), y - 8, X(d), y + 8, "terracotta", 2.4))
+        p.append(RECT(X(d), y - 6, X(0) - X(d), 12, "coral-tint"))
+        p.append(L(X(d), y - 8, X(d), y + 8, "coral", 2.4))
         p.append(T(X(d) - 7, y, num(d), sm, "ink", "end"))
-        p.append(T(X(0) - 8, y, short(F["region"][e]), 13, "terracotta-deep", "end"))
+        p.append(T(X(0) - 8, y, short(F["region"][e]), 13, "coral-deep", "end"))
     p.append(L(X(0), top - 12, X(0), top + rh * (n - 1) + 12, "rule", 1))
     h = top + rh * (n - 1) + 14
     return svgdoc(w, h, p, "The deepest pandemic falls by country"), h
@@ -613,7 +613,7 @@ def spread_line(F, w, h, sm=15):
     for yy in range(1950, 2021, 20):
         p.append(T(X(yy), b + 16, str(yy), sm, "muted", "middle"))
     p.append(T(0, 6, "spread between countries, years", sm, "muted"))
-    for i0, i1, c, name in ((0, 4, "teal", "middle 80 %"), (1, 3, "indigo", "middle half")):
+    for i0, i1, c, name in ((0, 4, "jade", "middle 80 %"), (1, 3, "violet", "middle half")):
         pts = [(X(y), Y(S[y][i1] - S[y][i0])) for y in yrs]
         p.append(PL(pts, c, 2.8))
         p.append(DOT(*pts[-1], 4.6, c, 1.4)); p.append(DOT(*pts[0], 4.6, c, 1.4))
@@ -627,7 +627,7 @@ def sheet(F):
     base, low, last, start = F["base"], F["low"], F["last"], F["start"]
     S = F["spread"]
     B = [kicker(g, 32, "Life expectancy at birth, country by country", f"{start}–{last} · {len(F['mapped'])} countries on the map")]
-    B.append(bx("head", g.x(0), 74, g.w(8), 116, escape(fits(sheet_title(F), 46, g.w(8), 2, "title")), "font-size:46px;line-height:56px"))
+    B.append(bx("head", g.x(0), 74, g.w(8), 116, escape(fits(sheet_title(F), 42, g.w(8), 2, "title")), "font-size:42px;line-height:52px"))
     d50 = S[start][2]; d23 = S[last][2]
     deck = (f"In {start} the median country could expect {num(d50)} years of life at birth; in {last}, {num(d23)}. The countries "
             f"that started lowest gained most, so the dots crowd upward. The pandemic dented almost every country at once: "

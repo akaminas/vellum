@@ -68,6 +68,7 @@ def save(fig, group, name, mode, meta=None, pdf=True, dpi=220):
     """
     out = os.path.join(FIGURES, group); os.makedirs(out, exist_ok=True)
     png = os.path.join(out, f"{name}_{mode}.png")
+    vellum.Vellum(mode).finish(fig)
     fig.savefig(png, dpi=dpi)
     if pdf and mode == "light":
         fig.savefig(os.path.join(out, f"{name}_{mode}.pdf"))

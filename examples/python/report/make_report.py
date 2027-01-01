@@ -16,7 +16,7 @@ import os, sys, re, csv, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import logging
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Rectangle
 from matplotlib import patheffects as pe
@@ -191,7 +191,7 @@ PT = 1 / 72
 
 def head(V, title, subtitle, source, width, plot_height, gap_top=0.30, gap_bottom=0.33):
     """A figure of `width` whose plot area is `plot_height` inches, with the title block of V.title above it, flush with
-    the column edge and wrapped to the width: the claim in Palatino, the subtitle one title height below its last line,
+    the column edge and wrapped to the width: the claim in Arial, the subtitle one title height below its last line,
     the footer (wrapped too) at the bottom. Returns the figure and the depth of the title block in inches."""
     probe = plt.figure(figsize=(width, 1))
     tl = wrap(probe, title, width, fontsize=V.sz["title"], fontfamily=V.title_font)
@@ -249,9 +249,9 @@ def draw_projection(V):
     obs = np.arange(2000, 2024); fitx = np.arange(2000, 2020); ext = np.linspace(2019, 2030, 45)
     pred, half = trend_at(tr, ext)
     # the projection: tint band and a dotted line after the last year of the fit, the fit itself thin and solid
-    ax.fill_between(ext, pred - half, pred + half, color=V.tint("ochre"), alpha=V.band_alpha, lw=0, zorder=1)
-    ax.plot(fitx, trend_at(tr, fitx)[0], color=V.tone("ochre"), lw=V.thin, zorder=2)
-    ax.plot(ext, pred, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=2)
+    ax.fill_between(ext, pred - half, pred + half, color=V.tint("amber"), alpha=V.band_alpha, lw=0, zorder=1)
+    ax.plot(fitx, trend_at(tr, fitx)[0], color=V.tone("amber"), lw=V.thin, zorder=2)
+    ax.plot(ext, pred, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=2)
     ax.plot(obs, [W[t] for t in obs], color=V.tone(0), lw=V.lw, zorder=3)
     # the gap: a thin bracket at 2023 from the observed value up to the trend, its number beside the end dot
     ax.plot([2023, 2023], [W[2023], N["trend2023"]], color=V.ink, lw=V.thin, zorder=4, solid_capstyle="butt")
@@ -302,9 +302,9 @@ def draw_map(V):
     fig, top = head(V, CLAIM["map"], SUB["map"], footer(f"{SRC_LE}, 2023 · outlines {SRC_NE}, Equal Earth projection", __file__),
                     COL12, mh, gap_top=0.06, gap_bottom=0.06)
     ax = at(fig, 0, top, COL12, mh); ax.set_axis_off()
-    classes = V.sequential["teal"][1:6]                           # five steps of one ramp: darker (light) or brighter (dark) is longer
+    classes = V.sequential["jade"][1:6]                           # five steps of one ramp: darker (light) or brighter (dark) is longer
     edges = N["breaks"]
-    hatch = dict(facecolor=V.card, hatch="//////", hatchcolor=V.tone(1))   # no value: card with a terracotta hatch, never a class
+    hatch = dict(facecolor=V.card, hatch="//////", hatchcolor=V.tone(1))   # no value: card with a coral hatch, never a class
     with plt.rc_context({"hatch.linewidth": 0.45}):
         for c in countries():
             if c["continent"] == "Antarctica": continue
@@ -338,7 +338,7 @@ def draw_dots(V):
     focal = set(N["focal"])
     for i, r in enumerate(rows):
         f = r["name"] in focal
-        c = V.tone(1) if f else V.rule                          # about a few things: terracotta for them, rule grey for the rest
+        c = V.tone(1) if f else V.rule                          # about a few things: coral for them, rule grey for the rest
         ax.axhline(i, color=V.grid, lw=0.5, zorder=0)            # the row's hairline, horizontal like every Vellum grid
         lo, hi = min(r["trough"], r["v23"]), max(r["v19"], r["v23"])
         ax.plot([lo, hi], [i, i], color=c, lw=V.thin * (1.6 if f else 1), solid_capstyle="butt", zorder=2)

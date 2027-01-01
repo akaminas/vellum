@@ -4,7 +4,7 @@ to a PNG about 2000 px wide, copy both into docs/figures/tools/ and record them 
     python examples/latex/build.py
 
 Runs prepare_data.py first (the .dat files and the macros of computed numbers). Needs lualatex (MiKTeX or TeX Live, with
-fontspec, unicode-math, TeX Gyre Pagella, Lato, tikz and pgfplots) and pdftoppm (poppler; MiKTeX ships it). The style
+fontspec, unicode-math, TeX Gyre Heros, Fira Math, tikz and pgfplots) and pdftoppm (poppler; MiKTeX ships it). The style
 package is found in style/ without copying it: MiKTeX takes --include-directory, TeX Live takes TEXINPUTS.
 Each twin is one run: `lualatex <name>.tex` draws the light twin, `-jobname=<name>_dark` the dark one (vellum-twin.sty).
 """

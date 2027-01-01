@@ -81,12 +81,13 @@ def facts():
 
 # ---- type and marks
 
-FONTS = {"body": "C:/Windows/Fonts/corbel.ttf", "title": "C:/Windows/Fonts/pala.ttf"}
+FONTS = {k: next((p for p in (f"C:/Windows/Fonts/{w}", f"/usr/share/fonts/truetype/liberation/LiberationSans-{l}.ttf") if os.path.exists(p)), w)
+         for k, w, l in (("body", "arial.ttf", "Regular"), ("title", "arialbd.ttf", "Bold"))}
 _cache = {}
 
 
 def textw(s, size, face="body"):
-    """Advance width of a string in px, measured with the face the page uses (Corbel or Palatino Linotype)."""
+    """Advance width of a string in px, measured with the face the page uses (Arial or Arial)."""
     key = (face, round(size * 4))
     if key not in _cache: _cache[key] = ImageFont.truetype(FONTS[face], size=round(size * 4))
     return _cache[key].getlength(s) / 4
@@ -104,7 +105,7 @@ class Marks:
 
 
 def col(name):
-    """A colour by its token name in vellum-tokens.css: 'ink', 'rule', 'teal', 'teal-tint', 'terracotta-deep' ..."""
+    """A colour by its token name in vellum-tokens.css: 'ink', 'rule', 'jade', 'jade-tint', 'coral-deep' ..."""
     return f"var(--v-{name})"
 
 
@@ -158,7 +159,7 @@ class Chart:
         self.p.append(f'<polyline points="{pts}" fill="none" stroke="{col(color)}" stroke-width="{f(width or self.m.line)}" '
                       f'stroke-linecap="round" stroke-linejoin="round"{extra}/>')
 
-    def hline(self, y, color="ochre"):
+    def hline(self, y, color="amber"):
         """A reference line: thin and dotted, 1 on 3."""
         Y = self.Y(y); d = self.m.dots
         self.p.append(f'<line x1="{f(self.l)}" y1="{f(Y)}" x2="{f(self.r)}" y2="{f(Y)}" stroke="{col(color)}" '
@@ -188,7 +189,7 @@ def spread(ys, gap):
 # ---- the shared figures
 
 def world_chart(F, w, h, m, tick_w=None):
-    """World life expectancy 1950 to the last year: the long rise in rule grey, the pandemic fall in terracotta,
+    """World life expectancy 1950 to the last year: the long rise in rule grey, the pandemic fall in coral,
     the earlier deeper fall named in a quiet note, a ringed end dot with its direct label. The master figure."""
     W, Y0, Y1 = F["world"], F["start"], F["last"]
     s = m.text
@@ -202,8 +203,8 @@ def world_chart(F, w, h, m, tick_w=None):
     pre = [y for y in F["years"] if y <= F["base"]]; post = [y for y in F["years"] if y >= F["low"]]
     pan = [y for y in F["years"] if F["base"] <= y <= F["low"]]
     c.line(pre, [W[y] for y in pre], "rule"); c.line(post, [W[y] for y in post], "rule")
-    c.line(pan, [W[y] for y in pan], "terracotta")                        # the one thing: terracotta, the rest rule grey
-    c.dot(F["low"], W[F["low"]], "terracotta")
+    c.line(pan, [W[y] for y in pan], "coral")                        # the one thing: coral, the rest rule grey
+    c.dot(F["low"], W[F["low"]], "coral")
     c.dot(Y1, W[Y1], "rule")
     c.text(c.X(Y1) + m.r + 0.4 * s, c.Y(W[Y1]), end, px=True)
     # callout for the pandemic fall: below the line where the plot is empty, joined by a leader
@@ -258,8 +259,6 @@ PAGE = Template("""<!doctype html>
 <meta name="description" content="$desc">
 <meta name="generator" content="$script · git $stamp">
 <link rel="stylesheet" href="../../assets/css/vellum-tokens.css">
-<link rel="stylesheet" href="../../assets/fonts/fonts.css">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 html, body { margin: 0; background: var(--v-surface); }
 body { font-family: var(--v-font-body); color: var(--v-ink); font-kerning: normal; }

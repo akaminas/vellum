@@ -98,12 +98,12 @@ def unit_ticks(ax, axis, ticks):
 
 
 def panel_a(V, ax):
-    data = V.tone("terracotta")
+    data = V.tone("coral")
     ax.axvspan(YR[CUT] - 0.5, YR[-1] + 0.5, color=V.card, lw=0, zorder=0)
     text(V, ax, (YR[CUT] + YR[-1]) / 2, np.log10(25), "held out in f", color=V.muted, ha="center", va="bottom")
-    ax.fill_between(YR, np.log10(20), X, color=V.tint("terracotta"), alpha=0.35, lw=0, zorder=1)
+    ax.fill_between(YR, np.log10(20), X, color=V.tint("coral"), alpha=0.35, lw=0, zorder=1)
     ax.plot(YR, X, color=data, lw=1.3, zorder=3)
-    V.dot(ax, YR[PK], X[PK], V.deep("terracotta"), s=26, z=5, ring=1.0)
+    V.dot(ax, YR[PK], X[PK], V.deep("coral"), s=26, z=5, ring=1.0)
     # the rhythm ruler: a bracket from peak to peak above the record, with the interval in years
     yb = np.log10(11500)
     for i, (a, b) in enumerate(zip(YR[PK][:-1], YR[PK][1:])):
@@ -131,9 +131,9 @@ def panel_a(V, ax):
 def panel_b(V, ax):
     per = 1 / FREQ
     ax.vlines(per, 0, SHARE * 100, color=V.rule, lw=1.1, zorder=2)
-    ax.vlines(per[K], 0, SHARE[K] * 100, color=V.tone("terracotta"), lw=2.0, zorder=3)
+    ax.vlines(per[K], 0, SHARE[K] * 100, color=V.tone("coral"), lw=2.0, zorder=3)
     ff = np.linspace(1 / 120, 0.5, 2000)
-    ax.plot(1 / ff, ar_spectrum(ff, B, S2) * 100, color=V.tone("teal"), lw=1.3, zorder=4)
+    ax.plot(1 / ff, ar_spectrum(ff, B, S2) * 100, color=V.tone("jade"), lw=1.3, zorder=4)
     ax.annotate(f"{P_SPEC:.1f} years:\n{SHARE[K] * 100:.0f} % of the\nvariance", (per[K], SHARE[K] * 100), xytext=(6, -1),
                 textcoords="offset points", ha="left", va="top", fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V),
                 linespacing=1.05)
@@ -154,13 +154,13 @@ def panel_b(V, ax):
 
 
 def panel_c(V, ax, pk_ar):
-    rows = [("peak to peak", P_MEAN, P_CI, "terracotta"), ("periodogram", P_SPEC, P_SPEC_RANGE, "terracotta"),
-            ("AR(2) model", P_AR, P_AR_CI, "teal")]
+    rows = [("peak to peak", P_MEAN, P_CI, "coral"), ("periodogram", P_SPEC, P_SPEC_RANGE, "coral"),
+            ("AR(2) model", P_AR, P_AR_CI, "jade")]
     vals, cnt = np.unique(GAPS, return_counts=True)
     for v, c in zip(vals, cnt):                                                           # the ten intervals as dot stacks
         ys = 0.28 - 0.17 * np.arange(c)
-        ax.scatter(np.full(c, v), ys, s=13, color=V.tint("terracotta"), edgecolor=V.surface, lw=0.6, zorder=3)
-    ax.axvline(P_MEAN, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=1)
+        ax.scatter(np.full(c, v), ys, s=13, color=V.tint("coral"), edgecolor=V.surface, lw=0.6, zorder=3)
+    ax.axvline(P_MEAN, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=1)
     for i, (name, v, ci, fam) in enumerate(rows, start=1):
         ax.plot(ci, [i, i], color=V.secondary, lw=0.8, zorder=2, solid_capstyle="butt")
         V.dot(ax, v, i, V.tone(fam), s=30, z=4, ring=1.0)
@@ -201,8 +201,8 @@ def panel_e(V, ax):
     tri = np.array([[-2, -1], [2, -1], [0, 1]])
     ax.add_patch(Polygon(tri, closed=True, facecolor=V.card, edgecolor=V.rule, lw=0.7, zorder=0))
     p1 = np.linspace(-2, 2, 400)
-    ax.fill_between(p1, -1, -p1 ** 2 / 4, color=V.tint("teal"), alpha=0.45, lw=0, zorder=1)
-    ax.plot(p1, -p1 ** 2 / 4, color=V.tone("teal"), lw=0.8, zorder=2)
+    ax.fill_between(p1, -1, -p1 ** 2 / 4, color=V.tint("jade"), alpha=0.45, lw=0, zorder=1)
+    ax.plot(p1, -p1 ** 2 / 4, color=V.tone("jade"), lw=0.8, zorder=2)
     p2 = np.linspace(-1, 0, 200)
     iso = V.surface if V.mode == "light" else V.rule
     for Tp in (4, 6, 10, 20):
@@ -210,16 +210,16 @@ def panel_e(V, ax):
         text(V, ax, 2 * np.cos(2 * np.pi / Tp) + 0.05, -0.97, f"{Tp}", color=V.secondary, ha="left", va="bottom",
              size=V.sz["unit_line"])
     text(V, ax, -0.06, -0.97, "period, years", color=V.secondary, ha="right", va="bottom", size=V.sz["unit_line"])
-    text(V, ax, -0.55, -0.6, "complex roots:\ndamped cycles", color=V.deep("teal"), ha="center", va="center", linespacing=1.0)
+    text(V, ax, -0.55, -0.6, "complex roots:\ndamped cycles", color=V.deep("jade"), ha="center", va="center", linespacing=1.0)
     text(V, ax, 0.0, 0.40, "real roots:\nno cycles", color=V.muted, ha="center", va="center", linespacing=1.0)
     # the full-record estimate with its 95 % ellipse (chi-square, 2 df) and the two half-century estimates
     ev, evec = np.linalg.eigh(COV[1:, 1:]); k = np.sqrt(5.991)
     ang = np.degrees(np.arctan2(evec[1, 1], evec[0, 1]))
     ax.add_patch(Ellipse(B[1:], 2 * k * np.sqrt(ev[1]), 2 * k * np.sqrt(ev[0]), angle=ang, facecolor="none",
-                         edgecolor=V.tone("terracotta"), lw=0.8, zorder=4))
+                         edgecolor=V.tone("coral"), lw=0.8, zorder=4))
     for name, b in HALVES:
-        ax.scatter(*b[1:], s=14, facecolor=V.surface, edgecolor=V.tone("terracotta"), lw=0.9, zorder=5)
-    V.dot(ax, *B[1:], V.tone("terracotta"), s=24, z=6, ring=1.0)
+        ax.scatter(*b[1:], s=14, facecolor=V.surface, edgecolor=V.tone("coral"), lw=0.9, zorder=5)
+    V.dot(ax, *B[1:], V.tone("coral"), s=24, z=6, ring=1.0)
     ax.annotate(f"lynx, {YR[0]}–{YR[-1]},\n95 % ellipse;\nopen: each half", B[1:], xytext=(1.02, 0.62), textcoords="data",
                 ha="left", va="top", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.0, path_effects=halo(V),
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkB=6, relpos=(0.15, 0)))
@@ -232,12 +232,12 @@ def panel_e(V, ax):
 
 def panel_f(V, ax):
     yrs = YR[CUT:]; lead = slice(CUT - 25, CUT)
-    t = V.tone("teal")
-    ax.fill_between(yrs, FC - 1.96 * FSD, FC + 1.96 * FSD, color=V.tint("teal"), alpha=0.35, lw=0, zorder=1)
-    ax.fill_between(yrs, FC - 0.674 * FSD, FC + 0.674 * FSD, color=V.tint("teal"), alpha=0.8, lw=0, zorder=1)
+    t = V.tone("jade")
+    ax.fill_between(yrs, FC - 1.96 * FSD, FC + 1.96 * FSD, color=V.tint("jade"), alpha=0.35, lw=0, zorder=1)
+    ax.fill_between(yrs, FC - 0.674 * FSD, FC + 0.674 * FSD, color=V.tint("jade"), alpha=0.8, lw=0, zorder=1)
     ax.plot(np.r_[YR[CUT - 1], yrs], np.r_[X[CUT - 1], FC], color=t, lw=1.3, zorder=3)
-    ax.plot(YR[lead.start:], X[lead.start:], color=V.tone("terracotta"), lw=1.3, zorder=4)
-    V.dot(ax, yrs, X[CUT:], V.tone("terracotta"), s=14, z=5, ring=0.8)
+    ax.plot(YR[lead.start:], X[lead.start:], color=V.tone("coral"), lw=1.3, zorder=4)
+    V.dot(ax, yrs, X[CUT:], V.tone("coral"), s=14, z=5, ring=0.8)
     ax.axvline(YR[CUT - 1] + 0.5, color=V.rule, lw=0.6, zorder=0)
     top = np.log10(26000)
     text(V, ax, YR[CUT - 1] + 0.1, top, "trained to 1914 ", color=V.muted, ha="right", va="top")

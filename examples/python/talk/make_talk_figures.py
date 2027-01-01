@@ -13,7 +13,7 @@ Run: python examples/python/talk/make_talk_figures.py
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from _common import *
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # Lato, the fallback face, is not installed here
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed here
 from matplotlib import patheffects as pe
 from scipy.optimize import minimize, root
 

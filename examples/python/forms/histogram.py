@@ -21,9 +21,9 @@ def draw(V):
     fig, ax = plt.subplots(figsize=V.size("double_tall"))
     fig.subplots_adjust(left=0.07, right=0.97, top=0.80, bottom=0.14)
     mid = EDGES[:-1] + 250
-    hot = mid >= 4000
-    ax.bar(mid[~hot], N[~hot], width=500, color=V.tone(0), edgecolor=V.surface, linewidth=1.4, zorder=3)
-    ax.bar(mid[hot], N[hot], width=500, color=V.tone(1), edgecolor=V.surface, linewidth=1.4, zorder=3)
+    hot = (mid < 1000) | (mid >= 4000)                  # the two groups the claim names
+    ax.bar(mid[~hot], N[~hot], width=500, color=V.rule, edgecolor=V.surface, linewidth=1.4, zorder=3)
+    ax.bar(mid[hot], N[hot], width=500, color=V.fill("coral"), edgecolor=V.surface, linewidth=1.4, zorder=3)
     for x, n in zip(mid, N):
         if n: ax.text(x, n + 0.8, str(n), ha="center", va="bottom", fontsize=V.sz["annotation"], color=V.ink)
     ax.set_xlim(0, 7500); ax.set_xticks(range(0, 7501, 1000)); ax.set_xticklabels([f"{v:,}" for v in range(0, 7501, 1000)])

@@ -6,11 +6,11 @@ from _common import *
 import logging
 from scipy import stats
 from matplotlib.ticker import FuncFormatter
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = ("Gorman, Williams and Fraser (2014), PLoS ONE 9(3): e90081; Palmer Station LTER; "
           "via the palmerpenguins R package and vega-datasets 2.8.0")
-SPECIES = ("Adelie", "Chinstrap", "Gentoo")             # slot order: teal, terracotta, indigo
+SPECIES = ("Adelie", "Chinstrap", "Gentoo")             # slot order: jade, coral, violet
 
 P = penguins()
 FITS = {}

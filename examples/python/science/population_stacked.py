@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import collections, logging
 from matplotlib.ticker import FuncFormatter
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = "IPUMS USA, Minnesota Population Center; via vega-datasets 2.8.0"
 GROUPS = ["0 to 19", "20 to 39", "40 to 59", "60 and over"]          # slot order from the bottom

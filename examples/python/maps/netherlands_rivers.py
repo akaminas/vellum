@@ -42,7 +42,7 @@ PT_PER_UNIT = G.FIELD_CM[0] * CM * 72 / (X1 - X0)       # paper points per map u
 PAPER = T.Paper(X0, Y0, PT_PER_UNIT)
 DPI = 200                                                # PNG; the PDF embeds the same rasters
 
-SERIF, SANS = "Palatino Linotype", "Corbel"
+SERIF = SANS = vellum.Vellum().fonts()[0]             # Arial, else its metric twin; never a silent DejaVu fallback
 
 
 # ---------------------------------------------------------------- data
@@ -100,28 +100,28 @@ SOURCE = ("Data: © OpenStreetMap contributors (ODbL), via Overpass; AHN4 DTM, R
 
 # ---------------------------------------------------------------- colours, all from vellum.json via the Vellum object
 def palette(V):
-    seq = V.sequential["teal"]
+    seq = V.sequential["jade"]
     if V.mode == "light":
-        return dict(page=V.surface, sea=V.tint("teal"), lake=V.tint("teal"), shadow=V.deep("teal"), shadow_a=0.28,
+        return dict(page=V.surface, sea=V.tint("jade"), lake=V.tint("jade"), shadow=V.deep("jade"), shadow_a=0.28,
                     land_nl=V.surface, land_other=V.card, other_veil=(V.grid, 0.25),
-                    polder=seq[0], polder_a=0.7, hatch=V.tint("teal"), hatch_a=0.9, hatch_sp=3.4, hatch_w=0.6,
-                    grat=seq[0], grat_a=0.9, cross=V.tone("teal"),
+                    polder=seq[0], polder_a=0.7, hatch=V.tint("jade"), hatch_a=0.9, hatch_sp=3.4, hatch_w=0.6,
+                    grat=seq[0], grat_a=0.9, cross=V.tone("jade"),
                     contour=V.rule, contour_major=V.muted, contour_a=0.6,
-                    river1=V.deep("teal"), river2=V.tone("teal"), river3=seq[2], canal=V.tone("teal"),
-                    river_out=V.tone("teal"), river_out_minor=seq[2], river_area=V.tint("teal"),
+                    river1=V.deep("jade"), river2=V.tone("jade"), river3=seq[2], canal=V.tone("jade"),
+                    river_out=V.tone("jade"), river_out_minor=seq[2], river_area=V.tint("jade"),
                     border=V.muted, border_band=V.grid,
-                    ink=V.ink, secondary=V.secondary, muted=V.muted, halo=V.surface, water_ink=V.deep("teal"),
-                    accent=V.tone("terracotta"), rule=V.rule, card=V.card, card_edge="none")
+                    ink=V.ink, secondary=V.secondary, muted=V.muted, halo=V.surface, water_ink=V.deep("jade"),
+                    accent=V.tone("coral"), rule=V.rule, card=V.card, card_edge="none")
     return dict(page=V.surface, sea=seq[0], lake=seq[0], shadow="#000000", shadow_a=0.45,
                 land_nl=V.grid, land_other=V.card, other_veil=(V.grid, 0.0),
-                polder=V.tint("teal"), polder_a=0.35, hatch=V.tint("teal"), hatch_a=0.9, hatch_sp=3.4, hatch_w=0.6,
+                polder=V.tint("jade"), polder_a=0.35, hatch=V.tint("jade"), hatch_a=0.9, hatch_sp=3.4, hatch_w=0.6,
                 grat=seq[1], grat_a=0.9, cross=seq[3],
                 contour=V.rule, contour_major=V.muted, contour_a=0.7,
-                river1=V.tone("teal"), river2=seq[4], river3=seq[3], canal=seq[4],
+                river1=V.tone("jade"), river2=seq[4], river3=seq[3], canal=seq[4],
                 river_out=seq[3], river_out_minor=seq[2], river_area=seq[0],
                 border=V.muted, border_band=V.grid,
-                ink=V.ink, secondary=V.secondary, muted=V.muted, halo=V.surface, water_ink=V.deep("teal"),
-                accent=V.tone("terracotta"), rule=V.rule, card=V.card, card_edge=V.rule)
+                ink=V.ink, secondary=V.secondary, muted=V.muted, halo=V.surface, water_ink=V.deep("jade"),
+                accent=V.tone("coral"), rule=V.rule, card=V.card, card_edge=V.rule)
 
 
 def rgb(c):
@@ -264,7 +264,7 @@ def in_boxes(x, y, boxes):
 
 
 def crosses(ax, P, V, boxes=()):
-    """Small thick crosses at the whole degrees: teal on the sea, a quiet grey on land."""
+    """Small thick crosses at the whole degrees: jade on the sea, a quiet grey on land."""
     arm = 6.5 / PT_PER_UNIT
     land = [LAND["nl"], LAND["other"]]
     for lon in np.arange(3.0, 7.6, MAJOR):
@@ -796,11 +796,11 @@ META = dict(
           "API, downloaded 2026-10-12; AHN4 DTM (Rijkswaterstaat and Het Waterschapshuis, via PDOK, CC0); AWS Terrain Tiles "
           "(Mapzen; SRTM, GMTED2010, ETOPO1); Natural Earth 10 m rivers, lakes and countries (public domain)"),
     script=rel(__file__),
-    alt=(f"A portrait print map of the Netherlands in Mercator projection. The country is white on a pale teal North Sea, "
-         f"its neighbours in cream. Land below sea level is hatched in teal: {SHARE * 100:.1f} % of the ground measured "
+    alt=(f"A portrait print map of the Netherlands in Mercator projection. The country is white on a pale jade North Sea, "
+         f"its neighbours in cream. Land below sea level is hatched in jade: {SHARE * 100:.1f} % of the ground measured "
          f"by AHN4, about {thousands(round(STATS['km2_below_nap'], -1))} km², most of Holland, Flevoland, Friesland and "
          "Groningen. The Rhine enters from Germany and splits at the Pannerdensche Kop and the IJsselkop, marked in "
-         "terracotta, into the Waal, Nederrijn–Lek and IJssel; with the Maas they are drawn in the deepest teal and "
+         "coral, into the Waal, Nederrijn–Lek and IJssel; with the Maas they are drawn in the deepest jade and "
          "thickest line, other rivers and canals thinner and lighter. Height contours rise to the Vaalserberg, "
          f"{STATS['highest']['m']:.0f} m; the lowest ground is {LOWEST} m in the Zuidplaspolder. "
          "A map-in-map shows the Rhine from the Alps and the Maas from France."),

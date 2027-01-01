@@ -22,8 +22,8 @@ from matplotlib.ticker import FixedLocator, NullLocator
 NAME = "sus_kaya"
 C, ISO = owid("owid-co2.csv")
 W = C["World"]
-FACTORS = [("P", "population", "indigo"), ("A", "income per person", "terracotta"),
-           ("I", "energy per dollar", "teal"), ("K", "CO₂ per unit of energy", "ochre")]
+FACTORS = [("P", "population", "violet"), ("A", "income per person", "coral"),
+           ("I", "energy per dollar", "jade"), ("K", "CO₂ per unit of energy", "amber")]
 TAG = {"P": "people", "A": "income", "I": "energy/$", "K": "CO₂/energy"}      # the short names of b and c
 HUEF = {k: h for k, _, h in FACTORS}
 BENCH = [y for y in sorted(W) if W[y]["gdp"] is not None and y >= 1970]       # 1970, 1980, ... 2010, 2015–2022
@@ -199,7 +199,7 @@ def lines(V, ax, x, data, world, hue, fmt, gap, xw=None, log=False):
 
 def panel_d(V, ax):
     w = CI["World"]; m = ~np.isnan(w)
-    lines(V, ax, DY, CI, (DY[m], w[m]), "ochre", lambda v: f"{v:.0f}", 13)
+    lines(V, ax, DY, CI, (DY[m], w[m]), "amber", lambda v: f"{v:.0f}", 13)
     ax.set_xlim(1965, 2024); ax.set_xticks([1970, 1990, 2010])
     ax.set_ylim(120, 340); ax.set_yticks([150, 200, 250, 300])
     head(V, ax, "d", "CO₂ per unit of energy", unit="grams of CO₂ per kWh of primary energy")
@@ -207,7 +207,7 @@ def panel_d(V, ax):
 
 def panel_e(V, ax):
     ax.set_yscale("log")
-    lines(V, ax, EY, EI, EIW, "teal", lambda v: f"{v:.2f}", 0.062, xw=True, log=True)
+    lines(V, ax, EY, EI, EIW, "jade", lambda v: f"{v:.2f}", 0.062, xw=True, log=True)
     ax.set_xlim(1990, 2022); ax.set_xticks([1990, 2000, 2010, 2020])
     ax.set_ylim(0.75, 8.5)
     ax.yaxis.set_major_locator(FixedLocator([1, 2, 4, 8])); ax.yaxis.set_minor_locator(NullLocator())

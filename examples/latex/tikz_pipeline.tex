@@ -10,7 +10,7 @@
 \begin{tikzpicture}[x=1cm, y=1cm,
     stage/.style={vellum box, align=left, text width=#1, inner sep=4pt, font=\vTickFont}, stage/.default=3.12cm,
     file/.style={vellum box, font=\vTickFont\ttfamily, minimum height=0.62cm, minimum width=2.9cm, inner sep=4pt},
-    tool/.style={vellum box tint=teal, font=\vTickFont, minimum height=0.62cm, minimum width=3.1cm, inner sep=4pt}]
+    tool/.style={vellum box tint=jade, font=\vTickFont, minimum height=0.62cm, minimum width=3.1cm, inner sep=4pt}]
   \def\W{18.288}\def\H{9.6}                                   % 7.2 in wide, drawn at the printed size
   \fill[vSurface\vD] (0,0) rectangle (\W,\H);
   \useasboundingbox (0,0) rectangle (\W,\H);
@@ -31,7 +31,7 @@
   \draw[vellum arrow] (cands) -- (json);
 
   % 2 define: the one file every colour comes from, the highlight of the figure
-  \node[vellum box tint=terracotta, align=left, anchor=west, text width=2.18cm, minimum height=4.1cm, inner sep=6pt,
+  \node[vellum box tint=coral, align=left, anchor=west, text width=2.18cm, minimum height=4.1cm, inner sep=6pt,
         font=\vTickFont] (truth) at (4.45,4.55)
     {{\vLabelFont\ttfamily vellum.json}\\[6pt]every colour,\\light and dark\\[3pt]the slot order\\[3pt]ramps and\\gradients\\[3pt]fonts, marks\\and type sizes};
   \draw[vellum arrow] (json.east) -- (json.east -| truth.west);

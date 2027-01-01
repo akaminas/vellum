@@ -6,7 +6,7 @@ from _common import *
 import logging
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = ("Gorman, Williams and Fraser (2014), PLoS ONE 9(3): e90081; Palmer Station LTER;\n"
           "via the palmerpenguins R package and vega-datasets 2.8.0")

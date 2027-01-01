@@ -12,7 +12,7 @@ CODES = [c for c in F[0] if c != "site"]
 RICH = np.array([sum(float(r[c]) > 0 for c in CODES) for r in F])
 KM = np.array([float(r["dfs"]) / 10 for r in E])
 ORDER = np.argsort(KM)
-GROUPS = [("Upstream", ORDER[:10]), ("Middle", ORDER[10:20]), ("Downstream", ORDER[20:])]       # slot order: teal, terracotta, indigo
+GROUPS = [("Upstream", ORDER[:10]), ("Middle", ORDER[10:20]), ("Downstream", ORDER[20:])]       # slot order: jade, coral, violet
 MED = [np.median(RICH[i]) for _, i in GROUPS]
 
 TITLE = f"Fish richness climbs from {MED[0]:.0f} species per site near the source to {MED[2]:.0f} near the mouth"

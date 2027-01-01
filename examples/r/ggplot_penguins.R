@@ -7,7 +7,7 @@ source(file.path(dirname(normalizePath(sub("--file=", "", grep("--file=", comman
 d <- jsonlite::fromJSON(file.path(REPO, "data", "penguins.json"))
 d <- data.frame(species = d$Species, len = d$`Beak Length (mm)`, dep = d$`Beak Depth (mm)`)
 d <- d[complete.cases(d), ]
-d$species <- factor(d$species, levels = c("Adelie", "Chinstrap", "Gentoo"))   # slot order: teal, terracotta, indigo
+d$species <- factor(d$species, levels = c("Adelie", "Chinstrap", "Gentoo"))   # slot order: jade, coral, violet
 names <- c(Adelie = "Adélie", Chinstrap = "Chinstrap", Gentoo = "Gentoo")
 
 # The claim rests on the signs of the slopes, so they are computed and checked here, and printed on the labels

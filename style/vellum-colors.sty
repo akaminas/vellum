@@ -3,110 +3,122 @@
 % Usage: load tikz and pgfplots first, then \usepackage{vellum-colors}: its TikZ and pgfplots styles are defined only for
 % the packages already loaded. Axes: [vellum], [vellum dark], [vellum 3d], [vellum 3d dark]. Diagrams: vellum box, vellum
 % arrow, ...; \vellumtikzdark for the dark twin. Beamer: \vellumbeamer or \vellumbeamerdark in the preamble.
-% Light mode names: vteal, vterracotta, vindigo, vochre, vmauve, vmoss (tones); vtealTint ... (tints); vtealDeep ... (deeps);
+% Light mode names: vjade, vcoral, vviolet, vamber, vberry, vleaf (tones); vjadeTint ... (tints); vjadeDeep ... (deeps);
 % neutrals vSurface, vCard, vGrid, vRule, vMuted, vSecondary, vInk; status vStatusGood ... ; diverging vDiv0 ... vDiv10.
-% Dark mode: the same names with the suffix D (vtealD, vSurfaceD, ...).
+% Dark mode: the same names with the suffix D (vjadeD, vSurfaceD, ...).
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{vellum-colors}[Vellum palette]
 \RequirePackage{xcolor}
-\definecolor{vteal}{HTML}{419BA0}
-\definecolor{vtealTint}{HTML}{A5D5D7}
-\definecolor{vtealDeep}{HTML}{004C50}
-\definecolor{vterracotta}{HTML}{A1644F}
-\definecolor{vterracottaTint}{HTML}{E8C0B2}
-\definecolor{vterracottaDeep}{HTML}{613425}
-\definecolor{vindigo}{HTML}{415688}
-\definecolor{vindigoTint}{HTML}{BBCBEC}
-\definecolor{vindigoDeep}{HTML}{304168}
-\definecolor{vochre}{HTML}{806629}
-\definecolor{vochreTint}{HTML}{DAC9A6}
-\definecolor{vochreDeep}{HTML}{533F0D}
-\definecolor{vmauve}{HTML}{AD78A1}
-\definecolor{vmauveTint}{HTML}{E0BFD8}
-\definecolor{vmauveDeep}{HTML}{593351}
-\definecolor{vmoss}{HTML}{567E4D}
-\definecolor{vmossTint}{HTML}{BAD3B4}
-\definecolor{vmossDeep}{HTML}{2D4B27}
+\definecolor{vcoral}{HTML}{C6553A}
+\definecolor{vcoralFill}{HTML}{F4957D}
+\definecolor{vcoralTint}{HTML}{FFDED5}
+\definecolor{vcoralDeep}{HTML}{772C1A}
+\definecolor{vjade}{HTML}{00A6A0}
+\definecolor{vjadeFill}{HTML}{2AC3BC}
+\definecolor{vjadeTint}{HTML}{C5F0ED}
+\definecolor{vjadeDeep}{HTML}{005350}
+\definecolor{vviolet}{HTML}{663E9E}
+\definecolor{vvioletFill}{HTML}{CDB2FF}
+\definecolor{vvioletTint}{HTML}{EAE0FF}
+\definecolor{vvioletDeep}{HTML}{523779}
+\definecolor{vamber}{HTML}{C98700}
+\definecolor{vamberFill}{HTML}{D19945}
+\definecolor{vamberTint}{HTML}{F8E3C6}
+\definecolor{vamberDeep}{HTML}{624000}
+\definecolor{vleaf}{HTML}{336700}
+\definecolor{vleafFill}{HTML}{A8DC8C}
+\definecolor{vleafTint}{HTML}{DAEED0}
+\definecolor{vleafDeep}{HTML}{2B5409}
+\definecolor{vberry}{HTML}{CC5C8D}
+\definecolor{vberryFill}{HTML}{E286AB}
+\definecolor{vberryTint}{HTML}{FFDBE8}
+\definecolor{vberryDeep}{HTML}{73294B}
 \definecolor{vSurface}{HTML}{FFFFFF}
-\definecolor{vCard}{HTML}{FAF6EE}
-\definecolor{vGrid}{HTML}{E6E0D4}
-\definecolor{vRule}{HTML}{C7C3BD}
-\definecolor{vMuted}{HTML}{8A857C}
-\definecolor{vSecondary}{HTML}{5A5650}
-\definecolor{vInk}{HTML}{2A2825}
+\definecolor{vCard}{HTML}{F7F5FA}
+\definecolor{vGrid}{HTML}{E9E6EE}
+\definecolor{vRule}{HTML}{C6C1CE}
+\definecolor{vMuted}{HTML}{6F6A7A}
+\definecolor{vSecondary}{HTML}{4F4A59}
+\definecolor{vInk}{HTML}{231F2B}
 \definecolor{vStatusGood}{HTML}{007835}
 \definecolor{vStatusWarning}{HTML}{DAB327}
 \definecolor{vStatusSerious}{HTML}{CA6719}
 \definecolor{vStatusCritical}{HTML}{B02A2D}
-\definecolor{vDiv0}{HTML}{784634}
-\definecolor{vDiv1}{HTML}{995D48}
-\definecolor{vDiv2}{HTML}{B97A65}
-\definecolor{vDiv3}{HTML}{D29C8A}
-\definecolor{vDiv4}{HTML}{E8C0B2}
-\definecolor{vDiv5}{HTML}{E1DDD8}
-\definecolor{vDiv6}{HTML}{A5D5D7}
-\definecolor{vDiv7}{HTML}{73B9BC}
-\definecolor{vDiv8}{HTML}{429CA0}
-\definecolor{vDiv9}{HTML}{1B7D82}
-\definecolor{vDiv10}{HTML}{066166}
-\definecolor{vtealD}{HTML}{8AE2E7}
-\definecolor{vtealTintD}{HTML}{3F6C6E}
-\definecolor{vtealDeepD}{HTML}{BFEFF2}
-\definecolor{vterracottaD}{HTML}{E8A68F}
-\definecolor{vterracottaTintD}{HTML}{7D5A4E}
-\definecolor{vterracottaDeepD}{HTML}{FFDCD0}
-\definecolor{vindigoD}{HTML}{8099CF}
-\definecolor{vindigoTintD}{HTML}{556380}
-\definecolor{vindigoDeepD}{HTML}{D8E5FF}
-\definecolor{vochreD}{HTML}{E1C487}
-\definecolor{vochreTintD}{HTML}{706142}
-\definecolor{vochreDeepD}{HTML}{F4E3BF}
-\definecolor{vmauveD}{HTML}{B984AD}
-\definecolor{vmauveTintD}{HTML}{76596F}
-\definecolor{vmauveDeepD}{HTML}{FBD9F2}
-\definecolor{vmossD}{HTML}{93BD89}
-\definecolor{vmossTintD}{HTML}{546B4F}
-\definecolor{vmossDeepD}{HTML}{D4EDCE}
-\definecolor{vSurfaceD}{HTML}{2A2520}
-\definecolor{vCardD}{HTML}{342F2A}
-\definecolor{vGridD}{HTML}{413C36}
-\definecolor{vRuleD}{HTML}{5A544D}
-\definecolor{vMutedD}{HTML}{A29E96}
-\definecolor{vSecondaryD}{HTML}{C9C4BB}
-\definecolor{vInkD}{HTML}{ECE7DF}
+\definecolor{vDiv0}{HTML}{8B3722}
+\definecolor{vDiv1}{HTML}{B14A31}
+\definecolor{vDiv2}{HTML}{D3694F}
+\definecolor{vDiv3}{HTML}{EC8E76}
+\definecolor{vDiv4}{HTML}{FAB8A8}
+\definecolor{vDiv5}{HTML}{E6E3EA}
+\definecolor{vDiv6}{HTML}{8BDCD6}
+\definecolor{vDiv7}{HTML}{2AC3BB}
+\definecolor{vDiv8}{HTML}{00A19B}
+\definecolor{vDiv9}{HTML}{00807B}
+\definecolor{vDiv10}{HTML}{00635F}
+\definecolor{vcoralD}{HTML}{FF9B81}
+\definecolor{vcoralFillD}{HTML}{E88A73}
+\definecolor{vcoralTintD}{HTML}{563229}
+\definecolor{vcoralDeepD}{HTML}{FFD7CC}
+\definecolor{vjadeD}{HTML}{22D2CA}
+\definecolor{vjadeFillD}{HTML}{1DBCB5}
+\definecolor{vjadeTintD}{HTML}{104643}
+\definecolor{vjadeDeepD}{HTML}{B4EFEA}
+\definecolor{vvioletD}{HTML}{A584DC}
+\definecolor{vvioletFillD}{HTML}{9578C7}
+\definecolor{vvioletTintD}{HTML}{423656}
+\definecolor{vvioletDeepD}{HTML}{E6DAFF}
+\definecolor{vamberD}{HTML}{C78B28}
+\definecolor{vamberFillD}{HTML}{A97416}
+\definecolor{vamberTintD}{HTML}{4E3919}
+\definecolor{vamberDeepD}{HTML}{F9DCB6}
+\definecolor{vleafD}{HTML}{ABE48C}
+\definecolor{vleafFillD}{HTML}{89BC6D}
+\definecolor{vleafTintD}{HTML}{304426}
+\definecolor{vleafDeepD}{HTML}{D1EBC3}
+\definecolor{vberryD}{HTML}{EA86AF}
+\definecolor{vberryFillD}{HTML}{D2789D}
+\definecolor{vberryTintD}{HTML}{54313F}
+\definecolor{vberryDeepD}{HTML}{FFD4E3}
+\definecolor{vSurfaceD}{HTML}{1F1C26}
+\definecolor{vCardD}{HTML}{2A2633}
+\definecolor{vGridD}{HTML}{37323F}
+\definecolor{vRuleD}{HTML}{524C5E}
+\definecolor{vMutedD}{HTML}{A29CAC}
+\definecolor{vSecondaryD}{HTML}{C9C4D1}
+\definecolor{vInkD}{HTML}{EFECF4}
 \definecolor{vStatusGoodD}{HTML}{5FC27A}
 \definecolor{vStatusWarningD}{HTML}{DAB327}
 \definecolor{vStatusSeriousD}{HTML}{F08A3C}
 \definecolor{vStatusCriticalD}{HTML}{F06B6B}
-\definecolor{vDiv0D}{HTML}{E8C0B2}
-\definecolor{vDiv1D}{HTML}{D29C8A}
-\definecolor{vDiv2D}{HTML}{B97A65}
-\definecolor{vDiv3D}{HTML}{995D48}
-\definecolor{vDiv4D}{HTML}{784634}
-\definecolor{vDiv5D}{HTML}{585550}
-\definecolor{vDiv6D}{HTML}{066166}
-\definecolor{vDiv7D}{HTML}{1B7D82}
-\definecolor{vDiv8D}{HTML}{429CA0}
-\definecolor{vDiv9D}{HTML}{73B9BC}
-\definecolor{vDiv10D}{HTML}{A5D5D7}
+\definecolor{vDiv0D}{HTML}{FAB8A8}
+\definecolor{vDiv1D}{HTML}{EC8E76}
+\definecolor{vDiv2D}{HTML}{D3694F}
+\definecolor{vDiv3D}{HTML}{B14A31}
+\definecolor{vDiv4D}{HTML}{8B3722}
+\definecolor{vDiv5D}{HTML}{55505E}
+\definecolor{vDiv6D}{HTML}{00635F}
+\definecolor{vDiv7D}{HTML}{00807B}
+\definecolor{vDiv8D}{HTML}{00A19B}
+\definecolor{vDiv9D}{HTML}{2AC3BB}
+\definecolor{vDiv10D}{HTML}{8BDCD6}
 % the categorical order, as pgfplots cycle lists, at the line width of vellum.json (marks.line_pt)
 \@ifpackageloaded{pgfplots}{%
-\pgfplotscreateplotcyclelist{vellum}{{vteal, line width=1.6pt}, {vterracotta, line width=1.6pt}, {vindigo, line width=1.6pt},
-  {vochre, line width=1.6pt}, {vmauve, line width=1.6pt}, {vmoss, line width=1.6pt}}
-\pgfplotscreateplotcyclelist{vellum dark}{{vtealD, line width=1.6pt}, {vterracottaD, line width=1.6pt}, {vindigoD, line width=1.6pt},
-  {vochreD, line width=1.6pt}, {vmauveD, line width=1.6pt}, {vmossD, line width=1.6pt}}
+\pgfplotscreateplotcyclelist{vellum}{{vjade, line width=1.8pt}, {vcoral, line width=1.8pt}, {vviolet, line width=1.8pt},
+  {vamber, line width=1.8pt}, {vberry, line width=1.8pt}, {vleaf, line width=1.8pt}}
+\pgfplotscreateplotcyclelist{vellum dark}{{vjadeD, line width=1.8pt}, {vcoralD, line width=1.8pt}, {vvioletD, line width=1.8pt},
+  {vamberD, line width=1.8pt}, {vberryD, line width=1.8pt}, {vleafD, line width=1.8pt}}
 % tick labels as text in the body face (pgfplots sets them in maths by default), with a true minus sign.
 % With symbolic coordinates, give the axis xticklabel=\axisdefaultticklabel (or y, z) to print the symbols again.
 \def\vellumticklabel{\pgfmathparse{\tick<0}\ifnum\pgfmathresult=1 \textminus\fi%
   \pgfmathparse{abs(\tick)}\pgfmathprintnumber[assume math mode=true]{\pgfmathresult}}
 % `vellum`: the axis title is the unit line (muted, small, just above the top left corner); the claim is a node outside the
-% axis in \rmfamily. A y label, if one is given, is set upright in the same place.
+% axis in bold \sffamily. A y label, if one is given, is set upright in the same place.
 \pgfplotsset{vellum/.style={
   cycle list name=vellum,
   axis background/.style={fill=vSurface},
   axis line style={vGrid, line width=0.8pt},
   axis x line*=bottom, axis y line*=left, y axis line style={draw=none},
-  ymajorgrids, grid style={vGrid, line width=0.6pt},
+  ymajorgrids, grid style={vGrid, line width=0.5pt},
   tick style={draw=none},
   xticklabel=\vellumticklabel, yticklabel=\vellumticklabel, zticklabel=\vellumticklabel,
   ticklabel style={vMuted, font=\sffamily\scriptsize},
@@ -115,6 +127,8 @@
   title style={vMuted, font=\sffamily\scriptsize, at={(0,1)}, anchor=south west, inner sep=0pt, yshift=5pt},
   legend style={draw=none, fill=none, font=\sffamily\scriptsize, text=vInk},
   every axis plot/.append style={line cap=round, line join=round},
+  vellum bar/.style={draw=v##1Deep, fill=v##1Fill, line width=0.9pt},
+  vellum mark/.style={only marks, mark=*, mark options={fill=v##1Fill, draw=v##1Deep, line width=0.7pt}},
   clip=false
 },
   vellum dark/.style={vellum, cycle list name=vellum dark,
@@ -123,12 +137,12 @@
 }}
 % sequential colormaps, one per family, from the surface to the deep step; the dark ones run from the dark surface up
 \pgfplotsset{
-  colormap={vellum teal}{color=(vSurface) color=(vtealTint) color=(vteal) color=(vtealDeep)},
-  colormap={vellum terracotta}{color=(vSurface) color=(vterracottaTint) color=(vterracotta) color=(vterracottaDeep)},
-  colormap={vellum indigo}{color=(vSurface) color=(vindigoTint) color=(vindigo) color=(vindigoDeep)},
-  colormap={vellum teal dark}{color=(vSurfaceD) color=(vtealTintD) color=(vtealD) color=(vtealDeepD)},
-  colormap={vellum terracotta dark}{color=(vSurfaceD) color=(vterracottaTintD) color=(vterracottaD) color=(vterracottaDeepD)},
-  colormap={vellum indigo dark}{color=(vSurfaceD) color=(vindigoTintD) color=(vindigoD) color=(vindigoDeepD)},
+  colormap={vellum jade}{color=(vSurface) color=(vjadeTint) color=(vjade) color=(vjadeDeep)},
+  colormap={vellum coral}{color=(vSurface) color=(vcoralTint) color=(vcoral) color=(vcoralDeep)},
+  colormap={vellum violet}{color=(vSurface) color=(vvioletTint) color=(vviolet) color=(vvioletDeep)},
+  colormap={vellum jade dark}{color=(vSurfaceD) color=(vjadeTintD) color=(vjadeD) color=(vjadeDeepD)},
+  colormap={vellum coral dark}{color=(vSurfaceD) color=(vcoralTintD) color=(vcoralD) color=(vcoralDeepD)},
+  colormap={vellum violet dark}{color=(vSurfaceD) color=(vvioletTintD) color=(vvioletD) color=(vvioletDeepD)},
   colormap={vellum diverging}{color=(vDiv0) color=(vDiv2) color=(vDiv4) color=(vDiv5) color=(vDiv6) color=(vDiv8) color=(vDiv10)},
   colormap={vellum diverging dark}{color=(vDiv0D) color=(vDiv2D) color=(vDiv4D) color=(vDiv5D) color=(vDiv6D) color=(vDiv8D) color=(vDiv10D)}
 }
@@ -136,9 +150,9 @@
 % TikZ styles for diagrams in the same language; \vellumtikzdark switches them to the dark twin (for the rest of the group)
 \@ifpackageloaded{tikz}{%
 \def\vellum@tikz#1{\tikzset{
-  vellum box/.style={draw=vRule#1, fill=vCard#1, line width=0.5pt, rounded corners=2pt, inner sep=5pt, text=vInk#1, font=\footnotesize},
-  vellum box tint/.style={draw=none, fill=v##1Tint#1, text=v##1Deep#1, rounded corners=2pt, inner sep=5pt, font=\footnotesize, align=center},
-  vellum arrow/.style={->, >=stealth, vSecondary#1, line width=0.6pt, shorten >=2pt, shorten <=2pt},
+  vellum box/.style={draw=vRule#1, fill=vCard#1, line width=0.9pt, rounded corners=3pt, inner sep=5pt, text=vInk#1, font=\footnotesize},
+  vellum box tint/.style={draw=v##1Deep#1, line width=0.9pt, fill=v##1Tint#1, text=vInk#1, rounded corners=3pt, inner sep=5pt, font=\footnotesize, align=center},
+  vellum arrow/.style={->, >=stealth, vSecondary#1, line width=0.9pt, shorten >=2pt, shorten <=2pt},
   vellum guide/.style={vRule#1, line width=0.4pt, dash pattern=on 1pt off 2pt},
   vellum label/.style={vMuted#1, font=\scriptsize, align=left},
   vellum claim/.style={vInk#1, font=\footnotesize\bfseries, align=left}}}
@@ -149,89 +163,89 @@
 \providecommand{\vellumbeamer}{%
   \setbeamercolor{background canvas}{bg=vSurface}
   \setbeamercolor{normal text}{fg=vInk, bg=vSurface}
-  \setbeamercolor{structure}{fg=vteal}
+  \setbeamercolor{structure}{fg=vjade}
   \setbeamercolor{frametitle}{fg=vInk, bg=vSurface}
   \setbeamercolor{title}{fg=vInk}
-  \setbeamercolor{alerted text}{fg=vterracotta}
-  \setbeamercolor{example text}{fg=vmoss}
+  \setbeamercolor{alerted text}{fg=vcoral}
+  \setbeamercolor{example text}{fg=vleaf}
   \setbeamercolor{block title}{fg=vInk, bg=vCard}
   \setbeamercolor{block body}{fg=vInk, bg=vCard}
   \setbeamercolor{footline}{fg=vMuted}
-  \setbeamerfont{frametitle}{family=\rmfamily, size=\Large}
-  \setbeamerfont{title}{family=\rmfamily, size=\huge}
+  \setbeamerfont{frametitle}{family=\sffamily, series=\bfseries, size=\Large}
+  \setbeamerfont{title}{family=\sffamily, series=\bfseries, size=\huge}
   \setbeamertemplate{navigation symbols}{}
-  \setbeamertemplate{itemize items}{\textcolor{vteal}{\tiny$\bullet$}}
+  \setbeamertemplate{itemize items}{\textcolor{vjade}{\tiny$\bullet$}}
 }
 \providecommand{\vellumbeamerdark}{%
   \setbeamercolor{background canvas}{bg=vSurfaceD}
   \setbeamercolor{normal text}{fg=vInkD, bg=vSurfaceD}
-  \setbeamercolor{structure}{fg=vtealD}
+  \setbeamercolor{structure}{fg=vjadeD}
   \setbeamercolor{frametitle}{fg=vInkD, bg=vSurfaceD}
   \setbeamercolor{title}{fg=vInkD}
-  \setbeamercolor{alerted text}{fg=vterracottaD}
-  \setbeamercolor{example text}{fg=vmossD}
+  \setbeamercolor{alerted text}{fg=vcoralD}
+  \setbeamercolor{example text}{fg=vleafD}
   \setbeamercolor{block title}{fg=vInkD, bg=vCardD}
   \setbeamercolor{block body}{fg=vInkD, bg=vCardD}
   \setbeamercolor{footline}{fg=vMutedD}
-  \setbeamerfont{frametitle}{family=\rmfamily, size=\Large}
-  \setbeamerfont{title}{family=\rmfamily, size=\huge}
+  \setbeamerfont{frametitle}{family=\sffamily, series=\bfseries, size=\Large}
+  \setbeamerfont{title}{family=\sffamily, series=\bfseries, size=\huge}
   \setbeamertemplate{navigation symbols}{}
 }
 % gradients: nine stops each, light and dark (suffix D); pgfplots colormaps 'vellum lagoon', 'vellum ember', 'vellum shore', and '... dark'
-\definecolor{vgradlagoon0}{HTML}{E4EFE2}
-\definecolor{vgradlagoon1}{HTML}{BADEC5}
-\definecolor{vgradlagoon2}{HTML}{8FCBB5}
-\definecolor{vgradlagoon3}{HTML}{66B6AC}
-\definecolor{vgradlagoon4}{HTML}{459FA4}
-\definecolor{vgradlagoon5}{HTML}{378598}
-\definecolor{vgradlagoon6}{HTML}{386C86}
-\definecolor{vgradlagoon7}{HTML}{3A536B}
-\definecolor{vgradlagoon8}{HTML}{383D48}
-\definecolor{vgradlagoonD0}{HTML}{333B31}
-\definecolor{vgradlagoonD1}{HTML}{34533E}
-\definecolor{vgradlagoonD2}{HTML}{2F6A58}
-\definecolor{vgradlagoonD3}{HTML}{2D8178}
-\definecolor{vgradlagoonD4}{HTML}{3B969A}
-\definecolor{vgradlagoonD5}{HTML}{5BA8BC}
-\definecolor{vgradlagoonD6}{HTML}{84B9D6}
-\definecolor{vgradlagoonD7}{HTML}{AFCBE7}
-\definecolor{vgradlagoonD8}{HTML}{D7DEEC}
-\definecolor{vgradember0}{HTML}{F1EADC}
-\definecolor{vgradember1}{HTML}{E8CFB0}
-\definecolor{vgradember2}{HTML}{DDB38E}
-\definecolor{vgradember3}{HTML}{CF9777}
-\definecolor{vgradember4}{HTML}{BC7D67}
-\definecolor{vgradember5}{HTML}{A46662}
-\definecolor{vgradember6}{HTML}{87545D}
-\definecolor{vgradember7}{HTML}{664554}
-\definecolor{vgradember8}{HTML}{443941}
+\definecolor{vgradlagoon0}{HTML}{E6EEE1}
+\definecolor{vgradlagoon1}{HTML}{B2E2B8}
+\definecolor{vgradlagoon2}{HTML}{74D3A7}
+\definecolor{vgradlagoon3}{HTML}{11C0A3}
+\definecolor{vgradlagoon4}{HTML}{00A59E}
+\definecolor{vgradlagoon5}{HTML}{0088A2}
+\definecolor{vgradlagoon6}{HTML}{1F6A9F}
+\definecolor{vgradlagoon7}{HTML}{424D7A}
+\definecolor{vgradlagoon8}{HTML}{3F3B46}
+\definecolor{vgradlagoonD0}{HTML}{343A30}
+\definecolor{vgradlagoonD1}{HTML}{2A5633}
+\definecolor{vgradlagoonD2}{HTML}{006F4C}
+\definecolor{vgradlagoonD3}{HTML}{008570}
+\definecolor{vgradlagoonD4}{HTML}{009A94}
+\definecolor{vgradlagoonD5}{HTML}{00ADCD}
+\definecolor{vgradlagoonD6}{HTML}{72B8F3}
+\definecolor{vgradlagoonD7}{HTML}{B6C5F9}
+\definecolor{vgradlagoonD8}{HTML}{E0DBEA}
+\definecolor{vgradember0}{HTML}{F2EADD}
+\definecolor{vgradember1}{HTML}{F5CB9E}
+\definecolor{vgradember2}{HTML}{F2AA73}
+\definecolor{vgradember3}{HTML}{E9895A}
+\definecolor{vgradember4}{HTML}{D66C51}
+\definecolor{vgradember5}{HTML}{BB5550}
+\definecolor{vgradember6}{HTML}{994750}
+\definecolor{vgradember7}{HTML}{733E4B}
+\definecolor{vgradember8}{HTML}{46393E}
 \definecolor{vgrademberD0}{HTML}{3D372C}
-\definecolor{vgrademberD1}{HTML}{5B462B}
-\definecolor{vgrademberD2}{HTML}{7A5533}
-\definecolor{vgrademberD3}{HTML}{976344}
-\definecolor{vgrademberD4}{HTML}{B2745F}
-\definecolor{vgrademberD5}{HTML}{C98883}
-\definecolor{vgrademberD6}{HTML}{D99FA9}
-\definecolor{vgrademberD7}{HTML}{E2BBCB}
-\definecolor{vgrademberD8}{HTML}{E7D9E3}
-\definecolor{vgradshore0}{HTML}{F1EADC}
-\definecolor{vgradshore1}{HTML}{DBD5AF}
-\definecolor{vgradshore2}{HTML}{BCC18E}
-\definecolor{vgradshore3}{HTML}{98AF77}
-\definecolor{vgradshore4}{HTML}{739C6A}
-\definecolor{vgradshore5}{HTML}{508864}
-\definecolor{vgradshore6}{HTML}{37725F}
-\definecolor{vgradshore7}{HTML}{2D5A54}
-\definecolor{vgradshore8}{HTML}{314041}
-\definecolor{vgradshoreD0}{HTML}{3D372C}
-\definecolor{vgradshoreD1}{HTML}{514B2A}
-\definecolor{vgradshoreD2}{HTML}{5E6232}
-\definecolor{vgradshoreD3}{HTML}{657A45}
-\definecolor{vgradshoreD4}{HTML}{6A9362}
-\definecolor{vgradshoreD5}{HTML}{72AB85}
-\definecolor{vgradshoreD6}{HTML}{84C0AA}
-\definecolor{vgradshoreD7}{HTML}{A3D2CB}
-\definecolor{vgradshoreD8}{HTML}{D0E2E3}
+\definecolor{vgrademberD1}{HTML}{654216}
+\definecolor{vgrademberD2}{HTML}{8B4B0A}
+\definecolor{vgrademberD3}{HTML}{AE5423}
+\definecolor{vgrademberD4}{HTML}{CC6349}
+\definecolor{vgrademberD5}{HTML}{E27871}
+\definecolor{vgrademberD6}{HTML}{EF939A}
+\definecolor{vgrademberD7}{HTML}{F3B3C1}
+\definecolor{vgrademberD8}{HTML}{EAD9DF}
+\definecolor{vgradshore0}{HTML}{F3EADD}
+\definecolor{vgradshore1}{HTML}{E7D29A}
+\definecolor{vgradshore2}{HTML}{C7C068}
+\definecolor{vgradshore3}{HTML}{9BB149}
+\definecolor{vgradshore4}{HTML}{68A244}
+\definecolor{vgradshore5}{HTML}{348E4B}
+\definecolor{vgradshore6}{HTML}{007851}
+\definecolor{vgradshore7}{HTML}{0F5E4F}
+\definecolor{vgradshore8}{HTML}{31413F}
+\definecolor{vgradshoreD0}{HTML}{3E372D}
+\definecolor{vgradshoreD1}{HTML}{5A480F}
+\definecolor{vgradshoreD2}{HTML}{676000}
+\definecolor{vgradshoreD3}{HTML}{687C00}
+\definecolor{vgradshoreD4}{HTML}{5F983A}
+\definecolor{vgradshoreD5}{HTML}{5AB26C}
+\definecolor{vgradshoreD6}{HTML}{68C79C}
+\definecolor{vgradshoreD7}{HTML}{91D8C6}
+\definecolor{vgradshoreD8}{HTML}{D0E3E1}
 \@ifpackageloaded{pgfplots}{\pgfplotsset{
   colormap={vellum lagoon}{color=(vgradlagoon0) color=(vgradlagoon1) color=(vgradlagoon2) color=(vgradlagoon3) color=(vgradlagoon4) color=(vgradlagoon5) color=(vgradlagoon6) color=(vgradlagoon7) color=(vgradlagoon8)},
   colormap={vellum lagoon dark}{color=(vgradlagoonD0) color=(vgradlagoonD1) color=(vgradlagoonD2) color=(vgradlagoonD3) color=(vgradlagoonD4) color=(vgradlagoonD5) color=(vgradlagoonD6) color=(vgradlagoonD7) color=(vgradlagoonD8)},

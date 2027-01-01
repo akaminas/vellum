@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 from matplotlib import patheffects as pe
 from scipy import optimize
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Analytic function landscape(z1, z2) in _common.py, illustrative"
 LO, HI = LANDSCAPE_DOMAIN
@@ -57,7 +57,7 @@ def draw(V):
     halo = [pe.withStroke(linewidth=2, foreground=V.surface)]
     for p, w, name, off, ha in ((P1, W1, "high peak", (-6, 9), "right"), (P2, W2, "low peak", (6, -9), "left"),
                                 (S, WS, "saddle", (7, 0), "left")):
-        V.dot(ax2, p[0], p[1], V.tone("terracotta"), s=22, z=5)
+        V.dot(ax2, p[0], p[1], V.tone("coral"), s=22, z=5)
         ax2.annotate(f"{name} {w:.2f}", p, xytext=off, textcoords="offset points", ha=ha, va="center", fontsize=V.sz["annotation"],
                      color=V.ink, path_effects=halo)
     ax2.set_xticks([-2, -1, 0, 1, 2]); ax2.set_yticks([-2, -1, 0, 1, 2]); ax2.set_xlabel("trait z₁"); ax2.grid(False)

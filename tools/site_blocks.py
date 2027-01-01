@@ -57,7 +57,7 @@ def t_contrast():
             rows.append([m, k, sw(N[k]), right(f"{contrast(N[k], surf):.2f}:1")])
         tones = M["tone"]; w = min(range(6), key=lambda i: contrast(tones[i], surf))
         rows.append([m, f"lowest tone ({SPEC['order'][w]})", sw(tones[w]), right(f"{contrast(tones[w], surf):.2f}:1")])
-        rows.append([m, "a tint (teal)", sw(M["tint"][0]), right(f'{contrast(M["tint"][0], surf):.2f}:1')])
+        rows.append([m, "a tint (jade)", sw(M["tint"][0]), right(f'{contrast(M["tint"][0], surf):.2f}:1')])
         k = min(range(6), key=lambda i: contrast(M["deep"][i], M["tint"][i]))
         rows.append([m, f"deep on its tint, lowest ({SPEC['order'][k]})", sw(M["deep"][k]), right(f'{contrast(M["deep"][k], M["tint"][k]):.2f}:1')])
     return table(["twin", "colour", "value", ">contrast"], rows, caption="Against the twin's surface, except the last row of each twin, which is against the tint")
@@ -71,7 +71,7 @@ def t_ramps():
                 caption="Sequential ramps, light twin, from near the surface to past the deep step. The dark twin uses the same steps in reverse order.")
     div = M["diverging"]
     cells = "".join(f'<div style="flex:1;background:{h};height:40px" title="{h}"></div>' for h in div)
-    return out + ('<p class="small muted mt-2 mb-0">Diverging, eleven steps: terracotta below the baseline, teal above, the neutral '
+    return out + ('<p class="small muted mt-2 mb-0">Diverging, eleven steps: coral below the baseline, jade above, the neutral '
                   f'<code>{div[5]}</code> on the baseline.</p><div style="display:flex;gap:2px;margin:8px 0 32px;max-width:720px">{cells}</div>')
 
 
@@ -127,7 +127,7 @@ def wheel():
            for f in SPEC["families"]}
     p = ['<svg viewBox="-70 0 480 340" role="img" aria-label="The six hue angles of Vellum on the OKLCH hue wheel, with the complement pairs joined" style="width:100%;max-width:520px">',
          f'<circle cx="{cx}" cy="{cy}" r="{R}" style="fill:none;stroke:var(--v-grid);stroke-width:1"/>']
-    for a, b in (("teal", "terracotta"), ("indigo", "ochre"), ("mauve", "moss")):
+    for a, b in (("jade", "coral"), ("violet", "amber"), ("berry", "leaf")):
         (x1, y1, _), (x2, y2, _) = pos[a], pos[b]
         p.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" style="stroke:var(--v-rule);stroke-width:1.4;stroke-dasharray:0.01 4;stroke-linecap:round"/>')
     for i, f in enumerate(SPEC["families"]):

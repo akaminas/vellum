@@ -16,14 +16,14 @@ Run: python examples/python/poster/make_poster_figures.py
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from _common import *
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # Lato, the fallback face, is not installed here
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed here
 from matplotlib import patheffects as pe
 from mpl_toolkits.mplot3d import proj3d
 from matplotlib.transforms import Bbox
 
 OUT = os.path.join(REPO, "examples", "latex", "poster", "fig")
 SCALE = 2.6
-SPECIES = ("Adelie", "Chinstrap", "Gentoo")                    # slot order: teal, terracotta, indigo
+SPECIES = ("Adelie", "Chinstrap", "Gentoo")                    # slot order: jade, coral, violet
 NAMES = {"Adelie": "Adélie", "Chinstrap": "Chinstrap", "Gentoo": "Gentoo"}
 COLS = {"bl": "Beak Length (mm)", "bd": "Beak Depth (mm)", "fl": "Flipper Length (mm)", "bm": "Body Mass (g)"}
 

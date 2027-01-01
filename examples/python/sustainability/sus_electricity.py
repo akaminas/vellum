@@ -20,13 +20,13 @@ E, ISO = owid("owid-energy.csv")
 YEARS = np.arange(2000, 2026)                  # from 2000 every source column is filled (bioenergy is missing before)
 LAST = int(YEARS[-1])
 
-# six groups, fossil first (warm hues) then low-carbon (cool hues, ochre for the sun); the stack runs in this order
-GROUPS = [("coal", ["coal_electricity"], "terracotta"),
-          ("oil and gas", ["gas_electricity", "oil_electricity"], "mauve"),
-          ("nuclear", ["nuclear_electricity"], "indigo"),
-          ("hydro and bio", ["hydro_electricity", "biofuel_electricity", "other_renewable_exc_biofuel_electricity"], "teal"),
-          ("wind", ["wind_electricity"], "moss"),
-          ("solar", ["solar_electricity"], "ochre")]
+# six groups, fossil first (coral, amber) then low-carbon; the stack runs in this order
+GROUPS = [("coal", ["coal_electricity"], "coral"),
+          ("oil and gas", ["gas_electricity", "oil_electricity"], "amber"),
+          ("nuclear", ["nuclear_electricity"], "violet"),
+          ("hydro and bio", ["hydro_electricity", "biofuel_electricity", "other_renewable_exc_biofuel_electricity"], "jade"),
+          ("wind", ["wind_electricity"], "leaf"),
+          ("solar", ["solar_electricity"], "berry")]
 FOSSIL = 2                                     # the first two groups are fossil
 
 
@@ -194,7 +194,7 @@ def panel_d(V, ax):
         lab = "0.0" if abs(v) < 0.05 else f"{v:.1f}".replace("-", MINUS)
         ax.annotate(lab, (1, i), xycoords=("axes fraction", "data"), xytext=(22, 0), textcoords="offset points", ha="right",
                     va="center", fontsize=V.sz["unit_line"] - 0.5, color=V.ink if v > W_SPEED else V.muted, annotation_clip=False)
-    ax.axvline(W_SPEED, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=0)
+    ax.axvline(W_SPEED, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=0)
     ax.annotate(f"world {W_SPEED:.1f}", (W_SPEED, n - 0.2), xytext=(3, 0), textcoords="offset points", ha="left", va="top",
                 fontsize=V.sz["unit_line"] - 0.5, color=V.muted, annotation_clip=False)
     ax.axvline(0, color=V.rule, lw=0.6, zorder=0)

@@ -17,7 +17,7 @@ from story_kit import (facts, num, col, f, textw, wrap, load_csv, vellum, REGION
 from _common import DATA
 
 YEARS_SWARM = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2023]
-FAMILY = dict(zip(REGIONS, vellum.SPEC["order"]))          # UN regions in Vellum slot order: teal, terracotta, ...
+FAMILY = dict(zip(REGIONS, vellum.SPEC["order"]))          # UN regions in Vellum slot order: jade, coral, ...
 SHORT = {"Latin America and the Caribbean": "Latin America", "Northern America": "Northern America"}
 GEO_FIX = {"SAH": "ESH", "PSX": "PSE", "SDS": "SSD", "SOL": "SOM", "CYN": "CYP"}   # Natural Earth units -> ISO codes
 

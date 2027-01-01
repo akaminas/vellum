@@ -23,7 +23,7 @@ import render as tools_render                                                   
 OUT = os.path.join(DOCS, "media", "pitch")
 SW, SH = 1600, 900
 PT = SW / 960                                      # px per point on a 13.333 x 7.5 in slide
-TITLE, BODY, LABEL, FOOT = 28 * PT, 20 * PT, 16 * PT, 10 * PT      # 1329.02 and 1330.02
+TITLE, BODY, LABEL, FOOT = 26 * PT, 20 * PT, 16 * PT, 10 * PT      # 1329.02 and 1330.02
 STAT, ASK, COVER = 56 * PT, 72 * PT, 40 * PT
 MX = 80                                            # 8 mm of 160 mm
 CW = SW - 2 * MX                                   # content width
@@ -55,7 +55,7 @@ section.slide {{ position: relative; width: {SW}px; height: {SH}px; overflow: hi
   body:has(section:target) section.slide {{ margin: 0; }}
   body:has(section:target) section.slide:not(:target) {{ display: none; }}
 }}
-.rule {{ background: var(--v-teal); }}
+.rule {{ background: var(--v-jade); }}
 .title {{ font: {TITLE:.2f}px/56px var(--v-font-title); color: var(--v-ink); white-space: nowrap; }}
 .cover {{ font: {COVER:.2f}px/80px var(--v-font-title); color: var(--v-ink); }}
 .body {{ font-size: {BODY:.2f}px; line-height: 44px; color: var(--v-secondary); }}
@@ -65,14 +65,14 @@ section.slide {{ position: relative; width: {SW}px; height: {SH}px; overflow: hi
 .foot {{ display: flex; justify-content: space-between; font-size: {FOOT:.2f}px; line-height: 24px; color: var(--v-muted); }}
 .tile {{ background: var(--v-card); border-radius: 12px; padding: 40px; box-sizing: border-box; }}
 .tile .v {{ font: {STAT:.2f}px/96px var(--v-font-title); color: var(--v-ink); }}
-.tile .v.ask {{ font-size: {ASK:.2f}px; line-height: 120px; color: var(--v-terracotta); }}
+.tile .v.ask {{ font-size: {ASK:.2f}px; line-height: 120px; color: var(--v-coral); }}
 .tile .l {{ font-size: {LABEL:.2f}px; line-height: 36px; color: var(--v-muted); margin-top: 16px; }}
 .tile .c {{ font-size: {LABEL:.2f}px; line-height: 36px; color: var(--v-secondary); margin-top: 8px; }}
 """
 
 
 def slide(n, title, body, foot, cover=False):
-    """The frame of every slide: the teal heading rule, the claim as the title, the content, the footer."""
+    """The frame of every slide: the jade heading rule, the claim as the title, the content, the footer."""
     head = "" if cover else box("title", MX, 88, CW, 56, escape(fits(title, TITLE, CW, 1, "title")))
     right = f"{SHORT} · {n} / 10 · git {stamp()}"
     return (f'<section class="slide" id="s{n}">' + box("rule", MX, 64, 64, 4, "") + head + "".join(body)
@@ -113,7 +113,7 @@ def s2(F):
 
 def dumbbell(F, w, h):
     """Each region in the pandemic's first and last year: a rule-grey stem from the later to the earlier value, the
-    earlier dot in rule grey, the later in the teal tone, the worst-hit region's in terracotta. The fall at the right."""
+    earlier dot in rule grey, the later in the jade tone, the worst-hit region's in coral. The fall at the right."""
     base, low, R, s = F["base"], F["low"], F["regions"], MK.text
     rows = [("World", F["world"])] + [(r, R[r]) for r in sorted(REGIONS, key=lambda r: F["rfall"][r])]
     name_w = max(textw(r, s) for r, _ in rows) + 1.5 * s
@@ -129,7 +129,7 @@ def dumbbell(F, w, h):
         hi = name == F["worst"]
         x0, x1 = c.X(v[base]), c.X(v[low])
         c.p.append(f'<line x1="{f(x1)}" y1="{f(y)}" x2="{f(x0)}" y2="{f(y)}" stroke="{col("rule")}" stroke-width="{f(MK.thin)}"/>')
-        c.dot(x0, y, "rule", px=True); c.dot(x1, y, "terracotta" if hi else "teal", px=True)
+        c.dot(x0, y, "rule", px=True); c.dot(x1, y, "coral" if hi else "jade", px=True)
         c.text(0, y, "World average" if name == "World" else name, px=True)
         c.text(w, y, num(v[low] - v[base]), anchor="end", px=True)
         if k == 0:                                  # the key, written on the first row
@@ -147,19 +147,19 @@ def s3(F):
 
 
 def diagram(w, h):
-    """Five boxes in reading order, numbered in teal-toned circles, joined by secondary arrows with stealth heads.
-    The step to remember sits in the terracotta tint with its text in the deep step."""
+    """Five boxes in reading order, numbered in jade-toned circles, joined by secondary arrows with stealth heads.
+    The step to remember sits in the coral tint with its text in the deep step."""
     gap, n = 56, len(STEPS)
     bw = (w - (n - 1) * gap) / n; s = LABEL; p = []
     by, bh = 40, h - 40
     for k, (verb, phrase) in enumerate(STEPS):
         x = k * (bw + gap); hi = k == OPEN_STEP
-        p.append(f'<rect x="{f(x)}" y="{f(by)}" width="{f(bw)}" height="{f(bh)}" rx="12" fill="{col("terracotta-tint" if hi else "card")}"/>')
-        p.append(f'<circle cx="{f(x + 32 + 22)}" cy="{f(by)}" r="22" fill="{col("teal")}" stroke="{col("surface")}" stroke-width="{f(MK.ring)}"/>')
+        p.append(f'<rect x="{f(x)}" y="{f(by)}" width="{f(bw)}" height="{f(bh)}" rx="12" fill="{col("coral-tint" if hi else "card")}"/>')
+        p.append(f'<circle cx="{f(x + 32 + 22)}" cy="{f(by)}" r="22" fill="{col("jade")}" stroke="{col("surface")}" stroke-width="{f(MK.ring)}"/>')
         p.append(svg_text(x + 54, by, str(k + 1), s, "surface", "middle", extra=' style="font-variant-numeric: lining-nums"'))
-        p.append(svg_text(x + 28, by + 80, verb, BODY, "terracotta-deep" if hi else "ink"))
+        p.append(svg_text(x + 28, by + 80, verb, BODY, "coral-deep" if hi else "ink"))
         for j, line in enumerate(wrap(phrase, s, bw - 56)):
-            p.append(svg_text(x + 28, by + 132 + j * 36, line, s, "terracotta-deep" if hi else "secondary"))
+            p.append(svg_text(x + 28, by + 132 + j * 36, line, s, "coral-deep" if hi else "secondary"))
         if k < n - 1:                               # arrow to the next box, 1.6 pt, stealth head
             ax0, ax1, ay = x + bw + 12, x + bw + gap - 12, by + bh / 2
             p.append(f'<line x1="{f(ax0)}" y1="{f(ay)}" x2="{f(ax1 - 8)}" y2="{f(ay)}" stroke="{col("secondary")}" stroke-width="{f(1.6 * PT)}"/>')
@@ -181,8 +181,8 @@ def s5(F):
 
 
 def multiples(F, w, h):
-    """Six panels, one region each, on the same axes: change since the pre-pandemic year, the region in the teal tone
-    (the worst hit in terracotta) over the other five in rule grey, the pre-pandemic level as a dotted reference."""
+    """Six panels, one region each, on the same axes: change since the pre-pandemic year, the region in the jade tone
+    (the worst hit in coral) over the other five in rule grey, the pre-pandemic level as a dotted reference."""
     base, last, R, s = F["base"], F["last"], F["regions"], MK.text
     yrs = list(range(base - 4, last + 1)); gx, gy = 64, 40
     pw, ph = (w - 2 * gx) / 3, (h - gy) / 2
@@ -199,7 +199,7 @@ def multiples(F, w, h):
         if j == 0: c.unit(f"change since {base}, years")
         for o in REGIONS:                           # the other members, thin, in rule grey behind
             if o != r: c.line(yrs, [R[o][y] - R[o][base] for y in yrs], "rule", MK.thin)
-        tone = "terracotta" if r == F["worst"] else "teal"
+        tone = "coral" if r == F["worst"] else "jade"
         d = [R[r][y] - R[r][base] for y in yrs]
         c.line(yrs, d, tone); c.dot(last, d[-1], tone)
         c.text(c.X(last) + MK.r + 0.4 * s, c.Y(d[-1]), num(d[-1], 1, True), px=True)
@@ -234,11 +234,11 @@ def s8(F):
     xlim = (-2.2, 26.2); ppm = CW / (xlim[1] - xlim[0])            # px per month
     months = [m for m, _, _ in PLAN]
     room = [min(abs(m - o) for o in months if o != m) * ppm - 0.9 * s for m in months]   # space to the nearest neighbour
-    ev = [dict(x=m, color="terracotta" if m == FIRST_RELEASE else "teal-deep" if done else "teal-tint",
+    ev = [dict(x=m, color="coral" if m == FIRST_RELEASE else "jade-deep" if done else "jade-tint",
                above=wrap(t, s, min(r, 240)), below=f"month {m}") for (m, t, done), r in zip(PLAN, room)]
-    tl = dot_timeline(CW, 208, xlim, ev, MK, line="teal", lw=MK.thin)
+    tl = dot_timeline(CW, 208, xlim, ev, MK, line="jade", lw=MK.thin)
     # key: done in the deep step, planned in the tint
-    for k, (c, t) in enumerate((("teal-deep", "done"), ("teal-tint", "planned"))):
+    for k, (c, t) in enumerate((("jade-deep", "done"), ("jade-tint", "planned"))):
         x = k * 200
         tl.dot(x + MK.r, 0.6 * s, c, px=True); tl.text(x + 2 * MK.r + 0.4 * s, 0.6 * s, t, "muted", px=True)
     body = [box("fig", MX, 376, CW, 208, tl.svg("Plan: " + "; ".join(f"month {m}, {t}" for m, t, _ in PLAN))),

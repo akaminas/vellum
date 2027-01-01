@@ -1,14 +1,14 @@
 """miserables_network.py: the co-occurrence network of Les Misérables in two panels, from data/miserables.json.
 
 a: the whole network, nodes coloured by the six largest groups of the data (the rest folded into "other" in rule grey).
-b: the same layout with Jean Valjean and his neighbours in terracotta and everyone else faded to the grid colour.
+b: the same layout with Jean Valjean and his neighbours in coral and everyone else faded to the grid colour.
 The layout is a seeded Fruchterman-Reingold force layout computed here in numpy.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 from matplotlib import patheffects as pe
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: Knuth, The Stanford GraphBase (1993), via vega-datasets 2.8.0"
 D = load_json("miserables.json")
@@ -116,10 +116,10 @@ def draw(V):
     axa.set_title(f"a  {len(sizes)} groups of characters, the six largest in colour", loc="left", color=V.ink, pad=6)
     V.note(axa, 0, -0.02, f"named: the best-connected character of each group\ngrey: {len(OTHER)} small groups ({int(sum(sizes[g] for g in OTHER))} characters) folded into other",
            transform=axa.transAxes)
-    # b: about one character: Valjean and his neighbours in terracotta, everyone else faded to the grid colour
+    # b: about one character: Valjean and his neighbours in coral, everyone else faded to the grid colour
     on = NB[HERO] | {HERO}
-    colb = [V.tone("terracotta") if i in on else V.grid for i in range(N)]
-    ecol = [V.tone("terracotta") if HERO in (a, b) else V.grid for a, b in EDGES]
+    colb = [V.tone("coral") if i in on else V.grid for i in range(N)]
+    ecol = [V.tone("coral") if HERO in (a, b) else V.grid for a, b in EDGES]
     order = [i for i in np.argsort(DEG) if i not in on] + [i for i in np.argsort(DEG) if i in on]
     network(axb, V, colb, ecol, order)
     place_labels(fig, axb, V, [(HERO, "Jean Valjean")] + [(NAMES.index(n), n) for n in ("Javert", "Cosette", "Marius", "Fantine", "Myriel", "Gavroche")])
@@ -138,7 +138,7 @@ META = dict(
     data="Knuth, The Stanford GraphBase (1993), Les Misérables co-occurrences, via vega-datasets 2.8.0",
     script=rel(__file__),
     alt=f"Two network drawings of the {N} characters of Les Misérables. Left: nodes coloured by the six largest of {len(sizes)} groups. "
-        f"Right: Jean Valjean and his {DEG[HERO]} neighbours highlighted in terracotta; they span {HERO_GROUPS} of the {len(sizes)} groups. "
+        f"Right: Jean Valjean and his {DEG[HERO]} neighbours highlighted in coral; they span {HERO_GROUPS} of the {len(sizes)} groups. "
         f"The next best connected character, {NAMES[RUNNER]}, has {DEG[RUNNER]} neighbours.",
     note=f"Layout: seeded Fruchterman–Reingold computed in numpy. The {len(OTHER)} smallest groups ({int(sum(sizes[g] for g in OTHER))} characters) are folded into 'other' in rule grey.",
 )

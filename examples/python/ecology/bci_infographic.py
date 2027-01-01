@@ -2,8 +2,8 @@
 Island 50-ha plot, in matplotlib.
 
 Sections: kicker and headline; the hero number (trees counted); three stat tiles; a 100-cell waffle of who owns the
-trees (one cell = 1 % of stems, the 15 species that hold half in terracotta); the long tail of all 225 species by
-abundance with the singletons in indigo; the 50 hectares as a grid of species counts; the accumulation curve with the
+trees (one cell = 1 % of stems, the 15 species that hold half in coral); the long tail of all 225 species by
+abundance with the singletons in violet; the 50 hectares as a grid of species counts; the accumulation curve with the
 estimates of the species not yet found; sources. Every number is computed from data/ecology/bci_*.csv.
 """
 import os, sys
@@ -43,19 +43,19 @@ def tile(V, fig, x, y, w, h, value, label, hi=False):
     ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.06", transform=ax.transAxes,
                                 facecolor=V.card, edgecolor="none", mutation_aspect=w / h))
     ax.text(0.09, 0.80, value, fontsize=34, fontfamily=V.title_font, va="top",
-            color=V.tone("terracotta") if hi else V.ink)
+            color=V.tone("coral") if hi else V.ink)
     ax.text(0.09, 0.30, label, fontsize=10, color=V.secondary, va="center", linespacing=1.15)
 
 
 def waffle(V, fig, y):
     """100 cells, one per cent of the stems, filled species by species from the commonest; the 15 that hold half in
-    terracotta (alternating tone and deep so neighbours separate), everyone else in rule grey."""
+    coral (alternating tone and deep so neighbours separate), everyone else in rule grey."""
     ax = axes_in(fig, 0.45, y, 6.3, 1.03); ax.axis("off")
     cells = np.round(CUM * 100).astype(int); owner = np.searchsorted(cells, np.arange(1, 101), side="left")
     for k in range(100):
         r, c = k // 25, k % 25
         sp = owner[k]
-        col = (V.tone("terracotta") if sp % 2 == 0 else V.deep("terracotta") if V.mode == "light" else V.tint("terracotta")) \
+        col = (V.tone("coral") if sp % 2 == 0 else V.deep("coral") if V.mode == "light" else V.tint("coral")) \
             if sp < HALF else V.grid
         ax.add_patch(Rectangle((c, 3 - r), 0.88, 0.88, facecolor=col, edgecolor="none"))
     ax.set_xlim(-0.05, 25); ax.set_ylim(-0.1, 4); ax.set_aspect("equal")
@@ -67,14 +67,14 @@ def waffle(V, fig, y):
     fig_text(V, fig, 0.45, y + 1.12, "one square = 1 % of all trees", 9.5, V.muted)
     names = "  ·  ".join(f"{name(ORDER[j])} {SHARE[j] * 100:.0f} %" for j in range(3))
     fig_text(V, fig, 0.45, y + 1.34, f"commonest: {names}", 9.5, V.secondary, fontstyle="italic")
-    fig_text(V, fig, W - 0.45, y + 1.12, f"{HALF} species in terracotta", 9.5, V.tone("terracotta") if V.mode == "dark" else V.deep("terracotta"),
+    fig_text(V, fig, W - 0.45, y + 1.12, f"{HALF} species in coral", 9.5, V.tone("coral") if V.mode == "dark" else V.deep("coral"),
              ha="right", fontweight="bold")
 
 
 def tail(V, fig, y):
     ax = axes_in(fig, 0.75, y, 6.0, 1.22)
     ab = TOT[ORDER]; x = np.arange(1, NSP + 1)
-    col = [V.tone("terracotta") if i < HALF else V.tone("indigo") if ab[i] == 1 else V.rule for i in range(NSP)]
+    col = [V.tone("coral") if i < HALF else V.tone("violet") if ab[i] == 1 else V.rule for i in range(NSP)]
     ax.bar(x, ab, width=0.8, color=col, edgecolor="none")
     ax.set_yscale("log"); ax.set_ylim(0.6, 3000); ax.set_xlim(0, NSP + 1)
     ax.set_yticks([1, 10, 100, 1000]); ax.set_yticklabels(["1", "10", "100", "1 000"]); ax.minorticks_off()
@@ -106,12 +106,12 @@ def grid_map(V, fig, y):
 
 def accumulation(V, fig, y):
     ax = axes_in(fig, 4.55, y + 0.12, 2.15, 1.30)
-    ax.fill_between(SA["plots"], SA["lo"], SA["hi"], color=V.tint("teal"), alpha=0.7, lw=0)
-    ax.plot(SA["plots"], SA["richness"], color=V.tone("teal"), lw=2.0)
+    ax.fill_between(SA["plots"], SA["lo"], SA["hi"], color=V.tint("jade"), alpha=0.7, lw=0)
+    ax.plot(SA["plots"], SA["richness"], color=V.tone("jade"), lw=2.0)
     for v, lab, va in ((CHAO, "Chao1", "top"), (JACK, "jackknife", "bottom")):
-        ax.axhline(v, color=V.tone("ochre"), lw=0.9, ls=V.dotted)
+        ax.axhline(v, color=V.tone("amber"), lw=0.9, ls=V.dotted)
         ax.text(1, v + (-3 if va == "top" else 3), f"{lab} {v:.0f}", fontsize=8.5, color=V.secondary, va=va)
-    V.dot(ax, 50, NSP, V.tone("teal"), s=30)
+    V.dot(ax, 50, NSP, V.tone("jade"), s=30)
     ax.set_xlim(0, 52); ax.set_ylim(80, 272); ax.set_xticks([1, 25, 50]); ax.set_yticks([100, 150, 200, 250])
     ax.tick_params(labelsize=9)
     ax.set_xlabel("hectares searched", fontsize=9)

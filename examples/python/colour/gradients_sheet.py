@@ -2,8 +2,8 @@
 
 a: the three named gradients (lagoon, ember, shore), nine stops each, over their greyscale (the luminance of each stop).
 b, c: OKLCH lightness and chroma of every stop of the three, computed with colorlab: lightness moves in equal steps,
-chroma is a bell. d: the single-family teal ramp and the diverging scale over their greyscale. e: the teal and
-terracotta tones joined directly in OKLab, with the chroma along the join: the middle goes grey.
+chroma is a bell. d: the single-family jade ramp and the diverging scale over their greyscale. e: the jade and
+coral tones joined directly in OKLab, with the chroma along the join: the middle goes grey.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -11,12 +11,12 @@ from _common import *
 from matplotlib.patches import Rectangle
 sys.path.insert(0, os.path.join(REPO, "generators"))
 import colorlab as CL
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "style/vellum.json, OKLCH and luminance computed with generators/colorlab.py"
 W, H = 7.2, 6.25
 NAMES = ("lagoon", "ember", "shore")
-HUES = {"lagoon": "moss → teal → indigo", "ember": "ochre → terracotta → mauve", "shore": "ochre → moss → teal"}
+HUES = {"lagoon": "leaf → jade → violet", "ember": "amber → coral → berry", "shore": "amber → leaf → jade"}
 
 
 def grey(h):
@@ -38,7 +38,7 @@ def numbers(mode):
     V = vellum.Vellum(mode)
     P = {g: lch(V.gradient(g, 9)) for g in NAMES}
     steps = np.concatenate([np.diff(p[:, 0]) for p in P.values()])
-    J = join(V.tone("teal"), V.tone("terracotta"), 21)
+    J = join(V.tone("jade"), V.tone("coral"), 21)
     return dict(P=P, step=float(np.mean(np.abs(steps))), step_min=float(np.min(np.abs(steps))),
                 cmax=float(max(p[:, 1].max() for p in P.values())), cend=float(max(p[[0, -1], 1].max() for p in P.values())),
                 J=J, Jc=lch(J)[:, 1], mono=all(np.all(np.diff(np.sign(np.diff(p[:, 0]))) == 0) for p in P.values()))
@@ -87,8 +87,8 @@ def draw(V):
     a.set_xlabel("stop, lagoon · ember · shore side by side", fontsize=V.sz["unit_line"])
     # d: one family and the diverging scale
     pt(4.3, "d  One family orders by lightness; the diverging scale orders from its middle")
-    for r, (name, cols, note) in enumerate((("teal", V.sequential["teal"], "single-family ramp, seven steps"),
-                                            ("diverging", V.diverging, "terracotta to teal through a neutral on the baseline"))):
+    for r, (name, cols, note) in enumerate((("jade", V.sequential["jade"], "single-family ramp, seven steps"),
+                                            ("diverging", V.diverging, "coral to jade through a neutral on the baseline"))):
         y = 4.6 + r * 0.66
         ax.text(0.15, y - 0.06, name, fontsize=V.sz["annotation"], color=V.ink, va="baseline")
         ax.text(0.95, y - 0.06, note, fontsize=V.sz["footer"], color=V.muted, va="baseline")
@@ -97,7 +97,7 @@ def draw(V):
     J, Jc = N["J"], N["Jc"]; m = len(J) // 2
     ax.text(4.85, 4.3, "e  Complements joined directly go grey", fontsize=V.sz["panel_title"], fontweight="bold", color=V.ink,
             va="baseline")
-    ax.text(4.85, 4.48, "the teal and terracotta tones interpolated in OKLab", fontsize=V.sz["footer"], color=V.muted, va="baseline")
+    ax.text(4.85, 4.48, "the jade and coral tones interpolated in OKLab", fontsize=V.sz["footer"], color=V.muted, va="baseline")
     strip(ax, J, 4.85, 4.6, 2.15, 0.28, gap=0)
     a = inch_axes(fig, 4.85, 5.15, 2.15, 0.6)
     a.plot(np.arange(len(J)), Jc, color=V.secondary, lw=V.thin, zorder=2)
@@ -118,16 +118,16 @@ def meta():
     m = len(L["J"]) // 2
     return dict(
         title="Lightness carries the order, hue adds the range",
-        subtitle="The three named gradients over their greyscale, their OKLCH lightness and chroma, the teal ramp, the diverging scale "
+        subtitle="The three named gradients over their greyscale, their OKLCH lightness and chroma, the jade ramp, the diverging scale "
                  "and the grey middle of two joined complements",
         kind="colour", form="gradient sheet", medium="screen", tool="matplotlib",
         data="style/vellum.json; OKLCH and luminance computed with generators/colorlab.py",
         script=rel(__file__),
         alt=f"Three nine-stop gradients (lagoon, ember, shore) each over a greyscale strip that darkens evenly; lightness falls "
-            f"{L['step']:.3f} per stop and chroma rises from {L['cend']:.3f} to {L['cmax']:.3f} and back. Teal joined directly to "
-            f"terracotta in OKLab drops to chroma {L['Jc'][m]:.3f} in the middle ({L['J'][m]}).",
+            f"{L['step']:.3f} per stop and chroma rises from {L['cend']:.3f} to {L['cmax']:.3f} and back. Jade joined directly to "
+            f"coral in OKLab drops to chroma {L['Jc'][m]:.3f} in the middle ({L['J'][m]}).",
         note=f"Light: mean lightness step {L['step']:.3f} (smallest {L['step_min']:.3f}), chroma peak {L['cmax']:.3f}; "
-             f"teal–terracotta OKLab middle {L['J'][m]} at C {L['Jc'][m]:.3f} (ends {L['Jc'][0]:.3f}, {L['Jc'][-1]:.3f}). "
+             f"jade–coral OKLab middle {L['J'][m]} at C {L['Jc'][m]:.3f} (ends {L['Jc'][0]:.3f}, {L['Jc'][-1]:.3f}). "
              f"Dark: step {D['step']:.3f}, peak {D['cmax']:.3f}, middle {D['J'][m]} at C {D['Jc'][m]:.3f}.",
     )
 

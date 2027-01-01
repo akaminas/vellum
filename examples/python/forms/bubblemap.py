@@ -1,5 +1,5 @@
 """bubblemap.py: fossil CO2 emitted by every country in 2022 on an Equal Earth world map, one ringed bubble per country at its
-centre, bubble area in proportion to the tonnes, the three largest emitters in terracotta. Data: data/ne_110m_admin_0_countries.geojson
+centre, bubble area in proportion to the tonnes, the three largest emitters in coral. Data: data/ne_110m_admin_0_countries.geojson
 (Natural Earth) and data/sustainability/owid-co2.csv (Global Carbon Project via Our World in Data)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -58,7 +58,7 @@ def draw(V):
         lon, lat = centre(rings(f["geometry"])); x, y = equal_earth(np.array(lon), np.array(lat))
         pts.append((float(x), float(y), CO2[iso], iso))
     for x, y, v, iso in sorted(pts, key=lambda p: -p[2]):                 # the large first, the small on top
-        ax.scatter([x], [y], s=K * v + 2, color=V.tone(1 if iso in TOP3 else 0), alpha=0.85, edgecolor=V.surface, linewidth=0.8, zorder=4)
+        ax.scatter([x], [y], s=K * v + 2, color=V.fill("coral") if iso in TOP3 else V.rule, alpha=0.85, edgecolor=V.surface, linewidth=0.8, zorder=4)
     for x, y, v, iso in pts:
         if iso in TOP3:
             up = iso == "CHN"                                            # China's label above, clear of India's below
@@ -78,7 +78,7 @@ def draw(V):
 META = dict(title=TITLE, subtitle=SUB, kind="scientific", also=["map"], form="bubble map", medium="screen", tool="matplotlib",
             data=f"Fossil CO2 by country, {YEAR}, Global Carbon Project via Our World in Data; Natural Earth 110m", script=rel(__file__),
             alt=(f"Equal Earth world map with a bubble per country sized by fossil CO2 emitted in {YEAR}. China, the United States and "
-                 f"India, in terracotta, are {SHARE * 100:.0f} % of the world total of {TOT / 1e3:.0f} billion tonnes."))
+                 f"India, in coral, are {SHARE * 100:.0f} % of the world total of {TOT / 1e3:.0f} billion tonnes."))
 
 for mode in MODES:
     save(draw(vellum.use(mode)), "forms", "bubblemap", mode, meta=META)

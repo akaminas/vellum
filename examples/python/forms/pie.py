@@ -1,5 +1,5 @@
 """pie.py: the end-use sectors of United States petroleum in 2025 as a pie of five slices, the largest, transportation, in
-terracotta, every slice labelled outside with its name and share. Pie only because there are few parts and one of them is
+coral, every slice labelled outside with its name and share. Pie only because there are few parts and one of them is
 more than half. Data: data/eia_petroleum.csv (EIA Monthly Energy Review, table 3.7)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
