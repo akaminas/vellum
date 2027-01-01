@@ -51,16 +51,25 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          curl.exe -sSfL --retry 5 -o install-tl.zip https://mirror.ctan.org/systems/texlive/tlnet/install-tl.zip
-          Expand-Archive install-tl.zip -DestinationPath $env:RUNNER_TEMP\install-tl
-          $installer = Get-ChildItem $env:RUNNER_TEMP\install-tl -Recurse -Filter install-tl-windows.bat | Select-Object -First 1
-          @("selected_scheme scheme-basic", "TEXDIR C:/texlive", "tlpdbopt_install_docfiles 0",
-            "tlpdbopt_install_srcfiles 0") | Set-Content texlive.profile -Encoding ascii
-          & $installer.FullName -no-gui -profile texlive.profile 2>&1 | Tee-Object -Append -FilePath setup.log
-          $bin = "C:\texlive\bin\windows"
-          $bin | Out-File -Append -FilePath $env:GITHUB_PATH
-          & "$bin\tlmgr.bat" install collection-latexrecommended collection-latexextra collection-pictures collection-luatex collection-fontsrecommended collection-mathscience tex-gyre notomath firamath 2>&1 | Tee-Object -Append -FilePath setup.log
-          & "$bin\lualatex.exe" --version
+          try {
+            "TEXLIVE: download" | Tee-Object -Append -FilePath setup.log
+            curl.exe -sSfL --retry 5 -o install-tl.zip https://mirror.ctan.org/systems/texlive/tlnet/install-tl.zip
+            "TEXLIVE: unpack" | Tee-Object -Append -FilePath setup.log
+            Expand-Archive install-tl.zip -DestinationPath $env:RUNNER_TEMP\install-tl
+            $installer = Get-ChildItem $env:RUNNER_TEMP\install-tl -Recurse -Filter install-tl-windows.bat | Select-Object -First 1
+            @("selected_scheme scheme-basic", "TEXDIR C:/texlive", "tlpdbopt_install_docfiles 0",
+              "tlpdbopt_install_srcfiles 0") | Set-Content texlive.profile -Encoding ascii
+            "TEXLIVE: install $($installer.FullName)" | Tee-Object -Append -FilePath setup.log
+            & $installer.FullName -no-gui -profile texlive.profile 2>&1 | Tee-Object -Append -FilePath setup.log
+            $bin = "C:\texlive\bin\windows"
+            $bin | Out-File -Append -FilePath $env:GITHUB_PATH
+            "TEXLIVE: collections" | Tee-Object -Append -FilePath setup.log
+            & "$bin\tlmgr.bat" install collection-latexrecommended collection-latexextra collection-pictures collection-luatex collection-fontsrecommended collection-mathscience tex-gyre notomath firamath 2>&1 | Tee-Object -Append -FilePath setup.log
+            & "$bin\lualatex.exe" --version
+          } catch {
+            "TEXLIVE ERROR: $_" | Tee-Object -Append -FilePath setup.log
+            exit 1
+          }
       - name: Build everything
         id: build
         shell: bash
