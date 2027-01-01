@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          Rscript -e 'p <- c("ggplot2","scales","ragg","png","jsonlite","mgcv","vegan","ade4"); install.packages(p); m <- p[!sapply(p, requireNamespace, quietly = TRUE)]; if (length(m)) stop("not installed: ", paste(m, collapse = " "))' 2>&1 | tee -a setup.log
+          Rscript -e 'p <- c("ggplot2","scales","ragg","png","jsonlite","mgcv","vegan","ade4"); r <- Sys.getenv("RSPM"); install.packages(p, repos = if (nzchar(r)) r else "https://cloud.r-project.org"); m <- p[!sapply(p, requireNamespace, quietly = TRUE)]; if (length(m)) stop("not installed: ", paste(m, collapse = " "))' 2>&1 | tee -a setup.log
       - name: MiKTeX, Poppler, LibreOffice
         id: tools
         shell: pwsh
