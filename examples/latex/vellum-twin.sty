@@ -6,8 +6,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{vellum-twin}[Vellum examples: fonts and the twin switch]
 \RequirePackage{fontspec}
-\setmainfont{TeX Gyre Heros}                       % the claim
-\setsansfont{TeX Gyre Heros}                                   % everything else
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}                       % the claim
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}                                   % everything else
 \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}{}   % file names, where a figure shows them
 \RequirePackage{unicode-math}
 \IfFontExistsTF{Fira Math}{\setmathfont{Fira Math}}{\setmathfont{NotoSansMath-Regular.ttf}}                  % the document's maths font; variable names are italic maths

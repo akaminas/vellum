@@ -995,7 +995,7 @@ def render_libreoffice(pptx, out, pdf):
     """Fallback where PowerPoint is not installed: LibreOffice to PDF, Poppler to one PNG a slide. Line breaks and
     effects can differ from PowerPoint, so these previews are approximate."""
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["soffice", f"-env:UserInstallation=file://{tmp}/profile", "--headless", "--convert-to", "pdf",
+        subprocess.run([soffice(), "-env:UserInstallation=file:///" + tmp.replace(os.sep, "/").lstrip("/") + "/profile", "--headless", "--convert-to", "pdf",
                         "--outdir", tmp, os.path.abspath(pptx)], check=True, capture_output=True, timeout=600)
         made = os.path.join(tmp, os.path.splitext(os.path.basename(pptx))[0] + ".pdf")
         subprocess.run(["pdftoppm", "-png", "-scale-to-x", "1920", "-scale-to-y", "1080", made, os.path.join(out, "slide")],
@@ -1003,13 +1003,28 @@ def render_libreoffice(pptx, out, pdf):
         if pdf: shutil.copy(made, pdf)
 
 
+def powerpoint_installed():
+    """PowerPoint is scriptable here: Windows with its COM class registered."""
+    if os.name != "nt": return False
+    import winreg
+    try: winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, "PowerPoint.Application")); return True
+    except OSError: return False
+
+
+def soffice():
+    return shutil.which("soffice") or next((p for p in (r"C:\Program Files\LibreOffice\program\soffice.exe",) if os.path.exists(p)), None)
+
+
 def render(pptx, mode):
     out = os.path.join(MEDIA, mode)
     os.makedirs(out, exist_ok=True)
+    if not powerpoint_installed() and not soffice():
+        print("neither PowerPoint nor LibreOffice found: slide previews left as they were")
+        return [f"media/slides/{mode}/{f}" for f in sorted(os.listdir(out)) if f.startswith("slide-")]
     for f in os.listdir(out):
         if f.startswith("slide-") and f.endswith(".png"): os.remove(os.path.join(out, f))
     pdf = os.path.join(MEDIA, f"vellum-slides-{mode}.pdf") if mode == "light" else ""
-    if not shutil.which("powershell"):
+    if not powerpoint_installed():
         render_libreoffice(pptx, out, pdf)
         return [f"media/slides/{mode}/{f}" for f in sorted(os.listdir(out)) if f.startswith("slide-")]
     with tempfile.TemporaryDirectory() as tmp:

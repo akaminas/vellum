@@ -7,8 +7,8 @@
 \usepackage[orientation=portrait, size=a0, scale=1]{beamerposter}
 \usefonttheme{professionalfonts}
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Heros}
-\setsansfont{TeX Gyre Heros}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
 \usepackage{tikz}
 \usepackage{qrcode}
 \usepackage{vellum-colors}

@@ -106,6 +106,20 @@ cd docs && python -m http.server 8000      # then open http://localhost:8000
 Each figure's footer carries the git commit of the inputs it was drawn from (`style/`, `examples/`, `data/`), with
 `-dirty` when they had uncommitted changes.
 
+## Windows
+
+Install Python 3.13, R, MiKTeX (or TeX Live) and Poppler (`pdftoppm` on the PATH). Edge renders the HTML pages and
+Arial is used in every language. PowerPoint draws the slide previews, or LibreOffice where it is absent.
+
+```powershell
+pip install -r tools/requirements.txt
+Rscript -e "install.packages(c('ggplot2','scales','ragg','png','jsonlite','mgcv','vegan','ade4'))"
+python tools/build_all.py
+```
+
+The `windows` workflow (`.github/workflows/windows.yml`) runs the same build on a Windows runner for every pull request
+and keeps the renders as the `vellum-windows` artifact on the run's page.
+
 ## Licences
 
 Code (`style/`, `generators/`, `examples/`, `tools/`, `docs/assets/js/`) is under the MIT licence in `LICENSE`. The text

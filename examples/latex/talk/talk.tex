@@ -9,8 +9,8 @@
 \usefonttheme{professionalfonts}
 \usepackage{fontspec}
 \usepackage{unicode-math}
-\setmainfont{TeX Gyre Heros}
-\setsansfont{TeX Gyre Heros}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
 \IfFontExistsTF{Fira Math}{\setmathfont{Fira Math}}{\setmathfont{NotoSansMath-Regular.ttf}}
 \usepackage{tikz}
 \usepackage{vellum-colors}
