@@ -3,7 +3,7 @@ Every hex in every asset and note is generated from this file."""
 import json, sys
 import numpy as np
 from colorlab import *
-from build_palettes import mk, search, checks
+from build_palettes import mk, search, checks, grey_de, separate_grey
 
 A = json.load(open("palettes.json"))
 names = A["names"]; hues = A["hues"]
@@ -18,9 +18,11 @@ checks_l, fill_checks_l = A["checks"], A["fill_checks"]
 
 # ---- dark twin: same hue angles, steps searched again on the dark surface; deeps become light outlines
 tone_d, sc = search((0.68, 0.86), 0.13, dark["surface"], 3.0, seed=3, hues=hues)
+tone_d, sc = separate_grey(tone_d, dark["surface"], (0.68, 0.86), 0.13, 3.0, hues=hues)
 fill_d, sc_f = search((0.60, 0.74), 0.12, dark["surface"], 0.0, seed=4, hues=hues)
 tint_d = [mk(0.36, 0.055, H) for H in hues]; deep_d = [mk(0.91, 0.06, H) for H in hues]
 checks_d, fill_checks_d = checks(sc), checks(sc_f)
+assert all(grey_de(a, b) >= 8 for tones in (tone_l, tone_d) for a, b in zip(tones, tones[1:])), "tones merge in greyscale"
 
 
 def ramp(H, dark_mode):

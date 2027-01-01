@@ -43,11 +43,30 @@
   "data": "Period life expectancy of China, Russia, Brazil and India, UN WPP (2024) and others, processed by Our World in Data; simulation with generators/colorlab.py (Machado et al. 2009, severity 1)",
   "script": "examples/python/colour/cvd_sheet.py",
   "alt": "Four columns showing the six Vellum tones and the same four-line chart as seen with normal vision, protanopia, deuteranopia and in greyscale. The smallest distance between neighbouring tones is 25.6 in normal vision, 15.9 under protanopia, 13.4 under deuteranopia and 9.4 in greyscale.",
-  "note": "Smallest neighbour distance (OKLab × 100): light: normal vision 25.6, protanopia 15.9, deuteranopia 13.4, greyscale 9.4; dark: normal vision 22.2, protanopia 11.5, deuteranopia 11.5, greyscale 1.0.",
+  "note": "Smallest neighbour distance (OKLab × 100): light: normal vision 25.6, protanopia 15.9, deuteranopia 13.4, greyscale 9.4; dark: normal vision 16.6, protanopia 15.9, deuteranopia 10.6, greyscale 8.2.",
   "files": {
    "light": "figures/colour/cvd_sheet_light.png",
    "dark": "figures/colour/cvd_sheet_dark.png",
    "pdf": "figures/colour/cvd_sheet_light.pdf"
+  }
+ },
+ {
+  "id": "gradients",
+  "group": "colour",
+  "title": "Lightness carries the order, hue adds the range",
+  "subtitle": "The three named gradients over their greyscale, their OKLCH lightness and chroma, the jade ramp, the diverging scale and the grey middle of two joined complements",
+  "kind": "colour",
+  "form": "gradient sheet",
+  "medium": "screen",
+  "tool": "matplotlib",
+  "data": "style/vellum.json; OKLCH and luminance computed with generators/colorlab.py",
+  "script": "examples/python/colour/gradients_sheet.py",
+  "alt": "Three nine-stop gradients (lagoon, ember, shore) each over a greyscale strip that darkens evenly; lightness falls 0.072 per stop and chroma rises from 0.021 to 0.141 and back. Jade joined directly to coral in OKLab drops to chroma 0.034 in the middle (#928570).",
+  "note": "Light: mean lightness step 0.072 (smallest 0.070), chroma peak 0.141; jade–coral OKLab middle #928570 at C 0.034 (ends 0.113, 0.151). Dark: step 0.070, peak 0.140, middle #BCBEAA at C 0.028.",
+  "files": {
+   "light": "figures/colour/gradients_light.png",
+   "dark": "figures/colour/gradients_dark.png",
+   "pdf": "figures/colour/gradients_light.pdf"
   }
  },
  {
@@ -62,7 +81,7 @@
   "data": "Period life expectancy of four continents, UN WPP (2024) and others, processed by Our World in Data; colours from style/vellum.json and generators/colorlab.py",
   "script": "examples/python/colour/lightness_trap.py",
   "alt": "Two versions of the same four-line chart. Left: the six Vellum hues rebuilt at one lightness (L 0.58, C 0.09); in greyscale the lines are the same grey (smallest neighbour distance 0.3). Right: the Vellum tones, whose lightness alternates; in greyscale the lines stay apart (smallest distance 9.4).",
-  "note": "Smallest neighbour distance (OKLab × 100), light twin. Equal lightness: 9.2 in colour, 0.3 in greyscale, 3.0 under deficiency. Vellum tones: 25.6 in colour, 9.4 in greyscale, 13.4 under deficiency. Dark twin, equal lightness L 0.75: 9.0 in colour, 0.3 in greyscale, 3.0 under deficiency; Vellum: 22.2 in colour, 1.0 in greyscale, 11.5 under deficiency. The equal-lightness colours are a demonstration, not part of the palette.",
+  "note": "Smallest neighbour distance (OKLab × 100), light twin. Equal lightness: 9.2 in colour, 0.3 in greyscale, 3.0 under deficiency. Vellum tones: 25.6 in colour, 9.4 in greyscale, 13.4 under deficiency. Dark twin, equal lightness L 0.77: 9.0 in colour, 0.3 in greyscale, 2.9 under deficiency; Vellum: 16.6 in colour, 8.2 in greyscale, 10.6 under deficiency. The equal-lightness colours are a demonstration, not part of the palette.",
   "files": {
    "light": "figures/colour/lightness_trap_light.png",
    "dark": "figures/colour/lightness_trap_dark.png",
@@ -81,7 +100,7 @@
   "data": "style/vellum.json; checks computed with generators/colorlab.py (OKLab, Machado et al. 2009, WCAG 2)",
   "script": "examples/python/colour/palette_sheet.py",
   "alt": "A palette sheet: seven warm neutrals, six hue families in tint, tone and deep steps, six seven-step ramps, an eleven-step diverging scale and four status colours, each with its hex. Neighbouring tones differ by at least 25.6 in OKLab (×100), 13.4 under protanopia or deuteranopia, and every tone reaches 3.02:1 on white.",
-  "note": "Checks recomputed from the hex values by the script. light: smallest adjacent ΔE 25.6, under CVD 13.4, lowest contrast 3.02:1; dark: smallest adjacent ΔE 22.2, under CVD 11.5, lowest contrast 5.54:1",
+  "note": "Checks recomputed from the hex values by the script. light: smallest adjacent ΔE 25.6, under CVD 13.4, lowest contrast 3.02:1; dark: smallest adjacent ΔE 16.6, under CVD 10.6, lowest contrast 5.54:1",
   "checks": {
    "light": {
     "min_adjacent_dE": 25.6,
@@ -111,28 +130,28 @@
     ]
    },
    "dark": {
-    "min_adjacent_dE": 22.2,
-    "min_adjacent_dE_cvd": 11.5,
+    "min_adjacent_dE": 16.6,
+    "min_adjacent_dE_cvd": 10.6,
     "min_contrast": 5.54,
     "adjacent_dE": [
-     25.0,
-     23.7,
-     24.1,
-     22.2,
+     26.0,
+     25.7,
+     25.2,
+     16.6,
      27.3
     ],
     "adjacent_dE_cvd": [
-     11.5,
-     13.2,
-     23.8,
-     17.7,
+     12.1,
+     16.5,
+     25.0,
+     10.6,
      14.8
     ],
     "contrast": [
-     8.19,
-     8.89,
+     7.68,
+     10.15,
      5.54,
-     5.71,
+     7.56,
      11.34,
      6.81
     ]
@@ -142,25 +161,6 @@
    "light": "figures/colour/palette_light.png",
    "dark": "figures/colour/palette_dark.png",
    "pdf": "figures/colour/palette_light.pdf"
-  }
- },
- {
-  "id": "gradients",
-  "group": "colour",
-  "title": "Lightness carries the order, hue adds the range",
-  "subtitle": "The three named gradients over their greyscale, their OKLCH lightness and chroma, the jade ramp, the diverging scale and the grey middle of two joined complements",
-  "kind": "colour",
-  "form": "gradient sheet",
-  "medium": "screen",
-  "tool": "matplotlib",
-  "data": "style/vellum.json; OKLCH and luminance computed with generators/colorlab.py",
-  "script": "examples/python/colour/gradients_sheet.py",
-  "alt": "Three nine-stop gradients (lagoon, ember, shore) each over a greyscale strip that darkens evenly; lightness falls 0.072 per stop and chroma rises from 0.021 to 0.141 and back. Jade joined directly to coral in OKLab drops to chroma 0.034 in the middle (#928570).",
-  "note": "Light: mean lightness step 0.072 (smallest 0.070), chroma peak 0.141; jade–coral OKLab middle #928570 at C 0.034 (ends 0.113, 0.151). Dark: step 0.070, peak 0.140, middle #B7BBA7 at C 0.028.",
-  "files": {
-   "light": "figures/colour/gradients_light.png",
-   "dark": "figures/colour/gradients_dark.png",
-   "pdf": "figures/colour/gradients_light.pdf"
   }
  }
 ]

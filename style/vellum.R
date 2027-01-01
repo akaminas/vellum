@@ -35,7 +35,7 @@ vellum_dark <- list(
   surface = "#1F1C26", card = "#2A2633", grid = "#37323F", rule = "#524C5E",
   muted = "#A29CAC", secondary = "#C9C4D1", ink = "#EFECF4",
   names = c("coral", "jade", "violet", "amber", "leaf", "berry"),
-  tone = c("#FF9B81", "#22D2CA", "#A584DC", "#C78B28", "#ABE48C", "#EA86AF"),
+  tone = c("#FB947B", "#3ADFD7", "#A584DC", "#DFA345", "#ABE48C", "#EA86AF"),
   fill = c("#E88A73", "#1DBCB5", "#9578C7", "#A97416", "#89BC6D", "#D2789D"),
   tint = c("#563229", "#104643", "#423656", "#4E3919", "#304426", "#54313F"),
   deep = c("#FFD7CC", "#B4EFEA", "#E6DAFF", "#F9DCB6", "#D1EBC3", "#FFD4E3"),

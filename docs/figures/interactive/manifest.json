@@ -11,7 +11,7 @@
   "data": "style/vellum.json, the Vellum palette (light and dark twins)",
   "script": "docs/assets/js/interactive/palette_explorer.js",
   "alt": "Swatches of the seven neutrals, the six hue families in tint, tone and deep steps, and four status colours, above tables of checks: the smallest colour distance between neighbouring tones is 25.6 (amber and leaf, floor 15), 13.4 under deuteranopia (coral and jade, target 8), and the lowest tone contrast on white is 3.02:1 (floor 3:1).",
-  "note": "Numbers are computed in the browser from vellum.json with the same formulas as generators/colorlab.py; in the dark twin the two distances read 22.2 and 11.5.",
+  "note": "Numbers are computed in the browser from vellum.json with the same formulas as generators/colorlab.py; in the dark twin the two distances read 16.6 and 10.6.",
   "files": {
    "light": "figures/interactive/palette_explorer_light.png",
    "dark": "figures/interactive/palette_explorer_dark.png"
@@ -29,7 +29,7 @@
   "data": "Life expectancy: UN World Population Prospects (2024), Human Mortality Database (2024), Zijdeman and Ribeira da Silva (2015), Riley (2005); processed by Our World in Data",
   "script": "docs/assets/js/interactive/cvd_simulator.js",
   "alt": "Two copies of a chart of life expectancy in world regions, 1950 to 2023, simulated for deuteranopia: in matplotlib tab10 the green and red series are 3.9 apart and fail the target of 8; in Vellum tones the closest pair (coral and jade) is 13.4 apart and passes.",
-  "note": "Opens on deuteranopia, the claim; the control switches to normal vision (Vellum 25.6, default 17.1), protanopia (default 0.7, Vellum 15.9), tritanopia (25.1 and 10.7) or greyscale (9.5 and 4.0). Dark twin: Vellum 11.5 under deuteranopia, but 0.8 in greyscale (violet and amber), so colour alone does not survive greyscale printing of the dark twin.",
+  "note": "Opens on deuteranopia, the claim; the control switches to normal vision (Vellum 25.6, default 17.1), protanopia (default 0.7, Vellum 15.9), tritanopia (25.1 and 10.7) or greyscale (9.5 and 4.0). Dark twin: Vellum 10.6 under deuteranopia and 8.1 in greyscale.",
   "files": {
    "light": "figures/interactive/cvd_simulator_light.png",
    "dark": "figures/interactive/cvd_simulator_dark.png"
@@ -47,7 +47,7 @@
   "data": "style/vellum.json gradients, sequential and diverging stops (light and dark twins); jet as defined in matplotlib",
   "script": "docs/assets/js/interactive/gradient_explorer.js",
   "alt": "The lagoon gradient as a 256-step strip with its greyscale, above line charts of OKLCH lightness, falling steadily from 0.94 to 0.36, and chroma, a low bell peaking at 0.133; a grey comparison line shows jet, whose lightness climbs from 0.27 to 0.95 at t = 0.64 and falls back to 0.38.",
-  "note": "Verdicts computed in the browser: lagoon smallest lightness step between stops 0.071 (0.068 in the dark twin); jade straight to coral keeps lightness monotone but its chroma falls from 0.113 at the ends to 0.028 at t = 0.41 (dark: 0.126 to 0.027 at t = 0.37).",
+  "note": "Verdicts computed in the browser: lagoon smallest lightness step between stops 0.071 (0.068 in the dark twin); jade straight to coral keeps lightness monotone but its chroma falls from 0.113 at the ends to 0.028 at t = 0.41 (dark: 0.130 to 0.026 at t = 0.39).",
   "files": {
    "light": "figures/interactive/gradient_explorer_light.png",
    "dark": "figures/interactive/gradient_explorer_dark.png"

@@ -15,7 +15,7 @@
    "dark": {
     "tint": "#563229",
     "fill": "#E88A73",
-    "tone": "#FF9B81",
+    "tone": "#FB947B",
     "deep": "#FFD7CC"
    }
   },
@@ -31,7 +31,7 @@
    "dark": {
     "tint": "#104643",
     "fill": "#1DBCB5",
-    "tone": "#22D2CA",
+    "tone": "#3ADFD7",
     "deep": "#B4EFEA"
    }
   },
@@ -63,7 +63,7 @@
    "dark": {
     "tint": "#4E3919",
     "fill": "#A97416",
-    "tone": "#C78B28",
+    "tone": "#DFA345",
     "deep": "#F9DCB6"
    }
   },
@@ -262,10 +262,10 @@
    "ink": "#EFECF4"
   },
   "tone": [
-   "#FF9B81",
-   "#22D2CA",
+   "#FB947B",
+   "#3ADFD7",
    "#A584DC",
-   "#C78B28",
+   "#DFA345",
    "#ABE48C",
    "#EA86AF"
   ],
@@ -369,8 +369,8 @@
    "critical": "#F06B6B"
   },
   "checks": {
-   "min_nv": 21.8,
-   "min_cvd": 11.5,
+   "min_nv": 16.6,
+   "min_cvd": 10.6,
    "min_contrast": 5.54
   },
   "fill_checks": {
