@@ -45,6 +45,37 @@ def search(L_range, C, surface, floor, seed, hues=HUES):
     return pal, sc
 
 
+def grey_de(h1, h2):
+    """OKLab distance x100 of two colours reduced to the grey of their relative luminance (a greyscale print)."""
+    return float(abs(np.cbrt(luminance(h1)) - np.cbrt(luminance(h2))) * 100)
+
+
+def separate_grey(pal, surface, L_range, C, floor=3.0, grey_floor=8.0, step=0.005, hues=HUES):
+    """Smallest change of lightness that puts every neighbouring pair grey_floor apart in greyscale.
+
+    Only the families of a failing pair move, on a grid of `step` inside L_range, at the search's hue and target chroma.
+    Candidates are tried in order of the sum of squared lightness changes; the first that also keeps the floors of score()
+    is returned, as (palette, score). Raises if none does."""
+    pairs = range(len(pal) - 1)
+    free = sorted({k for i in pairs if grey_de(pal[i], pal[i + 1]) < grey_floor for k in (i, i + 1)})
+    if not free:
+        return pal, score(pal, surface, floor)
+    start = [float(hex_to_oklch(h)[0]) for h in pal]
+    grid = np.arange(L_range[0], L_range[1] + step / 2, step)
+    mesh = np.stack(np.meshgrid(*[grid] * len(free), indexing="ij"), axis=-1).reshape(-1, len(free))
+    cost = ((mesh - [start[k] for k in free]) ** 2).sum(axis=1)
+    colour = {(k, L): mk(L, C, hues[k]) for k in free for L in grid}
+    for Ls in mesh[np.argsort(cost, kind="stable")]:
+        new = list(pal)
+        for k, L in zip(free, Ls):
+            new[k] = colour[k, L]
+        if all(grey_de(new[i], new[i + 1]) >= grey_floor for i in pairs):
+            sc = score(new, surface, floor)
+            if sc[1] >= 15 and sc[2] >= 8 and sc[3] >= floor:
+                return new, sc
+    raise ValueError(f"no lightness in {L_range} separates the palette in greyscale by {grey_floor}")
+
+
 def checks(sc):
     return dict(min_nv=round(sc[1], 1), min_cvd=round(sc[2], 1), min_contrast=round(sc[3], 2))
 
