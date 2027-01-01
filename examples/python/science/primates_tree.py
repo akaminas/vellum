@@ -7,7 +7,7 @@ first three tones; the gibbon and the two lemurs stay in secondary.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Divergence times: approximate, after TimeTree 5 (Kumar et al. 2022), illustrative"
 
@@ -17,7 +17,7 @@ TREE = (70, [(43, [(29, [(19, [(15.5, [(9, [(6.5, ["human", (2, ["chimpanzee", "
                          (10, ["rhesus macaque", "olive baboon"])]),
                    (19, ["common marmoset", "squirrel monkey"])]),
              (55, ["ring-tailed lemur", "mouse lemur"])])
-CLADES = {"great apes": ("human", "chimpanzee", "bonobo", "gorilla", "Bornean orangutan"),     # slot order: teal, terracotta, indigo
+CLADES = {"great apes": ("human", "chimpanzee", "bonobo", "gorilla", "Bornean orangutan"),     # slot order: jade, coral, violet
           "Old World monkeys": ("rhesus macaque", "olive baboon"),
           "New World monkeys": ("common marmoset", "squirrel monkey")}
 
@@ -103,7 +103,7 @@ META = dict(
     data="Approximate divergence times after TimeTree 5 (Kumar et al. 2022), rounded; illustrative",
     script=rel(__file__),
     alt=f"A rectangular phylogeny of {len(TIPS)} primates with time running from {ROOT:g} million years ago on the left to the present on the right. "
-        f"Great apes in teal, Old World monkeys in terracotta, New World monkeys in indigo. Humans and chimpanzees split {HC:g} million years ago, "
+        f"Great apes in jade, Old World monkeys in coral, New World monkeys in violet. Humans and chimpanzees split {HC:g} million years ago, "
         f"{FRAC:.0%} of the {ROOT:g} million years since the first split of the primates.",
     note=f"Illustrative: the topology is standard but the divergence times are rounded approximations after TimeTree, typed into the script. "
          f"{HC:g} / {ROOT:g} = {FRAC:.3f}.",

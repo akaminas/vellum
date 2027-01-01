@@ -4,7 +4,7 @@ Runs examples/python/talk/make_talk_figures.py (figures and numbers), compiles t
 overlays and the frame count need the second run) with style/ on the TeX search path through TEXINPUTS, so
 vellum-colors.sty is used where it lives, rasterises every page to a 1600 x 900 PNG with pdftoppm, and records the deck
 in docs/figures/talk/manifest.json. Outputs: docs/media/talk/talk.pdf and talk-01.png, talk-02.png, ...
-Needs lualatex with beamer, fontspec, unicode-math, TeX Gyre Pagella (and its Math) and Lato; pdftoppm (Poppler).
+Needs lualatex with beamer, fontspec, unicode-math, TeX Gyre Heros (and Fira Math); pdftoppm (Poppler).
 Run: python examples/latex/talk/build.py
 """
 import glob, os, shutil, subprocess, sys, tempfile

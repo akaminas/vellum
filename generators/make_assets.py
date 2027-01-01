@@ -13,7 +13,7 @@ def w(name, text):
 # ---------------------------------------------------------------- mplstyle (light), for people who only want rcParams
 N = L["neutrals"]
 w("vellum.mplstyle", f"""# Vellum, light mode, as plain rcParams. Generated from vellum.json. Prefer vellum.py for the helpers.
-font.family: {S['typography']['body']}, Lato, Segoe UI, DejaVu Sans
+font.family: {S['typography']['body']}, Liberation Sans, Helvetica, DejaVu Sans
 font.size: {S['sizes']['axis_label']}
 mathtext.fontset: stixsans
 figure.facecolor: {N['surface']}
@@ -61,7 +61,7 @@ w("vellum.R", f'''# vellum.R: the Vellum figure style for ggplot2. Generated fro
 #   source("vellum.R")
 #   ggplot(d, aes(x, y, colour = series)) + geom_line(linewidth = vellum$lw) + scale_colour_vellum() + theme_vellum() +
 #     labs(title = "The claim, in one sentence", subtitle = "unit line or settings", caption = "source and git stamp", y = NULL)
-# Needs ggplot2 and scales. Fonts: Palatino Linotype and Corbel on Windows; use ragg::agg_png or ggsave(device = ragg::agg_png) so the
+# Needs ggplot2 and scales. Fonts: Arial (or Helvetica, Liberation Sans); use ragg::agg_png or ggsave(device = ragg::agg_png) so the
 # system fonts are found; for PDF use cairo_pdf.
 
 vellum <- list(
@@ -70,12 +70,14 @@ vellum <- list(
   muted = "{N['muted']}", secondary = "{N['secondary']}", ink = "{N['ink']}",
   names = {rvec(names)},
   tone = {rvec(L['tone'])},
+  fill = {rvec(L['fill'])},
   tint = {rvec(L['tint'])},
   deep = {rvec(L['deep'])},
   diverging = {rvec(L['diverging'])},
   status = c(good = "{L['status']['good']}", warning = "{L['status']['warning']}", serious = "{L['status']['serious']}", critical = "{L['status']['critical']}"),
   title_font = "{S['typography']['title']}", body_font = "{S['typography']['body']}",
-  lw = {S['marks']['line_pt'] * 0.4:.2f}, thin = {S['marks']['thin_line_pt'] * 0.4:.2f}, band_alpha = {S['marks']['band_alpha']}
+  lw = {S['marks']['line_pt'] * 0.4:.2f}, thin = {S['marks']['thin_line_pt'] * 0.4:.2f}, band_alpha = {S['marks']['band_alpha']},
+  outline = {S['marks']['outline_pt'] * 0.4:.2f}
 )
 vellum$sequential <- list(
 {seq_r}
@@ -87,12 +89,14 @@ vellum_dark <- list(
   muted = "{Dk['neutrals']['muted']}", secondary = "{Dk['neutrals']['secondary']}", ink = "{Dk['neutrals']['ink']}",
   names = {rvec(names)},
   tone = {rvec(Dk['tone'])},
+  fill = {rvec(Dk['fill'])},
   tint = {rvec(Dk['tint'])},
   deep = {rvec(Dk['deep'])},
   diverging = {rvec(Dk['diverging'])},
   status = c(good = "{Dk['status']['good']}", warning = "{Dk['status']['warning']}", serious = "{Dk['status']['serious']}", critical = "{Dk['status']['critical']}"),
   title_font = "{S['typography']['title']}", body_font = "{S['typography']['body']}",
-  lw = {S['marks']['line_pt'] * 0.4:.2f}, thin = {S['marks']['thin_line_pt'] * 0.4:.2f}, band_alpha = {S['marks']['band_alpha']}
+  lw = {S['marks']['line_pt'] * 0.4:.2f}, thin = {S['marks']['thin_line_pt'] * 0.4:.2f}, band_alpha = {S['marks']['band_alpha']},
+  outline = {S['marks']['outline_pt'] * 0.4:.2f}
 )
 vellum_dark$sequential <- list(
 {seq_rd}
@@ -125,9 +129,9 @@ theme_vellum <- function(base_size = 9, V = vellum) {{
       axis.text = ggplot2::element_text(colour = V$muted, size = base_size - 1),
       axis.title = ggplot2::element_text(colour = V$muted, size = base_size),
       axis.title.y = ggplot2::element_blank(),   # the unit goes in the subtitle or a unit line
-      plot.title = ggplot2::element_text(family = V$title_font, colour = V$ink, size = base_size + 4, hjust = 0),
+      plot.title = ggplot2::element_text(family = V$title_font, face = "bold", colour = V$ink, size = base_size + 2, hjust = 0),
       plot.subtitle = ggplot2::element_text(colour = V$muted, size = base_size, margin = ggplot2::margin(b = 10)),
-      plot.caption = ggplot2::element_text(colour = V$muted, size = base_size - 2.5, hjust = 0),
+      plot.caption = ggplot2::element_text(colour = V$muted, size = base_size - 2, hjust = 0),
       plot.title.position = "plot", plot.caption.position = "plot",
       strip.text = ggplot2::element_text(colour = V$ink, face = "bold", hjust = 0, size = base_size),
       legend.position = "none",   # direct labels instead; set legend.position in labs() when there are more than four series
@@ -139,16 +143,18 @@ theme_vellum <- function(base_size = 9, V = vellum) {{
 
 scale_colour_vellum <- function(V = vellum, ...) ggplot2::scale_colour_manual(values = V$tone, ...)
 scale_fill_vellum   <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$tint, ...)
+scale_fill_vellum_fill <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$fill, ...)
+scale_colour_vellum_deep <- function(V = vellum, ...) ggplot2::scale_colour_manual(values = V$deep, ...)
 scale_fill_vellum_tone <- function(V = vellum, ...) ggplot2::scale_fill_manual(values = V$tone, ...)
-scale_colour_vellum_seq <- function(family = "teal", V = vellum, ...) ggplot2::scale_colour_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
-scale_fill_vellum_seq   <- function(family = "teal", V = vellum, ...) ggplot2::scale_fill_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
+scale_colour_vellum_seq <- function(family = "jade", V = vellum, ...) ggplot2::scale_colour_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
+scale_fill_vellum_seq   <- function(family = "jade", V = vellum, ...) ggplot2::scale_fill_gradientn(colours = c(V$surface, V$sequential[[family]]), ...)
 scale_fill_vellum_div   <- function(V = vellum, ...) ggplot2::scale_fill_gradientn(colours = V$diverging, ...)
 scale_colour_vellum_div <- function(V = vellum, ...) ggplot2::scale_colour_gradientn(colours = V$diverging, ...)
 
-# A ringed point: draw the surface ring under the point.
+# An outlined point (shape 21): map the same variable to fill and colour, with scale_fill_vellum_fill() and
+# scale_colour_vellum_deep().
 geom_point_vellum <- function(mapping = NULL, data = NULL, size = 2, V = vellum, ...) {{
-  list(ggplot2::geom_point(mapping, data, size = size + 0.8, colour = V$surface, ...),
-       ggplot2::geom_point(mapping, data, size = size, ...))
+  ggplot2::geom_point(mapping, data, size = size, shape = 21, stroke = V$outline, ...)
 }}
 
 # Direct labels at the line ends (needs the last point per series; ggrepel is optional).
@@ -163,6 +169,7 @@ def tex_colors(M, suffix):
     rows = []
     for n, to, ti, dp in zip(names, M["tone"], M["tint"], M["deep"]):
         rows.append(f"\\definecolor{{v{n}{suffix}}}{{HTML}}{{{to[1:]}}}")
+        rows.append(f"\\definecolor{{v{n}Fill{suffix}}}{{HTML}}{{{M['fill'][names.index(n)][1:]}}}")
         rows.append(f"\\definecolor{{v{n}Tint{suffix}}}{{HTML}}{{{ti[1:]}}}")
         rows.append(f"\\definecolor{{v{n}Deep{suffix}}}{{HTML}}{{{dp[1:]}}}")
     for k, v in M["neutrals"].items(): rows.append(f"\\definecolor{{v{k.capitalize()}{suffix}}}{{HTML}}{{{v[1:]}}}")
@@ -174,16 +181,16 @@ def tex_colors(M, suffix):
 # the pgfplots and TikZ part of the .sty, as a plain string (no f-string braces); @LINE@ and @GRID@ are vellum.json widths
 PGF_TIKZ = r"""% the categorical order, as pgfplots cycle lists, at the line width of vellum.json (marks.line_pt)
 \@ifpackageloaded{pgfplots}{%
-\pgfplotscreateplotcyclelist{vellum}{{vteal, line width=@LINE@pt}, {vterracotta, line width=@LINE@pt}, {vindigo, line width=@LINE@pt},
-  {vochre, line width=@LINE@pt}, {vmauve, line width=@LINE@pt}, {vmoss, line width=@LINE@pt}}
-\pgfplotscreateplotcyclelist{vellum dark}{{vtealD, line width=@LINE@pt}, {vterracottaD, line width=@LINE@pt}, {vindigoD, line width=@LINE@pt},
-  {vochreD, line width=@LINE@pt}, {vmauveD, line width=@LINE@pt}, {vmossD, line width=@LINE@pt}}
+\pgfplotscreateplotcyclelist{vellum}{{vjade, line width=@LINE@pt}, {vcoral, line width=@LINE@pt}, {vviolet, line width=@LINE@pt},
+  {vamber, line width=@LINE@pt}, {vberry, line width=@LINE@pt}, {vleaf, line width=@LINE@pt}}
+\pgfplotscreateplotcyclelist{vellum dark}{{vjadeD, line width=@LINE@pt}, {vcoralD, line width=@LINE@pt}, {vvioletD, line width=@LINE@pt},
+  {vamberD, line width=@LINE@pt}, {vberryD, line width=@LINE@pt}, {vleafD, line width=@LINE@pt}}
 % tick labels as text in the body face (pgfplots sets them in maths by default), with a true minus sign.
 % With symbolic coordinates, give the axis xticklabel=\axisdefaultticklabel (or y, z) to print the symbols again.
 \def\vellumticklabel{\pgfmathparse{\tick<0}\ifnum\pgfmathresult=1 \textminus\fi%
   \pgfmathparse{abs(\tick)}\pgfmathprintnumber[assume math mode=true]{\pgfmathresult}}
 % `vellum`: the axis title is the unit line (muted, small, just above the top left corner); the claim is a node outside the
-% axis in \rmfamily. A y label, if one is given, is set upright in the same place.
+% axis in bold \sffamily. A y label, if one is given, is set upright in the same place.
 \pgfplotsset{vellum/.style={
   cycle list name=vellum,
   axis background/.style={fill=vSurface},
@@ -198,6 +205,8 @@ PGF_TIKZ = r"""% the categorical order, as pgfplots cycle lists, at the line wid
   title style={vMuted, font=\sffamily\scriptsize, at={(0,1)}, anchor=south west, inner sep=0pt, yshift=5pt},
   legend style={draw=none, fill=none, font=\sffamily\scriptsize, text=vInk},
   every axis plot/.append style={line cap=round, line join=round},
+  vellum bar/.style={draw=v##1Deep, fill=v##1Fill, line width=0.9pt},
+  vellum mark/.style={only marks, mark=*, mark options={fill=v##1Fill, draw=v##1Deep, line width=0.7pt}},
   clip=false
 },
   vellum dark/.style={vellum, cycle list name=vellum dark,
@@ -206,12 +215,12 @@ PGF_TIKZ = r"""% the categorical order, as pgfplots cycle lists, at the line wid
 }}
 % sequential colormaps, one per family, from the surface to the deep step; the dark ones run from the dark surface up
 \pgfplotsset{
-  colormap={vellum teal}{color=(vSurface) color=(vtealTint) color=(vteal) color=(vtealDeep)},
-  colormap={vellum terracotta}{color=(vSurface) color=(vterracottaTint) color=(vterracotta) color=(vterracottaDeep)},
-  colormap={vellum indigo}{color=(vSurface) color=(vindigoTint) color=(vindigo) color=(vindigoDeep)},
-  colormap={vellum teal dark}{color=(vSurfaceD) color=(vtealTintD) color=(vtealD) color=(vtealDeepD)},
-  colormap={vellum terracotta dark}{color=(vSurfaceD) color=(vterracottaTintD) color=(vterracottaD) color=(vterracottaDeepD)},
-  colormap={vellum indigo dark}{color=(vSurfaceD) color=(vindigoTintD) color=(vindigoD) color=(vindigoDeepD)},
+  colormap={vellum jade}{color=(vSurface) color=(vjadeTint) color=(vjade) color=(vjadeDeep)},
+  colormap={vellum coral}{color=(vSurface) color=(vcoralTint) color=(vcoral) color=(vcoralDeep)},
+  colormap={vellum violet}{color=(vSurface) color=(vvioletTint) color=(vviolet) color=(vvioletDeep)},
+  colormap={vellum jade dark}{color=(vSurfaceD) color=(vjadeTintD) color=(vjadeD) color=(vjadeDeepD)},
+  colormap={vellum coral dark}{color=(vSurfaceD) color=(vcoralTintD) color=(vcoralD) color=(vcoralDeepD)},
+  colormap={vellum violet dark}{color=(vSurfaceD) color=(vvioletTintD) color=(vvioletD) color=(vvioletDeepD)},
   colormap={vellum diverging}{color=(vDiv0) color=(vDiv2) color=(vDiv4) color=(vDiv5) color=(vDiv6) color=(vDiv8) color=(vDiv10)},
   colormap={vellum diverging dark}{color=(vDiv0D) color=(vDiv2D) color=(vDiv4D) color=(vDiv5D) color=(vDiv6D) color=(vDiv8D) color=(vDiv10D)}
 }
@@ -219,9 +228,9 @@ PGF_TIKZ = r"""% the categorical order, as pgfplots cycle lists, at the line wid
 % TikZ styles for diagrams in the same language; \vellumtikzdark switches them to the dark twin (for the rest of the group)
 \@ifpackageloaded{tikz}{%
 \def\vellum@tikz#1{\tikzset{
-  vellum box/.style={draw=vRule#1, fill=vCard#1, line width=0.5pt, rounded corners=2pt, inner sep=5pt, text=vInk#1, font=\footnotesize},
-  vellum box tint/.style={draw=none, fill=v##1Tint#1, text=v##1Deep#1, rounded corners=2pt, inner sep=5pt, font=\footnotesize, align=center},
-  vellum arrow/.style={->, >=stealth, vSecondary#1, line width=0.6pt, shorten >=2pt, shorten <=2pt},
+  vellum box/.style={draw=vRule#1, fill=vCard#1, line width=0.9pt, rounded corners=3pt, inner sep=5pt, text=vInk#1, font=\footnotesize},
+  vellum box tint/.style={draw=v##1Deep#1, line width=0.9pt, fill=v##1Tint#1, text=vInk#1, rounded corners=3pt, inner sep=5pt, font=\footnotesize, align=center},
+  vellum arrow/.style={->, >=stealth, vSecondary#1, line width=0.9pt, shorten >=2pt, shorten <=2pt},
   vellum guide/.style={vRule#1, line width=0.4pt, dash pattern=on 1pt off 2pt},
   vellum label/.style={vMuted#1, font=\scriptsize, align=left},
   vellum claim/.style={vInk#1, font=\footnotesize\bfseries, align=left}}}
@@ -234,9 +243,9 @@ w("vellum-colors.sty", f"""% vellum-colors.sty: the Vellum palette for LaTeX (xc
 % Usage: load tikz and pgfplots first, then \\usepackage{{vellum-colors}}: its TikZ and pgfplots styles are defined only for
 % the packages already loaded. Axes: [vellum], [vellum dark], [vellum 3d], [vellum 3d dark]. Diagrams: vellum box, vellum
 % arrow, ...; \\vellumtikzdark for the dark twin. Beamer: \\vellumbeamer or \\vellumbeamerdark in the preamble.
-% Light mode names: vteal, vterracotta, vindigo, vochre, vmauve, vmoss (tones); vtealTint ... (tints); vtealDeep ... (deeps);
+% Light mode names: vjade, vcoral, vviolet, vamber, vberry, vleaf (tones); vjadeTint ... (tints); vjadeDeep ... (deeps);
 % neutrals vSurface, vCard, vGrid, vRule, vMuted, vSecondary, vInk; status vStatusGood ... ; diverging vDiv0 ... vDiv10.
-% Dark mode: the same names with the suffix D (vtealD, vSurfaceD, ...).
+% Dark mode: the same names with the suffix D (vjadeD, vSurfaceD, ...).
 \\NeedsTeXFormat{{LaTeX2e}}
 \\ProvidesPackage{{vellum-colors}}[Vellum palette]
 \\RequirePackage{{xcolor}}
@@ -247,32 +256,32 @@ w("vellum-colors.sty", f"""% vellum-colors.sty: the Vellum palette for LaTeX (xc
 \\providecommand{{\\vellumbeamer}}{{%
   \\setbeamercolor{{background canvas}}{{bg=vSurface}}
   \\setbeamercolor{{normal text}}{{fg=vInk, bg=vSurface}}
-  \\setbeamercolor{{structure}}{{fg=vteal}}
+  \\setbeamercolor{{structure}}{{fg=vjade}}
   \\setbeamercolor{{frametitle}}{{fg=vInk, bg=vSurface}}
   \\setbeamercolor{{title}}{{fg=vInk}}
-  \\setbeamercolor{{alerted text}}{{fg=vterracotta}}
-  \\setbeamercolor{{example text}}{{fg=vmoss}}
+  \\setbeamercolor{{alerted text}}{{fg=vcoral}}
+  \\setbeamercolor{{example text}}{{fg=vleaf}}
   \\setbeamercolor{{block title}}{{fg=vInk, bg=vCard}}
   \\setbeamercolor{{block body}}{{fg=vInk, bg=vCard}}
   \\setbeamercolor{{footline}}{{fg=vMuted}}
-  \\setbeamerfont{{frametitle}}{{family=\\rmfamily, size=\\Large}}
-  \\setbeamerfont{{title}}{{family=\\rmfamily, size=\\huge}}
+  \\setbeamerfont{{frametitle}}{{family=\\sffamily, series=\\bfseries, size=\\Large}}
+  \\setbeamerfont{{title}}{{family=\\sffamily, series=\\bfseries, size=\\huge}}
   \\setbeamertemplate{{navigation symbols}}{{}}
-  \\setbeamertemplate{{itemize items}}{{\\textcolor{{vteal}}{{\\tiny$\\bullet$}}}}
+  \\setbeamertemplate{{itemize items}}{{\\textcolor{{vjade}}{{\\tiny$\\bullet$}}}}
 }}
 \\providecommand{{\\vellumbeamerdark}}{{%
   \\setbeamercolor{{background canvas}}{{bg=vSurfaceD}}
   \\setbeamercolor{{normal text}}{{fg=vInkD, bg=vSurfaceD}}
-  \\setbeamercolor{{structure}}{{fg=vtealD}}
+  \\setbeamercolor{{structure}}{{fg=vjadeD}}
   \\setbeamercolor{{frametitle}}{{fg=vInkD, bg=vSurfaceD}}
   \\setbeamercolor{{title}}{{fg=vInkD}}
-  \\setbeamercolor{{alerted text}}{{fg=vterracottaD}}
-  \\setbeamercolor{{example text}}{{fg=vmossD}}
+  \\setbeamercolor{{alerted text}}{{fg=vcoralD}}
+  \\setbeamercolor{{example text}}{{fg=vleafD}}
   \\setbeamercolor{{block title}}{{fg=vInkD, bg=vCardD}}
   \\setbeamercolor{{block body}}{{fg=vInkD, bg=vCardD}}
   \\setbeamercolor{{footline}}{{fg=vMutedD}}
-  \\setbeamerfont{{frametitle}}{{family=\\rmfamily, size=\\Large}}
-  \\setbeamerfont{{title}}{{family=\\rmfamily, size=\\huge}}
+  \\setbeamerfont{{frametitle}}{{family=\\sffamily, series=\\bfseries, size=\\Large}}
+  \\setbeamerfont{{title}}{{family=\\sffamily, series=\\bfseries, size=\\huge}}
   \\setbeamertemplate{{navigation symbols}}{{}}
 }}
 \\endinput
@@ -282,7 +291,7 @@ w("vellum-colors.sty", f"""% vellum-colors.sty: the Vellum palette for LaTeX (xc
 def css(M, prefix):
     rows = [f"  --{prefix}{k}: {v};" for k, v in M["neutrals"].items()]
     for n, to, ti, dp in zip(names, M["tone"], M["tint"], M["deep"]):
-        rows += [f"  --{prefix}{n}: {to};", f"  --{prefix}{n}-tint: {ti};", f"  --{prefix}{n}-deep: {dp};"]
+        rows += [f"  --{prefix}{n}: {to};", f"  --{prefix}{n}-fill: {M['fill'][names.index(n)]};", f"  --{prefix}{n}-tint: {ti};", f"  --{prefix}{n}-deep: {dp};"]
     rows += [f"  --{prefix}status-{k}: {v};" for k, v in M["status"].items()]
     return "\n".join(rows)
 w("vellum.css", f""":root {{
@@ -299,12 +308,14 @@ w("vellum.css", f""":root {{
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 rows = ["role\tname\thex\tR\tG\tB"]
 for k, v in L["neutrals"].items(): rows.append(f"neutral\t{k}\t{v}\t" + "\t".join(map(str, rgb(v))))
+for n, fl in zip(names, L["fill"]): rows.append(f"fill\t{n}\t{fl}\t" + "\t".join(map(str, rgb(fl))))
 for n, to, ti, dp in zip(names, L["tone"], L["tint"], L["deep"]):
     rows.append(f"tone\t{n}\t{to}\t" + "\t".join(map(str, rgb(to)))); rows.append(f"tint\t{n}\t{ti}\t" + "\t".join(map(str, rgb(ti)))); rows.append(f"deep\t{n}\t{dp}\t" + "\t".join(map(str, rgb(dp))))
 for k, v in L["status"].items(): rows.append(f"status\t{k}\t{v}\t" + "\t".join(map(str, rgb(v))))
 rows.append("")
 rows.append("dark mode")
 for k, v in Dk["neutrals"].items(): rows.append(f"neutral\t{k}\t{v}\t" + "\t".join(map(str, rgb(v))))
+for n, fl in zip(names, Dk["fill"]): rows.append(f"fill\t{n}\t{fl}\t" + "\t".join(map(str, rgb(fl))))
 for n, to, ti, dp in zip(names, Dk["tone"], Dk["tint"], Dk["deep"]):
     rows.append(f"tone\t{n}\t{to}\t" + "\t".join(map(str, rgb(to)))); rows.append(f"tint\t{n}\t{ti}\t" + "\t".join(map(str, rgb(ti)))); rows.append(f"deep\t{n}\t{dp}\t" + "\t".join(map(str, rgb(dp))))
 w("vellum-office.tsv", "\n".join(rows) + "\n")

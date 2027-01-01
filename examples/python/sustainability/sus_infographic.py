@@ -3,7 +3,7 @@
 A stack of sections on the 12-column grid of the Vellum infographics (64 px margin, 24 px gutters) and their four text
 sizes (96, 56, 24, 18 px), plus one hero size:
   1  kicker, hero number (the low-carbon share), headline
-  2  three stat tiles on the card colour: low-carbon growth, the fall in fossil generation (terracotta: the point), solar
+  2  three stat tiles on the card colour: low-carbon growth, the fall in fossil generation (coral: the point), solar
   3  two waffles of 100 units, 2000 and 2025, by source, with the labels between them
   4  the world map of the low-carbon share in 2024 with its gradient bar
   5  the ten largest producers, low-carbon share 2015 → 2025, and wind and solar in four economies as small multiples
@@ -167,7 +167,7 @@ def draw(V):
         a.scatter([s1], [i], s=30, color=V.tone(0) if s1 > s0 else V.tone(1), edgecolor=V.surface, linewidth=1.0, zorder=3)
         a.annotate(f"{s1:.0f}", (1, i), xycoords=("axes fraction", "data"), xytext=(12, 0), textcoords="offset points",
                    ha="right", va="center", fontsize=pt(17), color=ink, annotation_clip=False)
-    a.axvline(LC[-1], color=V.tone("ochre"), lw=1.0, ls=V.dotted, zorder=0)
+    a.axvline(LC[-1], color=V.tone("amber"), lw=1.0, ls=V.dotted, zorder=0)
     a.annotate(f"world {LC[-1]:.0f}", (LC[-1], -0.6), xytext=(4, 2), textcoords="offset points", ha="left", va="bottom",
                fontsize=pt(16), color=muted, annotation_clip=False)
     a.set_yticks(range(n)); a.set_yticklabels([SHORT.get(c, c) for c, _, _ in DUMB], fontsize=pt(18), color=ink)
@@ -182,9 +182,9 @@ def draw(V):
         r, q = divmod(k, 2)
         a = P.ax(xr0 + q * (mw4 + gx4), y + 84 + 34 + r * (mh4 + 34 + 34), mw4, mh4)
         s = SW[c]; xs = np.arange(2010, LAST + 1); m = ~np.isnan(s)
-        a.fill_between(xs[m], 0, s[m], color=V.tint("moss"), lw=0, zorder=1)
-        a.plot(xs[m], s[m], color=V.tone("moss"), lw=1.6, zorder=2)
-        a.scatter([xs[m][-1]], [s[m][-1]], s=18, color=V.tone("moss"), edgecolor=V.surface, linewidth=0.9, zorder=3, clip_on=False)
+        a.fill_between(xs[m], 0, s[m], color=V.tint("leaf"), lw=0, zorder=1)
+        a.plot(xs[m], s[m], color=V.tone("leaf"), lw=1.6, zorder=2)
+        a.scatter([xs[m][-1]], [s[m][-1]], s=18, color=V.tone("leaf"), edgecolor=V.surface, linewidth=0.9, zorder=3, clip_on=False)
         a.set_xlim(2010, LAST); a.set_ylim(0, 35); a.set_yticks([0, 15, 30]); a.set_xticks([])
         a.tick_params(labelsize=pt(15), pad=2)
         if q: a.set_yticklabels([])

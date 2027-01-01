@@ -1,12 +1,12 @@
 """cars_correlogram.py: Pearson correlations between six measures of 1970s and early 1980s cars as a lower-triangle
-correlogram on the diverging scale (terracotta below zero, teal above), the r value in each cell.
+correlogram on the diverging scale (coral below zero, jade above), the r value in each cell.
 Data: data/cars.json (UCI Auto MPG, Quinlan 1993, via vega-datasets)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import logging
 from matplotlib.colors import to_rgb
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = "UCI Machine Learning Repository, Auto MPG data set (Quinlan 1993);\nvia vega-datasets 2.8.0"
 KEYS = ["Miles_per_Gallon", "Cylinders", "Displacement", "Horsepower", "Weight_in_lbs", "Acceleration"]

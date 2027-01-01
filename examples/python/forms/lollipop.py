@@ -1,5 +1,5 @@
 """lollipop.py: the twelve commonest fish of the river Doubs ranked by total abundance, a thin stem and a ringed dot for each,
-the leader in terracotta. Abundance is the sum of the recorded classes 0–5 over 30 sites. Data: data/ecology/doubs_fish.csv."""
+the leader in coral. Abundance is the sum of the recorded classes 0–5 over 30 sites. Data: data/ecology/doubs_fish.csv."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
@@ -24,7 +24,7 @@ def draw(V):
     fig.subplots_adjust(left=0.22, right=0.95, top=0.80, bottom=0.09)
     n = len(TOP)
     for i, c in enumerate(TOP):
-        y = n - 1 - i; col = V.tone(1 if i < 3 else 0)
+        y = n - 1 - i; col = V.tone("coral") if i < 3 else V.rule
         ax.plot([0, TOT[c]], [y, y], color=col, lw=V.lw, solid_capstyle="butt", zorder=2)
         V.dot(ax, [TOT[c]], [y], col, s=70, z=4)
         ax.text(TOT[c] + 2, y, f"{TOT[c]:.0f}", va="center", ha="left", fontsize=V.sz["annotation"], color=V.ink)
@@ -32,7 +32,7 @@ def draw(V):
     ax.set_ylim(-0.7, n - 0.3); ax.set_xlim(0, max(TOT.values()) * 1.12)
     ax.set_yticks([]); ax.set_xticks([]); ax.grid(False)
     for s in ("left", "bottom"): ax.spines[s].set_visible(False)
-    V.note(ax, max(TOT.values()) * 1.1, 1.0, "terracotta: the three commonest", ha="right", va="center")
+    V.note(ax, max(TOT.values()) * 1.1, 1.0, "coral: the three commonest", ha="right", va="center")
     V.title(fig, TITLE, SUB, footer(SOURCE, __file__), x=0.012)
     return fig
 

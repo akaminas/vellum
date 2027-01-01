@@ -8,7 +8,7 @@ e  distance decay of Bray–Curtis similarity between the 1 225 pairs of plots, 
 f  richness of each one-hectare plot on the 10 × 5 grid, the high plateau outlined
 g  stems of the commonest species, Faramea occidentalis, on the same grid
 
-Shared code: the ten commonest species are terracotta and the singletons indigo in every panel where species are points.
+Shared code: the ten commonest species are coral and the singletons violet in every panel where species are points.
 Data: data/ecology/bci_*.csv, exported from vegan::BCI and BCI.env by export_data.R (Condit et al. 2002; trees with dbh ≥ 10 cm).
 """
 import os, sys
@@ -64,7 +64,7 @@ assert MANTEL[1] <= 0.001 and 0.40 < MANTEL[0] < 0.42
 
 TITLE = f"Fifteen of {NSP} tree species hold half of Barro Colorado's {NSTEM:,} trees, while {len(SINGLE)} were found once".replace(",", " ", 1)
 SUB = (f"Barro Colorado Island, Panama · 50 one-hectare plots, trees ≥ 10 cm in diameter · "
-       f"terracotta: the ten commonest species, indigo: the {len(SINGLE)} singletons")
+       f"coral: the ten commonest species, violet: the {len(SINGLE)} singletons")
 
 
 def log_ticks(ax, axis, ticks, labels=None):
@@ -75,19 +75,19 @@ def log_ticks(ax, axis, ticks, labels=None):
 
 
 def species_colour(V, i):
-    return V.tone("terracotta") if i in TOP else V.tone("indigo") if TOT[i] == 1 else None
+    return V.tone("coral") if i in TOP else V.tone("violet") if TOT[i] == 1 else None
 
 
 def panel_a(V, ax):
     rank = np.arange(1, NSP + 1); ab = TOT[ORDER]
-    styles = {"Lognormal": (V.tone("teal"), 1.5, "-"), "Mandelbrot": (V.secondary, 0.8, (0, (5, 2))),
+    styles = {"Lognormal": (V.tone("jade"), 1.5, "-"), "Mandelbrot": (V.secondary, 0.8, (0, (5, 2))),
               "Preemption": (V.secondary, 0.8, (0, (1, 1.6))), "Zipf": (V.secondary, 0.8, (0, (5, 1.5, 1, 1.5)))}
     for key, _ in MODELS[::-1]:
         c, lw, ls = styles[key]; ax.plot(RF["rank"], RF[key], color=c, lw=lw, ls=ls, zorder=3 if key == BEST else 2)
     mid = (~np.isin(ORDER, TOP)) & (ab > 1)
     ax.scatter(rank[mid], ab[mid], s=9, color=V.rule, edgecolor=V.surface, lw=0.4, zorder=4)
-    V.dot(ax, rank[:10], ab[:10], V.tone("terracotta"), s=16, z=5, ring=0.7)
-    V.dot(ax, rank[ab == 1], ab[ab == 1], V.tone("indigo"), s=16, z=5, ring=0.7)
+    V.dot(ax, rank[:10], ab[:10], V.tone("coral"), s=16, z=5, ring=0.7)
+    V.dot(ax, rank[ab == 1], ab[ab == 1], V.tone("violet"), s=16, z=5, ring=0.7)
     ax.annotate(f"{name(ORDER[0])}, {int(ab[0]):,} stems".replace(",", " "), (1, ab[0]), xytext=(8, 2), textcoords="offset points",
                 ha="left", va="center", fontsize=V.sz["annotation"], color=V.ink, fontstyle="italic", path_effects=halo(V))
     ax.annotate(f"{len(SINGLE)} singletons", (rank[ab == 1].mean(), 1), xytext=(-4, -6), textcoords="offset points",
@@ -110,7 +110,7 @@ def panel_a(V, ax):
 
 def panel_b(V, ax):
     y = np.arange(10)
-    ax.barh(y, SHARE[:10] * 100, height=0.66, color=V.tone("terracotta"), edgecolor="none", zorder=2)
+    ax.barh(y, SHARE[:10] * 100, height=0.66, color=V.tone("coral"), edgecolor="none", zorder=2)
     for k in range(10):
         text(V, ax, SHARE[k] * 100 + 0.25, k, f"{SHARE[k] * 100:.1f}", color=V.secondary, va="center")
     ax.set_yticks(y); ax.set_yticklabels([name(i) for i in TOP], fontstyle="italic"); ax.set_ylim(9.6, -0.6)
@@ -126,7 +126,7 @@ def panel_b(V, ax):
 
 def panel_c(V, ax):
     n = np.logspace(0, np.log10(2500), 300)
-    ax.plot(n, 50 * (1 - np.exp(-n / 50)), color=V.tone("ochre"), lw=V.thin * 1.4, ls=V.dotted, zorder=2)
+    ax.plot(n, 50 * (1 - np.exp(-n / 50)), color=V.tone("amber"), lw=V.thin * 1.4, ls=V.dotted, zorder=2)
     ax.annotate("random\nplacement", (70, 50 * (1 - np.exp(-70 / 50))), xytext=(400, 16), textcoords="data",
                 ha="center", va="center", fontsize=V.sz["annotation"], color=V.muted, linespacing=1.0,
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkB=2))
@@ -134,7 +134,7 @@ def panel_c(V, ax):
     base = [(k, c) for k, c in zip(keys, cnt)]
     for (t, o), c in base:
         i = np.where((TOT == t) & (OCC == o))[0]
-        col = V.tone("terracotta") if np.isin(i, TOP).any() else V.tone("indigo") if t == 1 else V.rule
+        col = V.tone("coral") if np.isin(i, TOP).any() else V.tone("violet") if t == 1 else V.rule
         ax.scatter(t, o, s=7 + 5 * c, color=col, edgecolor=V.surface, lw=0.5, zorder=4 if col != V.rule else 3)
     ax.annotate(f"{len(SINGLE)} singletons", (1, 1), xytext=(6, 12), textcoords="offset points", ha="left", va="bottom",
                 fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V),
@@ -151,16 +151,16 @@ def panel_c(V, ax):
 
 def panel_d(V, ax):
     x = SA["plots"]
-    ax.fill_between(x, SA["lo"], SA["hi"], color=V.tint("teal"), alpha=0.7, lw=0, zorder=1)
-    ax.plot(x, SA["richness"], color=V.tone("teal"), lw=1.4, zorder=3)
+    ax.fill_between(x, SA["lo"], SA["hi"], color=V.tint("jade"), alpha=0.7, lw=0, zorder=1)
+    ax.plot(x, SA["richness"], color=V.tone("jade"), lw=1.4, zorder=3)
     for lab, v, se, xx, va, dy in (("Chao1", POOL["chao"][0], POOL["chao_se"][0], 54, "top", -2),
                                    ("jackknife", POOL["jack1"][0], POOL["jack1_se"][0], 57.5, "bottom", 2)):
-        ax.axhline(v, xmax=(xx - 0.5) / 61, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=1)
+        ax.axhline(v, xmax=(xx - 0.5) / 61, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=1)
         ax.plot([xx, xx], [v - 1.96 * se, v + 1.96 * se], color=V.secondary, lw=0.8, solid_capstyle="butt", zorder=3)
-        V.dot(ax, xx, v, V.tone("ochre"), s=18, z=4, ring=0.9)
+        V.dot(ax, xx, v, V.tone("amber"), s=18, z=4, ring=0.9)
         ax.annotate(f"{lab} estimate, {v:.0f}", (1, v), xytext=(0, dy), textcoords="offset points", ha="left", va=va,
                     fontsize=V.sz["annotation"], color=V.secondary)
-    V.dot(ax, 50, SA["richness"][-1], V.tone("teal"), s=20, z=5, ring=0.9)
+    V.dot(ax, 50, SA["richness"][-1], V.tone("jade"), s=20, z=5, ring=0.9)
     ax.annotate(f"{int(SA['richness'][-1])} seen", (50, SA["richness"][-1]), xytext=(-2, -7), textcoords="offset points",
                 ha="right", va="top", fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V))
     text(V, ax, 22, 150, "95 % of 999\nrandom orders", color=V.muted, ha="left", va="top", linespacing=1.0)
@@ -173,9 +173,9 @@ def panel_d(V, ax):
 def panel_e(V, ax):
     ax.scatter(PD, PS, s=3, color=V.rule, lw=0, alpha=0.7, zorder=1, rasterized=True)
     d = np.linspace(100, 1000, 200)
-    ax.plot(d, decay(d, DA, DC, DL), color=V.tone("teal"), lw=1.4, zorder=3)
+    ax.plot(d, decay(d, DA, DC, DL), color=V.tone("jade"), lw=1.4, zorder=3)
     ax.errorbar(BMID, BMEAN, yerr=1.96 * BSE, fmt="none", ecolor=V.secondary, elinewidth=0.8, capsize=0, zorder=4)
-    V.dot(ax, BMID, BMEAN, V.tone("teal"), s=16, z=5, ring=0.8)
+    V.dot(ax, BMID, BMEAN, V.tone("jade"), s=16, z=5, ring=0.8)
     text(V, ax, 1000, 0.215, f"Mantel r = {MANTEL[0]:.2f}, p = {MANTEL[1]:.3f}\n999 permutations", color=V.muted, ha="right",
          va="bottom", linespacing=1.05)
     ax.annotate(f"neighbours: {NEAR:.2f}", (BMID[0], BMEAN[0]), xytext=(6, 10), textcoords="offset points", ha="left",

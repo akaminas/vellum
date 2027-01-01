@@ -5,7 +5,7 @@ with lualatex (the TikZ overlay needs the second run) with style/ on the TeX sea
 vellum-colors.sty is used where it lives, rasterises the sheet with pdftoppm for the site (1800 px wide) and as a
 600 px thumbnail, and records the poster in docs/figures/poster/manifest.json.
 Outputs: docs/media/poster/poster.pdf, poster.png, poster-thumb.png.
-Needs lualatex with beamer, beamerposter, fontspec, qrcode, TeX Gyre Pagella and Lato; pdftoppm (Poppler).
+Needs lualatex with beamer, beamerposter, fontspec, qrcode, TeX Gyre Heros; pdftoppm (Poppler).
 Run: python examples/latex/poster/build.py
 """
 import os, re, shutil, subprocess, sys, tempfile

@@ -8,7 +8,7 @@ import logging
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 
 SOURCE = "Gorman, Williams and Fraser (2014), PLoS ONE 9(3): e90081; Palmer Station LTER; via vega-datasets 2.8.0"
-SPECIES = ("Adelie", "Chinstrap", "Gentoo")             # slot order: teal, terracotta, indigo
+SPECIES = ("Adelie", "Chinstrap", "Gentoo")             # slot order: jade, coral, violet
 ROWS = load_json("penguins.json")
 N = {s: sum(r["Species"] == s for r in ROWS) for s in SPECIES}
 TOTAL = sum(N.values())

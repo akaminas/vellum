@@ -10,7 +10,7 @@ e  tb-RDA of the Hellinger-transformed abundances on forward-selected environmen
 f  variation partitioning, environment against space (PCNM of the coordinates), as an area-proportional Euler diagram
 
 The polluted stretch, sites 23–25 (ammonium and biological oxygen demand at their highest, oxygen at its lowest), is
-terracotta in every panel; the rest is grey or neutral.
+coral in every panel; the rest is grey or neutral.
 Data: data/ecology/doubs_*.csv, from ade4::doubs (Verneaux 1973), exported and analysed by export_data.R.
 """
 import os, sys
@@ -57,7 +57,7 @@ assert B_IN == np.nanmax(BETA[9:, 0]) or B_IN > 0.6
 
 TITLE = (f"Doubs fish fall from {RICH[up][0]} species to {RICH[low][0]} at a polluted stretch, "
          f"and recover below it")
-SUB = (f"{NS} sites over {KM[-1]:.0f} km, {len(CODES)} species · terracotta: sites 23–25, "
+SUB = (f"{NS} sites over {KM[-1]:.0f} km, {len(CODES)} species · coral: sites 23–25, "
        f"ammonium up to {AMM.max():.1f} mg/L, oxygen down to {OXY.min():.1f} mg/L")
 
 
@@ -66,13 +66,13 @@ def grey(V): return V.secondary if V.mode == "light" else V.muted
 
 # ---------------------------------------------------------------- a  the river
 def panel_a(V, ax):
-    ax.plot(X, Y, color=V.tint("teal"), lw=3.2, solid_capstyle="round", zorder=1)
+    ax.plot(X, Y, color=V.tint("jade"), lw=3.2, solid_capstyle="round", zorder=1)
     s = 6 + 3.2 * RICH
     for i in range(NS):
         if RICH[i] == 0:
             ax.scatter(X[i], Y[i], s=14, facecolor=V.surface, edgecolor=grey(V), lw=0.8, zorder=3)
         else:
-            ax.scatter(X[i], Y[i], s=s[i], color=V.tone("terracotta") if POL[i] else grey(V), edgecolor=V.surface, lw=0.9,
+            ax.scatter(X[i], Y[i], s=s[i], color=V.tone("coral") if POL[i] else grey(V), edgecolor=V.surface, lw=0.9,
                        zorder=4 if POL[i] else 3)
     lab = {1: ("source, site 1", (6, -4), "left", "top"), 30: ("mouth into the Saône, site 30", (2, -9), "left", "top"),
            8: ("site 8: no fish", (8, 0), "left", "center"), 16: ("16", (7, 0), "left", "center"),
@@ -96,7 +96,7 @@ def panel_a(V, ax):
 # ---------------------------------------------------------------- b  along the river
 def shade(V, ax, top):
     k0, k1 = KM[POL].min(), KM[POL].max()
-    ax.axvspan(k0 - 4, k1 + 4, color=V.tint("terracotta"), alpha=0.35 if V.mode == "light" else 0.3, lw=0, zorder=0)
+    ax.axvspan(k0 - 4, k1 + 4, color=V.tint("coral"), alpha=0.35 if V.mode == "light" else 0.3, lw=0, zorder=0)
 
 
 def panel_b(V, ax1, ax2, ax3):
@@ -104,7 +104,7 @@ def panel_b(V, ax1, ax2, ax3):
     m = RICH > 0
     ax1.plot(KM, RICH, color=V.rule, lw=1.0, zorder=2)
     V.dot(ax1, KM[m & ~POL], RICH[m & ~POL], grey(V), s=16, z=3, ring=0.8)
-    V.dot(ax1, KM[POL], RICH[POL], V.tone("terracotta"), s=22, z=4, ring=0.8)
+    V.dot(ax1, KM[POL], RICH[POL], V.tone("coral"), s=22, z=4, ring=0.8)
     ax1.scatter(KM[~m], RICH[~m], s=14, facecolor=V.surface, edgecolor=grey(V), lw=0.8, zorder=4)
     ax1.annotate(f"{RICH[up][0]}", (KM[up][0], RICH[up][0]), xytext=(-5, 3), textcoords="offset points", ha="right", va="bottom",
                  fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V))
@@ -113,17 +113,17 @@ def panel_b(V, ax1, ax2, ax3):
     ax1.annotate(f"{RICH[down][0]}", (KM[down][0], RICH[down][0]), xytext=(5, 3), textcoords="offset points", ha="left", va="bottom",
                  fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V))
     ax1.set_ylim(0, 30); ax1.set_yticks([0, 10, 20, 30])
-    for ax, v, col, unit, lim, ticks in ((ax2, OXY, V.tone("teal"), "dissolved oxygen, mg/L", (3, 13.5), [4, 8, 12]),
-                                          (ax3, AMM, V.tone("indigo"), "ammonium, mg/L", (0, 2.0), [0, 1, 2])):
+    for ax, v, col, unit, lim, ticks in ((ax2, OXY, V.tone("jade"), "dissolved oxygen, mg/L", (3, 13.5), [4, 8, 12]),
+                                          (ax3, AMM, V.tone("violet"), "ammonium, mg/L", (0, 2.0), [0, 1, 2])):
         ax.plot(KM, v, color=col, lw=1.3, zorder=2)
-        V.dot(ax, KM[POL], v[POL], V.tone("terracotta"), s=16, z=4, ring=0.8)
+        V.dot(ax, KM[POL], v[POL], V.tone("coral"), s=16, z=4, ring=0.8)
         ax.set_ylim(*lim); ax.set_yticks(ticks)
         ax.text(0, 1.04, unit, transform=ax.transAxes, fontsize=V.sz["unit_line"], color=V.muted, ha="left", va="bottom")
     for ax in (ax1, ax2, ax3): ax.set_xlim(-5, 460); ax.set_xticks([0, 100, 200, 300, 400])
     ax1.set_xticklabels([]); ax2.set_xticklabels([])
     ax3.set_xlabel("distance from the source, km")
-    text(V, ax1, (KM[POL].min() + KM[POL].max()) / 2, 29.5, "sites 23–25", color=V.deep("terracotta") if V.mode == "light"
-         else V.tone("terracotta"), ha="center", va="top")
+    text(V, ax1, (KM[POL].min() + KM[POL].max()) / 2, 29.5, "sites 23–25", color=V.deep("coral") if V.mode == "light"
+         else V.tone("coral"), ha="center", va="top")
     head(V, ax1, "b", "Where oxygen drops and ammonium peaks, the fish go", unit="species per site")
 
 
@@ -137,13 +137,13 @@ def panel_c(V, fig, ax, cax):
     for j in range(NS + 1): ax.axvline(j + 0.5, color=V.surface, lw=0.6)
     for i in range(len(CODES) + 1): ax.axhline(i - 0.5, color=V.surface, lw=0.6)
     k0 = 22.5
-    ax.add_patch(Rectangle((k0, -0.5), 3, len(CODES), facecolor="none", edgecolor=V.tone("terracotta"), lw=1.4, zorder=5))
+    ax.add_patch(Rectangle((k0, -0.5), 3, len(CODES), facecolor="none", edgecolor=V.tone("coral"), lw=1.4, zorder=5))
     ax.set_xlim(0.5, NS + 0.5); ax.set_ylim(len(CODES) - 0.5, -0.5)
     ax.set_xticks([1, 5, 10, 15, 20, 23, 25, 30]); ax.tick_params(axis="x", pad=2)
     ax.set_yticks(range(len(CODES))); ax.set_yticklabels([NAME[CODES[i]].lower() for i in so])
     ax.tick_params(axis="y", labelsize=V.sz["unit_line"] - 0.5, labelcolor=V.secondary, pad=3)
     clean(ax, grid=False); ax.set_xlabel("site, source to mouth")
-    text(V, ax, 24, -0.9, "polluted", color=V.deep("terracotta") if V.mode == "light" else V.tone("terracotta"), ha="center", va="bottom")
+    text(V, ax, 24, -0.9, "polluted", color=V.deep("coral") if V.mode == "light" else V.tone("coral"), ha="center", va="bottom")
     cb = fig.colorbar(im, cax=cax); cb.outline.set_visible(False); cb.set_ticks([1, 2, 3, 4, 5])
     cb.ax.tick_params(size=0, labelsize=V.sz["unit_line"], colors=V.muted)
     cax.set_title("class", fontsize=V.sz["unit_line"], color=V.muted, loc="left", pad=4, fontweight="normal", linespacing=1.0)
@@ -159,8 +159,8 @@ def panel_d(V, ax):
     sim, sne = BETA[:, 1], BETA[:, 2]
     ok = ~np.isnan(sim)
     pol_iv = np.isin(np.arange(NS - 1), [21, 22, 23, 24])                                     # intervals touching 23-25
-    c_sim = [V.tone("terracotta") if p else grey(V) for p in pol_iv]
-    c_sne = [V.tint("terracotta") if p else V.rule for p in pol_iv]
+    c_sim = [V.tone("coral") if p else grey(V) for p in pol_iv]
+    c_sne = [V.tint("coral") if p else V.rule for p in pol_iv]
     ax.bar(x[ok], sim[ok], width=0.72, color=np.array(c_sim)[ok], edgecolor="none", zorder=2)
     ax.bar(x[ok], sne[ok], bottom=sim[ok], width=0.72, color=np.array(c_sne)[ok], edgecolor="none", zorder=2)
     for i in np.where(~ok)[0]:
@@ -184,7 +184,7 @@ def panel_e(V, ax):
     pts = np.column_stack([RS["rda1"], RS["rda2"]]); s = RS["site"].astype(int); pol = np.isin(s, [23, 24, 25])
     ax.plot(pts[:, 0], pts[:, 1], color=V.grid, lw=0.6, zorder=1)                           # sites joined in river order
     V.dot(ax, pts[~pol, 0], pts[~pol, 1], grey(V), s=14, z=3, ring=0.7)
-    V.dot(ax, pts[pol, 0], pts[pol, 1], V.tone("terracotta"), s=22, z=4, ring=0.8)
+    V.dot(ax, pts[pol, 0], pts[pol, 1], V.tone("coral"), s=22, z=4, ring=0.8)
     for k in (1, 30):
         i = list(s).index(k)
         ax.annotate(f"{k}", pts[i], xytext=(4, 3), textcoords="offset points", fontsize=V.sz["unit_line"], color=V.secondary)
@@ -210,10 +210,10 @@ def panel_f(V, ax):
     r1, r2, d = euler_geometry(FR["env_total"], FR["space_total"], FR["shared"])
     ax.add_patch(Rectangle((0, 0), 1, 1, facecolor=V.card, edgecolor=V.rule, lw=0.6, zorder=0))
     cy = 0.5; c1 = (0.5 - d / 2, cy); c2 = (0.5 + d / 2, cy)
-    ax.add_patch(Circle(c1, r1, facecolor=V.tint("moss"), edgecolor="none", alpha=0.75, zorder=1))
-    ax.add_patch(Circle(c2, r2, facecolor=V.tint("mauve"), edgecolor="none", alpha=0.55, zorder=2))
-    ax.add_patch(Circle(c1, r1, facecolor="none", edgecolor=V.tone("moss"), lw=1.1, zorder=3))
-    ax.add_patch(Circle(c2, r2, facecolor="none", edgecolor=V.tone("mauve"), lw=1.1, zorder=3))
+    ax.add_patch(Circle(c1, r1, facecolor=V.tint("leaf"), edgecolor="none", alpha=0.75, zorder=1))
+    ax.add_patch(Circle(c2, r2, facecolor=V.tint("berry"), edgecolor="none", alpha=0.55, zorder=2))
+    ax.add_patch(Circle(c1, r1, facecolor="none", edgecolor=V.tone("leaf"), lw=1.1, zorder=3))
+    ax.add_patch(Circle(c2, r2, facecolor="none", edgecolor=V.tone("berry"), lw=1.1, zorder=3))
     pct = lambda v: f"{v * 100:.0f} %"
     text(V, ax, 0.5, cy + 0.03, pct(FR["shared"]), color=V.ink, ha="center", va="bottom", size=V.sz["panel_title"] + 2, fontweight="bold")
     text(V, ax, 0.5, cy - 0.01, "shared", color=V.ink, ha="center", va="top")
@@ -221,9 +221,9 @@ def panel_f(V, ax):
         ax.annotate(f"{pct(v)}\n{lab}", (edge - sgn * 0.03, cy), xytext=(0.5 + sgn * 0.64, cy), textcoords="data",
                     ha="right" if sgn < 0 else "left", va="center", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.0,
                     arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkA=2, shrinkB=0))
-    text(V, ax, 0.0, 1.03, f"habitat {pct(FR['env_total'])}", color=V.deep("moss") if V.mode == "light" else V.tone("moss"),
+    text(V, ax, 0.0, 1.03, f"habitat {pct(FR['env_total'])}", color=V.deep("leaf") if V.mode == "light" else V.tone("leaf"),
          ha="left", va="bottom", size=V.sz["unit_line"])
-    text(V, ax, 1.0, -0.03, f"space {pct(FR['space_total'])}", color=V.deep("mauve") if V.mode == "light" else V.tone("mauve"),
+    text(V, ax, 1.0, -0.03, f"space {pct(FR['space_total'])}", color=V.deep("berry") if V.mode == "light" else V.tone("berry"),
          ha="right", va="top", size=V.sz["unit_line"])
     text(V, ax, -0.03, 0.0, pct(FR["residual"]) + "\nunexplained", color=V.muted, ha="right", va="bottom", size=V.sz["unit_line"],
          linespacing=1.0)

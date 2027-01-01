@@ -4,11 +4,11 @@ Writes docs/downloads/vellum-slides-light.pptx and vellum-slides-dark.pptx (16:9
 template, not a set of pictures:
 
 - the theme (ppt/theme/theme1.xml) is rewritten: colour scheme "Vellum" with dk1 ink, lt1 surface, dk2 secondary, lt2
-  card, accent1-6 the six tones in slot order (teal, terracotta, indigo, ochre, mauve, moss), hyperlink indigo; font
-  scheme "Vellum" with Palatino Linotype as the major (heading) font and Corbel as the minor (body) font. The dark file
+  card, accent1-6 the six tones in slot order (jade, coral, violet, amber, berry, leaf), hyperlink violet; font
+  scheme "Vellum" with Arial as the major (heading) font and Arial as the minor (body) font. The dark file
   keeps the slots by role (dk1 is still the text colour, now the light ink of the dark twin), so the default colour
   map holds and no remapping is needed in PowerPoint or Canva.
-- the slide master is rewritten: background bg1, the teal heading rule, the title, body, footer and slide-number
+- the slide master is rewritten: background bg1, the jade heading rule, the title, body, footer and slide-number
   placeholders, and the text styles (claim 32 pt serif in ink, body 20 pt in secondary).
 - ten named layouts with placeholders: Title, Section, Claim + figure, Claim + two figures, Big number, Chart, Table,
   Claim + text, Claim only, Closing.
@@ -25,7 +25,7 @@ repair fails here instead of prompting), every slide is exported at 1600 x 900 p
 slide-NN.png, the light deck is saved as PDF next to them, and the deck is recorded in docs/figures/slides_pptx/.
 Run: python examples/python/office/make_pptx.py [--no-render]
 """
-import copy, csv, io, os, subprocess, sys, tempfile
+import copy, csv, io, os, shutil, subprocess, sys, tempfile
 
 from lxml import etree
 from PIL import Image, ImageFont
@@ -64,11 +64,12 @@ GUTTER = 0.4
 BIG_Y = 2.0                                # top of the big-number tile
 
 # ---- type, in points
-CLAIM, BODY, UNIT, FIG, FOOT = 32, 20, 18, 16, 11
-COVER, SECTION, HERO, STAT = 44, 40, 88, 60
+CLAIM, BODY, UNIT, FIG, FOOT = 28, 20, 18, 16, 11
+COVER, SECTION, HERO, STAT = 40, 36, 88, 60
 
 LINE_PITCH = {"title": 1.184, "body": 1.22}
-FONT_FILES = {"title": "C:/Windows/Fonts/pala.ttf", "body": "C:/Windows/Fonts/corbel.ttf"}
+FONT_FILES = {k: next((p for p in (f"C:/Windows/Fonts/{w}", f"/usr/share/fonts/truetype/liberation/LiberationSans-{l}.ttf") if os.path.exists(p)), w)
+              for k, w, l in (("title", "arialbd.ttf", "Bold"), ("body", "arial.ttf", "Regular"))}
 FACES = {"title": SPEC["typography"]["title"], "body": SPEC["typography"]["body"]}
 
 
@@ -144,7 +145,7 @@ def set_theme(prs, V):
     te = root.find(a + "themeElements")
     slots = [("dk1", V.ink), ("lt1", V.surface), ("dk2", V.secondary), ("lt2", V.card)]
     slots += [(f"accent{k + 1}", V.tone[k]) for k in range(6)]
-    slots += [("hlink", V.t("indigo")), ("folHlink", V.deep[SPEC["order"].index("indigo")])]
+    slots += [("hlink", V.t("violet")), ("folHlink", V.deep[SPEC["order"].index("violet")])]
     cs = etree.fromstring(f'<a:clrScheme {nsdecls("a")} name="Vellum{"" if V.mode == "light" else " dark"}">'
                           + "".join(f'<a:{k}><a:srgbClr val="{h(v)}"/></a:{k}>' for k, v in slots) + "</a:clrScheme>")
     te.replace(te.find(a + "clrScheme"), cs)
@@ -339,7 +340,7 @@ def master_xml(V):
     S = Shapes()
     S.rect("Rule", (M, RULE_Y, RULE_W, RULE_H))
     S.ph("title", None, "Title", TITLE_BOX, "The claim, in one sentence, as the title")
-    S.ph("body", 1, "Text", (M, CONTENT_Y, CW, CONTENT_BOTTOM - CONTENT_Y), "Text in 20 pt Corbel")
+    S.ph("body", 1, "Text", (M, CONTENT_Y, CW, CONTENT_BOTTOM - CONTENT_Y), "Text in 20 pt Arial")
     S.ph("dt", 10, "Date", (M + 6.0, FOOT_Y, 3.0, FOOT_H), "", foot_style(V), anchor="b", sz="half")
     S.ph("ftr", 11, "Footer", FOOT_BOX, "", foot_style(V), anchor="b", sz="quarter")
     S.ph("sldNum", 12, "Slide number", NUM_BOX, "‹#›", foot_style(V, "r"), anchor="b", sz="quarter")
@@ -556,7 +557,7 @@ def _nofill_sppr():
 
 
 def chart_frame(chart):
-    """No border, no fill, square corners, no title, no legend, Corbel throughout."""
+    """No border, no fill, square corners, no title, no legend, Arial throughout."""
     cs = chart._chartSpace
     rc = cs.find(C + "roundedCorners")
     if rc is None:
@@ -901,8 +902,8 @@ def build(mode):
         "File → Save As → PowerPoint Template (.potx) keeps it as a template.",
         f"Theme colours{twin}: Dark 1 ink {h(N['ink'])}, Light 1 surface {h(N['surface'])}, Dark 2 secondary "
         f"{h(N['secondary'])}, Light 2 card {h(N['card'])}; Accents 1–6, the tones in slot order: {tones}.",
-        "Fonts: Palatino Linotype for headings, Corbel for body. Canva has neither by default: upload them to the "
-        "Brand Kit if your licence allows, or set a similar serif and sans such as EB Garamond and Lato.",
+        "Fonts: Arial for headings, Arial for body. Canva has neither by default: upload them to the "
+        "Brand Kit if your licence allows, or set a similar serif and sans such as Liberation Sans.",
         "Canva: drag the .pptx into Canva or use Import file. Text, shapes, pictures and tables stay editable; "
         "check the two native charts, which may arrive as Canva charts or as pictures, and the slide numbers.",
         f"Text stays ink, secondary or muted {h(N['muted'])}; the tones are for data. Every hex value of both twins "
@@ -930,8 +931,8 @@ def load_rows():
 
 
 def style_table(tbl, V, cells, widths, highlight=None):
-    """Vellum table: ink header on the card, alternate rows on the card, the highlighted row on the terracotta tint,
-    a rule-grey hairline under the header and none elsewhere, numbers right-aligned in 18 pt Corbel."""
+    """Vellum table: ink header on the card, alternate rows on the card, the highlighted row on the coral tint,
+    a rule-grey hairline under the header and none elsewhere, numbers right-aligned in 18 pt Arial."""
     tblPr = tbl._tbl.tblPr
     tblPr.set("firstRow", "1"); tblPr.set("bandRow", "0")
     sid = tblPr.find(A + "tableStyleId")
@@ -946,7 +947,7 @@ def style_table(tbl, V, cells, widths, highlight=None):
             cell = tbl.cell(i, j)
             bgc = (V.card if i == 0 or i % 2 == 0 else V.surface)
             if highlight is not None and i == highlight:
-                bgc = V.tint[SPEC["order"].index("terracotta")]
+                bgc = V.tint[SPEC["order"].index("coral")]
             tcPr = cell._tc.get_or_add_tcPr()
             for child in list(tcPr): tcPr.remove(child)
             below = (f'<a:lnB w="{int(Pt(1.0))}"><a:solidFill><a:srgbClr val="{h(V.rule)}"/></a:solidFill></a:lnB>' if i == 0
@@ -990,12 +991,42 @@ try {
 """
 
 
+def render_libreoffice(pptx, out, pdf):
+    """Fallback where PowerPoint is not installed: LibreOffice to PDF, Poppler to one PNG a slide. Line breaks and
+    effects can differ from PowerPoint, so these previews are approximate."""
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([soffice(), "-env:UserInstallation=file:///" + tmp.replace(os.sep, "/").lstrip("/") + "/profile", "--headless", "--convert-to", "pdf",
+                        "--outdir", tmp, os.path.abspath(pptx)], check=True, capture_output=True, timeout=600)
+        made = os.path.join(tmp, os.path.splitext(os.path.basename(pptx))[0] + ".pdf")
+        subprocess.run(["pdftoppm", "-png", "-scale-to-x", "1920", "-scale-to-y", "1080", made, os.path.join(out, "slide")],
+                       check=True, capture_output=True, timeout=600)
+        if pdf: shutil.copy(made, pdf)
+
+
+def powerpoint_installed():
+    """PowerPoint is scriptable here: Windows with its COM class registered."""
+    if os.name != "nt": return False
+    import winreg
+    try: winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, "PowerPoint.Application")); return True
+    except OSError: return False
+
+
+def soffice():
+    return shutil.which("soffice") or next((p for p in (r"C:\Program Files\LibreOffice\program\soffice.exe",) if os.path.exists(p)), None)
+
+
 def render(pptx, mode):
     out = os.path.join(MEDIA, mode)
     os.makedirs(out, exist_ok=True)
+    if not powerpoint_installed() and not soffice():
+        print("neither PowerPoint nor LibreOffice found: slide previews left as they were")
+        return [f"media/slides/{mode}/{f}" for f in sorted(os.listdir(out)) if f.startswith("slide-")]
     for f in os.listdir(out):
         if f.startswith("slide-") and f.endswith(".png"): os.remove(os.path.join(out, f))
     pdf = os.path.join(MEDIA, f"vellum-slides-{mode}.pdf") if mode == "light" else ""
+    if not powerpoint_installed():
+        render_libreoffice(pptx, out, pdf)
+        return [f"media/slides/{mode}/{f}" for f in sorted(os.listdir(out)) if f.startswith("slide-")]
     with tempfile.TemporaryDirectory() as tmp:
         ps1 = os.path.join(tmp, "render.ps1")
         open(ps1, "w", encoding="utf-8").write(PS)

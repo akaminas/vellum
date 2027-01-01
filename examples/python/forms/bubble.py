@@ -1,5 +1,5 @@
 """bubble.py: fertility against life expectancy for 63 countries in 2005, bubble area in proportion to population, China and
-India in terracotta, a key of two reference bubbles. Data: data/gapminder.json (Gapminder Foundation)."""
+India in coral, a key of two reference bubbles. Data: data/gapminder.json (Gapminder Foundation)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
@@ -23,7 +23,7 @@ def draw(V):
     fig.subplots_adjust(left=0.08, right=0.97, top=0.80, bottom=0.12)
     for r in sorted(R, key=lambda r: -r["pop"]):                           # the large first, the small on top
         big = r["country"] in BIG
-        ax.scatter(r["life_expect"], r["fertility"], s=K * r["pop"] + 6, color=V.tone(1 if big else 0), alpha=0.88,
+        ax.scatter(r["life_expect"], r["fertility"], s=K * r["pop"] + 6, color=V.fill("coral") if big else V.rule, alpha=0.88,
                    edgecolor=V.surface, linewidth=min(0.9, 0.1 * np.sqrt(K * r["pop"] + 6)), zorder=3)
         if big:
             ax.annotate(r["country"], (r["life_expect"], r["fertility"]), xytext=(0, -np.sqrt(K * r["pop"]) / 2 - 7), textcoords="offset points",

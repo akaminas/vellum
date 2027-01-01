@@ -1,5 +1,5 @@
 """streamgraph.py: Germany's electricity by source, 1990–2023, as a streamgraph: the layers stacked around a centre
-line, fossil fuels in the warm hues, low-carbon sources in the cool ones, each stream labelled where it is widest. Data:
+line, one hue family per source, fossil sources first, each stream labelled where it is widest. Data:
 data/sustainability/owid-energy.csv (Ember and the Energy Institute, via Our World in Data)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -13,9 +13,9 @@ ROWS = {int(r["year"]): r for r in load_csv("sustainability/owid-energy.csv") if
 YEARS = np.array([y for y in range(1990, 2024) if y in ROWS])
 num = lambda y, k: float(ROWS[y][k] or 0)
 # bottom to top: fossil, then nuclear and hydro, then biomass and the rest, then wind and sun; (label, columns, slot)
-LAYERS = [("Coal", ("coal_electricity",), 3), ("Oil and gas", ("oil_electricity", "gas_electricity"), 1), ("Nuclear", ("nuclear_electricity",), 4),
-          ("Hydro", ("hydro_electricity",), 2), ("Biomass and other", ("biofuel_electricity", "other_renewable_exc_biofuel_electricity"), None),
-          ("Wind", ("wind_electricity",), 0), ("Solar", ("solar_electricity",), 5)]
+LAYERS = [("Coal", ("coal_electricity",), "coral"), ("Oil and gas", ("oil_electricity", "gas_electricity"), "amber"), ("Nuclear", ("nuclear_electricity",), "violet"),
+          ("Hydro", ("hydro_electricity",), "jade"), ("Biomass and other", ("biofuel_electricity", "other_renewable_exc_biofuel_electricity"), None),
+          ("Wind", ("wind_electricity",), "leaf"), ("Solar", ("solar_electricity",), "berry")]
 Y = np.array([[sum(num(y, k) for k in cols) for y in YEARS] for _, cols, _ in LAYERS])
 TOT = Y.sum(0)
 WS = (Y[5] + Y[6]) / TOT
@@ -32,7 +32,7 @@ def draw(V):
     base = -TOT / 2; lo = []; hi = []                                                   # the silhouette baseline: centred
     for i in range(n):
         lo.append(base.copy()); base = base + Y[i]; hi.append(base.copy())
-        ax.fill_between(YEARS, lo[i], hi[i], color=V.rule if LAYERS[i][2] is None else V.tone(LAYERS[i][2]), edgecolor=V.surface, linewidth=0.8, zorder=3)
+        ax.fill_between(YEARS, lo[i], hi[i], color=V.rule if LAYERS[i][2] is None else V.fill(LAYERS[i][2]), edgecolor=V.surface, linewidth=0.8, zorder=3)
     lim = TOT.max() * 0.56
     mids = [(lo[i][-1] + hi[i][-1]) / 2 for i in range(n)]
     pos = vellum.spread(mids, 0.07 * lim)                                                 # labels pushed apart by one line

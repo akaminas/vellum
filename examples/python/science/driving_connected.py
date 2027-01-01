@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import logging
 from matplotlib.ticker import FuncFormatter
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = "Hannah Fairfield, \"Driving Shifts Into Reverse\", The New York Times, 2 May 2010; via vega-datasets 2.8.0"
 D = load_json("driving.json")

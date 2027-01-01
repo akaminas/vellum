@@ -7,7 +7,7 @@ import logging
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 
 SOURCE = "Quinlan (1993), UCI Machine Learning Repository, Auto MPG data set; via vega-datasets 2.8.0"
-ORIGINS = ("USA", "Europe", "Japan")                     # slot order: teal, terracotta, indigo
+ORIGINS = ("USA", "Europe", "Japan")                     # slot order: jade, coral, violet
 C = [r for r in load_json("cars.json") if r["Miles_per_Gallon"]]
 MPG = {o: np.array([r["Miles_per_Gallon"] for r in C if r["Origin"] == o], float) for o in ORIGINS}
 MED = {o: np.median(v) for o, v in MPG.items()}

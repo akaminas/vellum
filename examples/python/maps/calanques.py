@@ -160,7 +160,7 @@ def ramp(colors, n=256):
 
 
 def land_cmap(V): return ramp(V.gradient("ember", 9))
-def sea_cmap(V): return ramp(V.sequential["teal"])
+def sea_cmap(V): return ramp(V.sequential["jade"])
 
 
 LAND_MAX, SEA_MAX = 600.0, 200.0
@@ -179,7 +179,7 @@ def text(V, ax, x, y, s, size="annotation", color=None, ha="left", va="center", 
                    path_effects=halo(V) if h else None, **kw)
 
 
-def accent(V): return V.tone("terracotta")
+def accent(V): return V.tone("coral")
 
 
 # ---------------------------------------------------------------- a  the map
@@ -195,8 +195,8 @@ def panel_a(V, ax, cax1, cax2):
     ax.imshow(sea, extent=ext, cmap=sea_cmap(V), vmin=0, vmax=SEA_MAX, interpolation="bilinear", rasterized=True, zorder=1)
     ax.imshow(land, extent=ext, cmap=land_cmap(V), vmin=0, vmax=LAND_MAX, interpolation="bilinear", rasterized=True, zorder=2)
     xs = np.linspace(x0 + STEP / 2, x1 - STEP / 2, z.shape[1]); ys = np.linspace(y1 - STEP / 2, y0 + STEP / 2, z.shape[0])
-    ax.contour(xs, ys, z, levels=[0], colors=[V.deep("teal") if V.mode == "light" else V.tone("teal")], linewidths=0.45, zorder=3)
-    ax.contour(xs, ys, z, levels=[LEVEL[11.0]], colors=[V.tone("ochre")], linewidths=0.8, linestyles=[(0, (1, 2))], zorder=3)
+    ax.contour(xs, ys, z, levels=[0], colors=[V.deep("jade") if V.mode == "light" else V.tone("jade")], linewidths=0.45, zorder=3)
+    ax.contour(xs, ys, z, levels=[LEVEL[11.0]], colors=[V.tone("amber")], linewidths=0.8, linestyles=[(0, (1, 2))], zorder=3)
     # the block and the section
     ax.add_patch(Rectangle((BX0, BY0), BX1 - BX0, BY1 - BY0, fill=False, ec=V.ink, lw=0.7, zorder=5))
     text(V, ax, BX1 + 250, BY1 - 150, "d", size="panel_title", ha="left", va="top", fontweight="bold")
@@ -214,7 +214,7 @@ def panel_a(V, ax, cax1, cax2):
     for s, x, y, ha, col in places:
         text(V, ax, x, y, s, ha=ha, color=col, zorder=9)
     text(V, ax, 887000, 6237600, f"dotted: the shore\n11,000 years ago,\n{abs(LEVEL[11.0]):.0f} m below today’s",
-         color=V.deep("ochre") if V.mode == "light" else V.tone("ochre"), size="unit_line", ha="left", va="center", zorder=9,
+         color=V.deep("amber") if V.mode == "light" else V.tone("amber"), size="unit_line", ha="left", va="center", zorder=9,
          linespacing=1.05)
     # scale bar
     ax.plot([902000, 907000], [6246900, 6246900], color=V.ink, lw=1.2, solid_capstyle="butt", zorder=9)
@@ -247,10 +247,10 @@ def locator(V, ax):
 # ---------------------------------------------------------------- b  sea level
 def panel_b(V, ax):
     grey = V.secondary if V.mode == "light" else V.muted
-    ax.fill_between(TQ, MU - SD, MU + SD, color=V.tint("teal"), alpha=V.band_alpha, lw=0, zorder=1)
+    ax.fill_between(TQ, MU - SD, MU + SD, color=V.tint("jade"), alpha=V.band_alpha, lw=0, zorder=1)
     ax.errorbar(T, RSL, yerr=SRSL, xerr=ST, fmt="none", ecolor=V.rule, elinewidth=0.5, capsize=0, zorder=2)
     V.dot(ax, T, RSL, grey, s=10, z=3, ring=0.6)
-    ax.plot(TQ, MU, color=V.tone("teal"), lw=V.lw, zorder=4, solid_capstyle="round")
+    ax.plot(TQ, MU, color=V.tone("jade"), lw=V.lw, zorder=4, solid_capstyle="round")
     V.reference(ax, y=CAVE_DEPTH, text="the Cosquer entrance, −37 m")
     for t, lab in MOMENTS:
         y = LEVEL[t]
@@ -283,11 +283,11 @@ def panel_c(V, ax):
     h = height(xs, ys)
     bottom = -160
     ax.fill_between(d, bottom, h, color=V.card if V.mode == "light" else V.grid, lw=0, zorder=1)
-    ax.fill_between(d, h, 0, where=h < 0, color=V.tint("teal"), alpha=V.band_alpha, lw=0, zorder=2, interpolate=True)
+    ax.fill_between(d, h, 0, where=h < 0, color=V.tint("jade"), alpha=V.band_alpha, lw=0, zorder=2, interpolate=True)
     ax.plot(d, h, color=V.secondary if V.mode == "light" else V.muted, lw=0.9, zorder=4)
     for t, lab in MOMENTS[:2]:
         y = LEVEL[t]
-        ax.plot([0, d[-1]], [y, y], color=V.tone("ochre"), lw=0.7, dashes=(1, 3), zorder=3, dash_capstyle="round")
+        ax.plot([0, d[-1]], [y, y], color=V.tone("amber"), lw=0.7, dashes=(1, 3), zorder=3, dash_capstyle="round")
     text(V, ax, 0.08, 8, f"sea level today, and {LEVEL[7.5]:.0f} m 7,500 years ago".replace("-", "−"), color=V.muted,
          size="unit_line", ha="left", va="bottom")
     text(V, ax, 0.08, LEVEL[11.0] - 6, f"{LEVEL[11.0]:.0f} m, 11,000 years ago".replace("-", "−"), color=V.muted,
@@ -365,8 +365,8 @@ def draw_block(V, ax, sl, show_today_coast):
     col = np.where((gg < sl)[:, None], sea_rgba(V, sl - gg), land_rgba(V, gg - sl))
     ax.add_collection(PolyCollection(quads, facecolors=col, edgecolors=col, linewidths=0.15, rasterized=True, zorder=1))
     # the shore of the time on the top, and today's shore on the past blocks
-    shore = V.deep("teal") if V.mode == "light" else V.tone("teal")
-    for level, colr, ls, lw in ((sl, shore, "-", 0.5), (0.0, V.tone("ochre"), (0, (1, 2)), 0.9)):
+    shore = V.deep("jade") if V.mode == "light" else V.tone("jade")
+    for level, colr, ls, lw in ((sl, shore, "-", 0.5), (0.0, V.tone("amber"), (0, (1, 2)), 0.9)):
         if level == 0.0 and not show_today_coast: continue
         for seg in contourpy.contour_generator(BU, BW, BZ).lines(level):
             if len(seg) < 4: continue
@@ -393,7 +393,7 @@ def draw_block(V, ax, sl, show_today_coast):
                 if not wet[seg[0]]: continue
                 seg = np.r_[max(seg[0] - 1, 0), seg, min(seg[-1] + 1, len(zz) - 1)]
                 wp = np.concatenate([np.stack([tx_[seg], ty_[seg]], 1), np.stack([sx_[seg], sy_[seg]], 1)[::-1]])
-                ax.add_patch(Polygon(wp, closed=True, fc=V.tint("teal"), ec="none", alpha=0.85, zorder=4.2))
+                ax.add_patch(Polygon(wp, closed=True, fc=V.tint("jade"), ec="none", alpha=0.85, zorder=4.2))
         ax.plot(px, py, color=V.secondary if V.mode == "light" else V.muted, lw=0.6, zorder=4.3)
     # the vertical edges of the block, as seams in the surface colour
     edge = [(0, 0), (KM, 0), (KM, KM)]
@@ -445,7 +445,7 @@ def panel_d(V, fig, axes, top_in):
         rise = LEVEL[t1] - LEVEL[t0]; yrs = (t0 - t1) * 1000
         a0, a1 = axes[k].get_position(), axes[k + 1].get_position()
         fig.text((a0.x1 + a1.x0) / 2, a0.y0 + 0.62 * a0.height, f"+{rise:.0f} m\nin {yrs:,.0f}\nyears", fontsize=V.sz["annotation"],
-                 color=V.deep("teal") if V.mode == "light" else V.tone("teal"), ha="center", va="center", linespacing=1.1)
+                 color=V.deep("jade") if V.mode == "light" else V.tone("jade"), ha="center", va="center", linespacing=1.1)
 
 
 def draw(V):

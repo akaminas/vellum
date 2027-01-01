@@ -146,9 +146,9 @@ def panel_c(V, ax):
     assert abs(lens(r1, r2, d) - FR["shared"]) < 1e-9
     ax.add_patch(Rectangle((0, 0), 1, 1, facecolor=V.card, edgecolor=V.rule, lw=0.6, zorder=0))
     cy = 0.5; c1 = (0.5 - d / 2, cy); c2 = (0.5 + d / 2, cy)
-    ce, cs = V.tone("moss"), V.tone("mauve")
-    ax.add_patch(Circle(c1, r1, facecolor=V.tint("moss"), edgecolor="none", alpha=0.75, zorder=1))
-    ax.add_patch(Circle(c2, r2, facecolor=V.tint("mauve"), edgecolor="none", alpha=0.55, zorder=2))
+    ce, cs = V.tone("leaf"), V.tone("berry")
+    ax.add_patch(Circle(c1, r1, facecolor=V.tint("leaf"), edgecolor="none", alpha=0.75, zorder=1))
+    ax.add_patch(Circle(c2, r2, facecolor=V.tint("berry"), edgecolor="none", alpha=0.55, zorder=2))
     ax.add_patch(Circle(c1, r1, facecolor="none", edgecolor=ce, lw=1.1, zorder=3))
     ax.add_patch(Circle(c2, r2, facecolor="none", edgecolor=cs, lw=1.1, zorder=3))
     pct = lambda v: f"{v * 100:.0f} %"
@@ -159,9 +159,9 @@ def panel_c(V, ax):
                     ha="right" if sgn < 0 else "left", va="center", fontsize=V.sz["annotation"], color=V.ink, linespacing=1.0,
                     arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkA=2, shrinkB=0))
     text(V, ax, -0.03, 0.0, pct(FR["residual"]) + "\nunexplained", color=V.muted, ha="right", va="bottom", size=V.sz["unit_line"], linespacing=1.0)
-    text(V, ax, 0.0, 1.03, f"habitat {pct(FR['env_total'])}", color=V.deep("moss") if V.mode == "light" else V.tone("moss"),
+    text(V, ax, 0.0, 1.03, f"habitat {pct(FR['env_total'])}", color=V.deep("leaf") if V.mode == "light" else V.tone("leaf"),
          ha="left", va="bottom", size=V.sz["unit_line"])
-    text(V, ax, 1.0, -0.03, f"space {pct(FR['space_total'])}", color=V.deep("mauve") if V.mode == "light" else V.tone("mauve"),
+    text(V, ax, 1.0, -0.03, f"space {pct(FR['space_total'])}", color=V.deep("berry") if V.mode == "light" else V.tone("berry"),
          ha="right", va="top", size=V.sz["unit_line"])
     ax.set_xlim(-0.42, 1.42); ax.set_ylim(-0.14, 1.12); ax.set_aspect("equal"); ax.axis("off")
     head(V, ax, "c", "Most explained variation is shared", unit="square: all variation · areas: adjusted R²")
@@ -215,13 +215,13 @@ def panel_e(V, axes):
     for j, (ax, s) in enumerate(zip(axes, FOCAL)):
         m = GC["species"] == s; x, f, lo, hi = GC["watrcont"][m], GC["fit"][m], GC["lo"][m], GC["hi"][m]
         y = CNT[s]
-        ax.fill_between(x, lo, hi, color=V.tint("teal"), alpha=0.6, lw=0, zorder=1)
+        ax.fill_between(x, lo, hi, color=V.tint("jade"), alpha=0.6, lw=0, zorder=1)
         for k in range(1, NCL + 1):
             mk = CL == k
             ax.scatter(W[mk], y[mk], s=10, color=V.tone(k - 1), edgecolor=V.surface, lw=0.5, zorder=3)
-        ax.plot(x, f, color=V.tone("teal"), lw=1.4, zorder=4, clip_on=True)
+        ax.plot(x, f, color=V.tone("jade"), lw=1.4, zorder=4, clip_on=True)
         opt = GSD[s]["optimum"]; top = np.nanmax(y) * 1.3
-        ax.axvline(opt, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=2)
+        ax.axvline(opt, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=2)
         ax.set_xlim(100, 860); ax.set_xticks([200, 500, 800]); ax.set_ylim(-top * 0.04, top)
         ax.yaxis.set_major_locator(plt.MaxNLocator(3, integer=True))
         if j == 0: ax.set_xlabel("water content, g/L")

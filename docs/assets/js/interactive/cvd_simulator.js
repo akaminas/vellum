@@ -35,7 +35,7 @@ const CSS = `
 .vcvd .verdict svg { flex: none; }
 .vcvd .vnote { color: var(--v-muted); font-size: 0.88rem; margin: 18px 0 0; max-width: 80ch; }
 .vcvd .hit:focus { outline: none; }
-.vcvd .hit:focus-visible .focusring { stroke: var(--v-teal); stroke-width: 2; }
+.vcvd .hit:focus-visible .focusring { stroke: var(--v-jade); stroke-width: 2; }
 .vcvd details.data-table { margin-top: 20px; }
 .vcvd details.data-table summary { cursor: pointer; color: var(--v-secondary); font-size: 0.92rem; }
 .vcvd details.data-table .table-wrap { margin: 12px 0 16px; }
@@ -213,7 +213,7 @@ function draw(node, width, P, D, state) {
   const narrow = width < 760;
   const panels = V.el("div", { class: "panels" + (narrow ? " narrow" : "") }, plot);
   const pw = narrow ? width : Math.floor((width - 40) / 2);
-  const NV = panel(panels, pw, P, D, { pal: vel, names: P.names, kind: state.kind, letter: "a", title: "Vellum tones", sub: "teal, terracotta, indigo, ochre, mauve, moss, in slot order", claim });
+  const NV = panel(panels, pw, P, D, { pal: vel, names: P.names, kind: state.kind, letter: "a", title: "Vellum tones", sub: "jade, coral, violet, amber, berry, leaf, in slot order", claim });
   const NT = panel(panels, pw, P, D, { pal: TAB10, names: TAB_NAMES, kind: state.kind, letter: "b", title: "A common default palette", sub: "the first six colours of matplotlib's tab10, as a counterexample", claim });
 
   // a quiet note on what the current view shows, computed

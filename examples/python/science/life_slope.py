@@ -5,7 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import collections, logging
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = ("UN World Population Prospects (2024), Human Mortality Database (2024),\nZijdeman and Ribeira da Silva (2015), "
           "Riley (2005);\nprocessed by Our World in Data")
@@ -18,7 +18,7 @@ for r in load_csv("owid-life-expectancy.csv"):
     if r["Entity"] in COUNTRIES and int(r["Year"]) in (Y0, Y1): LE[r["Entity"]][int(r["Year"])] = float(r["Life expectancy"])
 gain = {c: LE[c][Y1] - LE[c][Y0] for c in COUNTRIES}
 most, least = max(COUNTRIES, key=gain.get), min(COUNTRIES, key=gain.get)
-FOCUS = {most: 0, least: 1}                # teal for the largest gain, terracotta for the smallest
+FOCUS = {most: 0, least: 1}                # jade for the largest gain, coral for the smallest
 
 short = lambda c: "the US" if c == "United States" else c          # the title must fit 3.5 in; the labels keep the full name
 TITLE = f"{short(most)[0].upper() + short(most)[1:]} gained {gain[most]:.0f} years of life, {short(least)} {gain[least]:.0f}"

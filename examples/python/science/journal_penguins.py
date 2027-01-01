@@ -6,7 +6,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import logging
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SPECIES = ("Adelie", "Chinstrap", "Gentoo")
 MARK, RING = 20, 1.0                                    # paper marks: 20 pt² markers with a 1.0 pt ring
@@ -77,7 +77,7 @@ def panel_b(V, ax):
     for k, s in enumerate(SPECIES):
         for j, (x, dx) in enumerate((("FEMALE", -0.19), ("MALE", 0.19))):
             m = (SP == s) & (SEX == x)
-            ax.scatter(k + dx + rng.uniform(-0.07, 0.07, m.sum()), D[m], s=5, color=V.tint(k), lw=0, zorder=2)
+            ax.scatter(k + dx + rng.uniform(-0.07, 0.07, m.sum()), D[m], s=5, color=V.fill(k), alpha=0.45, lw=0, zorder=2)
             dots(V, ax, k + dx, D[m].mean(), V.tone(k), s=MARK * 1.6)
             if k == 0:                                                               # the sexes are named once, under Adelie
                 ax.annotate(x.lower(), (k + dx, D[m].min()), xytext=(0, -5), textcoords="offset points", ha="center",
@@ -94,7 +94,7 @@ def panel_c(V, ax):
         dots(V, ax, r, i, col)
         ax.annotate(f"{r:.2f}".replace("-", "−"), (hi, i), xytext=(4, 0), textcoords="offset points", ha="left", va="center",
                     fontsize=V.sz["annotation"], color=V.ink, path_effects=[vellum.pe.withStroke(linewidth=2.5, foreground=V.surface)])
-    ax.axvline(0, color=V.tone("ochre"), lw=V.thin, ls=V.dotted, zorder=1)
+    ax.axvline(0, color=V.tone("amber"), lw=V.thin, ls=V.dotted, zorder=1)
     ax.set_yticks(range(len(ROWS))); ax.set_yticklabels([n for n, _, _ in ROWS]); ax.set_ylim(len(ROWS) - 0.4, -0.6)
     ax.set_xlim(-0.5, 1); ax.set_xticks([-0.5, 0, 0.5, 1])
     ax.set_xlabel("Pearson r, length and depth")

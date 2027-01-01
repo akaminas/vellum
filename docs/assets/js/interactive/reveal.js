@@ -1,7 +1,7 @@
 // reveal.js: the progressive reveal of "Vellum - presentations" (1329.04 and 1329.05) as an interactive figure.
 // Life expectancy at birth of the four income groups, 1950–2023, from docs/data/owid-life-expectancy.csv (Our World in
 // Data). Four steps add one series each, in its slot colour and with its end label, while the earlier ones stay; a
-// fifth step highlights the series the claim is about in terracotta and greys the rest. The axes, the label places
+// fifth step highlights the series the claim is about in coral and greys the rest. The axes, the label places
 // and the layout are fixed from the first step, so nothing jumps; a line under the chart says what each step adds,
 // with numbers computed from the data. The figure opens on the full chart (step 4) so it reads with no interaction.
 
@@ -141,7 +141,7 @@ export async function mount(node) {
     if (!P) return;
     V.clear(plot);
     const narrow = width < 560, shown = S.slice(0, Math.min(step + 1, 4));
-    const colour = (k) => (step === 4 ? (k === FOCUS ? P.tone[1] : P.rule) : P.tone[k]);   // step 5: one in terracotta
+    const colour = (k) => (step === 4 ? (k === FOCUS ? P.tone[1] : P.rule) : P.tone[k]);   // step 5: one in coral
     const m = { l: 34, t: 30, b: 34, r: Math.max(...S.map((s) => measure(s.label))) + 22 };
     const H = narrow ? 320 : 400, iw = width - m.l - m.r, ih = H - m.t - m.b;
     const x = V.linear([Y0, Y1], [0, iw]), y = V.linear([30, 90], [ih, 0]);

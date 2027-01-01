@@ -12,7 +12,7 @@ REPO <- normalizePath(file.path(dirname(this_script()), "..", ".."), winslash = 
 FIGURES <- file.path(REPO, "docs", "figures")
 source(file.path(REPO, "style", "vellum.R"))
 suppressPackageStartupMessages(library(ggplot2))
-vellum_fonts()                           # registers Palatino Linotype and Corbel for the base png device on Windows
+vellum_fonts()                           # registers the vellum faces for the base png device on Windows
 
 # Short sha of the last commit that touched the inputs, with -dirty when they have uncommitted changes (as in Python)
 stamp <- function() {

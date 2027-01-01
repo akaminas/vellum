@@ -1,218 +1,238 @@
 {
  "name": "Vellum",
- "version": "1.0",
- "description": "White page with warm cream cards, six earth-pigment hue families, each in three steps of one hue angle (tint, tone, deep). Chroma held in the muted band (OKLCH C about 0.085 for tones, 0.05 for tints). Dark twin on warm charcoal.",
+ "version": "2.0",
+ "description": "White page, six bright-but-soft hue families led by coral, each in four steps of one hue angle (tint, fill, tone, deep). Every filled shape carries a deep outline of its own hue. Dark twin on plum charcoal.",
  "families": [
   {
-   "name": "teal",
-   "hue": 200,
+   "name": "coral",
+   "hue": 35,
    "light": {
-    "tint": "#A5D5D7",
-    "tone": "#419BA0",
-    "deep": "#004C50"
+    "tint": "#FFDED5",
+    "fill": "#F4957D",
+    "tone": "#C6553A",
+    "deep": "#772C1A"
    },
    "dark": {
-    "tint": "#3F6C6E",
-    "tone": "#8AE2E7",
-    "deep": "#BFEFF2"
+    "tint": "#563229",
+    "fill": "#E88A73",
+    "tone": "#FF9B81",
+    "deep": "#FFD7CC"
    }
   },
   {
-   "name": "terracotta",
-   "hue": 40,
+   "name": "jade",
+   "hue": 190,
    "light": {
-    "tint": "#E8C0B2",
-    "tone": "#A1644F",
-    "deep": "#613425"
+    "tint": "#C5F0ED",
+    "fill": "#2AC3BC",
+    "tone": "#00A6A0",
+    "deep": "#005350"
    },
    "dark": {
-    "tint": "#7D5A4E",
-    "tone": "#E8A68F",
-    "deep": "#FFDCD0"
+    "tint": "#104643",
+    "fill": "#1DBCB5",
+    "tone": "#22D2CA",
+    "deep": "#B4EFEA"
    }
   },
   {
-   "name": "indigo",
-   "hue": 265,
+   "name": "violet",
+   "hue": 300,
    "light": {
-    "tint": "#BBCBEC",
-    "tone": "#415688",
-    "deep": "#304168"
+    "tint": "#EAE0FF",
+    "fill": "#CDB2FF",
+    "tone": "#663E9E",
+    "deep": "#523779"
    },
    "dark": {
-    "tint": "#556380",
-    "tone": "#8099CF",
-    "deep": "#D8E5FF"
+    "tint": "#423656",
+    "fill": "#9578C7",
+    "tone": "#A584DC",
+    "deep": "#E6DAFF"
    }
   },
   {
-   "name": "ochre",
-   "hue": 85,
+   "name": "amber",
+   "hue": 75,
    "light": {
-    "tint": "#DAC9A6",
-    "tone": "#806629",
-    "deep": "#533F0D"
+    "tint": "#F8E3C6",
+    "fill": "#D19945",
+    "tone": "#C98700",
+    "deep": "#624000"
    },
    "dark": {
-    "tint": "#706142",
-    "tone": "#E1C487",
-    "deep": "#F4E3BF"
+    "tint": "#4E3919",
+    "fill": "#A97416",
+    "tone": "#C78B28",
+    "deep": "#F9DCB6"
    }
   },
   {
-   "name": "mauve",
-   "hue": 335,
+   "name": "leaf",
+   "hue": 135,
    "light": {
-    "tint": "#E0BFD8",
-    "tone": "#AD78A1",
-    "deep": "#593351"
+    "tint": "#DAEED0",
+    "fill": "#A8DC8C",
+    "tone": "#336700",
+    "deep": "#2B5409"
    },
    "dark": {
-    "tint": "#76596F",
-    "tone": "#B984AD",
-    "deep": "#FBD9F2"
+    "tint": "#304426",
+    "fill": "#89BC6D",
+    "tone": "#ABE48C",
+    "deep": "#D1EBC3"
    }
   },
   {
-   "name": "moss",
-   "hue": 140,
+   "name": "berry",
+   "hue": 355,
    "light": {
-    "tint": "#BAD3B4",
-    "tone": "#567E4D",
-    "deep": "#2D4B27"
+    "tint": "#FFDBE8",
+    "fill": "#E286AB",
+    "tone": "#CC5C8D",
+    "deep": "#73294B"
    },
    "dark": {
-    "tint": "#546B4F",
-    "tone": "#93BD89",
-    "deep": "#D4EDCE"
+    "tint": "#54313F",
+    "fill": "#D2789D",
+    "tone": "#EA86AF",
+    "deep": "#FFD4E3"
    }
   }
  ],
  "order": [
-  "teal",
-  "terracotta",
-  "indigo",
-  "ochre",
-  "mauve",
-  "moss"
+  "coral",
+  "jade",
+  "violet",
+  "amber",
+  "leaf",
+  "berry"
  ],
  "slots": {
-  "primary": "teal",
-  "secondary": "terracotta",
-  "tertiary": "indigo",
-  "quaternary": "ochre",
-  "quinary": "mauve",
-  "senary": "moss",
-  "highlight": "terracotta",
-  "baseline": "indigo",
-  "reference": "ochre",
-  "model": "teal",
-  "data": "terracotta",
-  "mainland": "indigo",
-  "island": "teal"
+  "primary": "coral",
+  "secondary": "jade",
+  "tertiary": "violet",
+  "quaternary": "amber",
+  "quinary": "leaf",
+  "senary": "berry",
+  "highlight": "coral",
+  "baseline": "violet",
+  "reference": "amber",
+  "model": "jade",
+  "data": "coral",
+  "mainland": "violet",
+  "island": "jade"
  },
  "light": {
   "neutrals": {
    "surface": "#FFFFFF",
-   "card": "#FAF6EE",
-   "grid": "#E6E0D4",
-   "rule": "#C7C3BD",
-   "muted": "#8A857C",
-   "secondary": "#5A5650",
-   "ink": "#2A2825"
+   "card": "#F7F5FA",
+   "grid": "#E9E6EE",
+   "rule": "#C6C1CE",
+   "muted": "#6F6A7A",
+   "secondary": "#4F4A59",
+   "ink": "#231F2B"
   },
   "tone": [
-   "#419BA0",
-   "#A1644F",
-   "#415688",
-   "#806629",
-   "#AD78A1",
-   "#567E4D"
+   "#C6553A",
+   "#00A6A0",
+   "#663E9E",
+   "#C98700",
+   "#336700",
+   "#CC5C8D"
+  ],
+  "fill": [
+   "#F4957D",
+   "#2AC3BC",
+   "#CDB2FF",
+   "#D19945",
+   "#A8DC8C",
+   "#E286AB"
   ],
   "tint": [
-   "#A5D5D7",
-   "#E8C0B2",
-   "#BBCBEC",
-   "#DAC9A6",
-   "#E0BFD8",
-   "#BAD3B4"
+   "#FFDED5",
+   "#C5F0ED",
+   "#EAE0FF",
+   "#F8E3C6",
+   "#DAEED0",
+   "#FFDBE8"
   ],
   "deep": [
-   "#004C50",
-   "#613425",
-   "#304168",
-   "#533F0D",
-   "#593351",
-   "#2D4B27"
+   "#772C1A",
+   "#005350",
+   "#523779",
+   "#624000",
+   "#2B5409",
+   "#73294B"
   ],
   "sequential": {
-   "teal": [
-    "#D2EEF0",
-    "#A5D5D7",
-    "#73B9BC",
-    "#429CA0",
-    "#1B7D82",
-    "#066166",
-    "#034649"
+   "coral": [
+    "#FFE0D8",
+    "#FAB8A8",
+    "#EC8E76",
+    "#D3694F",
+    "#B14A31",
+    "#8B3722",
+    "#64281A"
    ],
-   "terracotta": [
-    "#FBE2D9",
-    "#E8C0B2",
-    "#D29C8A",
-    "#B97A65",
-    "#995D48",
-    "#784634",
-    "#583224"
+   "jade": [
+    "#CBF1EE",
+    "#8BDCD6",
+    "#2AC3BB",
+    "#00A19B",
+    "#00807B",
+    "#00635F",
+    "#004744"
    ],
-   "indigo": [
-    "#DEE8FD",
-    "#BBCBEC",
-    "#95ABD8",
-    "#738BC0",
-    "#566DA0",
-    "#41547F",
-    "#2E3C5D"
+   "violet": [
+    "#EBE3FF",
+    "#D2BFF8",
+    "#B699EB",
+    "#9A76D4",
+    "#7C58B3",
+    "#60438D",
+    "#453065"
    ],
-   "ochre": [
-    "#F1E7D2",
-    "#DAC9A6",
-    "#BFA878",
-    "#A4884D",
-    "#856B2F",
-    "#68521E",
-    "#4C3A13"
+   "amber": [
+    "#F8E5CB",
+    "#EAC490",
+    "#D79F4C",
+    "#BB7E00",
+    "#956300",
+    "#734C00",
+    "#543600"
    ],
-   "mauve": [
-    "#F5E1F0",
-    "#E0BFD8",
-    "#C79BBD",
-    "#AD78A1",
-    "#8D5B82",
-    "#6F4566",
-    "#50314A"
+   "leaf": [
+    "#DDEED4",
+    "#B4D7A2",
+    "#89BC6D",
+    "#659E41",
+    "#48801F",
+    "#356312",
+    "#274710"
    ],
-   "moss": [
-    "#DEEDDA",
-    "#BAD3B4",
-    "#94B68C",
-    "#709967",
-    "#537B4B",
-    "#3E5F37",
-    "#2C4526"
+   "berry": [
+    "#FFDDE9",
+    "#F6B5CD",
+    "#E68AAF",
+    "#CC6490",
+    "#AA4673",
+    "#863359",
+    "#60263F"
    ]
   },
   "diverging": [
-   "#784634",
-   "#995D48",
-   "#B97A65",
-   "#D29C8A",
-   "#E8C0B2",
-   "#E1DDD8",
-   "#A5D5D7",
-   "#73B9BC",
-   "#429CA0",
-   "#1B7D82",
-   "#066166"
+   "#8B3722",
+   "#B14A31",
+   "#D3694F",
+   "#EC8E76",
+   "#FAB8A8",
+   "#E6E3EA",
+   "#8BDCD6",
+   "#2AC3BB",
+   "#00A19B",
+   "#00807B",
+   "#00635F"
   ],
   "status": {
    "good": "#007835",
@@ -221,113 +241,126 @@
    "critical": "#B02A2D"
   },
   "checks": {
-   "min_nv": 18.3,
-   "min_cvd": 11.4,
-   "min_contrast": 3.27
+   "min_nv": 25.6,
+   "min_cvd": 13.4,
+   "min_contrast": 3.02
+  },
+  "fill_checks": {
+   "min_nv": 16.9,
+   "min_cvd": 9.5,
+   "min_contrast": 1.58
   }
  },
  "dark": {
   "neutrals": {
-   "surface": "#2A2520",
-   "card": "#342F2A",
-   "grid": "#413C36",
-   "rule": "#5A544D",
-   "muted": "#A29E96",
-   "secondary": "#C9C4BB",
-   "ink": "#ECE7DF"
+   "surface": "#1F1C26",
+   "card": "#2A2633",
+   "grid": "#37323F",
+   "rule": "#524C5E",
+   "muted": "#A29CAC",
+   "secondary": "#C9C4D1",
+   "ink": "#EFECF4"
   },
   "tone": [
-   "#8AE2E7",
-   "#E8A68F",
-   "#8099CF",
-   "#E1C487",
-   "#B984AD",
-   "#93BD89"
+   "#FF9B81",
+   "#22D2CA",
+   "#A584DC",
+   "#C78B28",
+   "#ABE48C",
+   "#EA86AF"
+  ],
+  "fill": [
+   "#E88A73",
+   "#1DBCB5",
+   "#9578C7",
+   "#A97416",
+   "#89BC6D",
+   "#D2789D"
   ],
   "tint": [
-   "#3F6C6E",
-   "#7D5A4E",
-   "#556380",
-   "#706142",
-   "#76596F",
-   "#546B4F"
+   "#563229",
+   "#104643",
+   "#423656",
+   "#4E3919",
+   "#304426",
+   "#54313F"
   ],
   "deep": [
-   "#BFEFF2",
-   "#FFDCD0",
-   "#D8E5FF",
-   "#F4E3BF",
-   "#FBD9F2",
-   "#D4EDCE"
+   "#FFD7CC",
+   "#B4EFEA",
+   "#E6DAFF",
+   "#F9DCB6",
+   "#D1EBC3",
+   "#FFD4E3"
   ],
   "sequential": {
-   "teal": [
-    "#034649",
-    "#066166",
-    "#1B7D82",
-    "#429CA0",
-    "#73B9BC",
-    "#A5D5D7",
-    "#D2EEF0"
+   "coral": [
+    "#64281A",
+    "#8B3722",
+    "#B14A31",
+    "#D3694F",
+    "#EC8E76",
+    "#FAB8A8",
+    "#FFE0D8"
    ],
-   "terracotta": [
-    "#583224",
-    "#784634",
-    "#995D48",
-    "#B97A65",
-    "#D29C8A",
-    "#E8C0B2",
-    "#FBE2D9"
+   "jade": [
+    "#004744",
+    "#00635F",
+    "#00807B",
+    "#00A19B",
+    "#2AC3BB",
+    "#8BDCD6",
+    "#CBF1EE"
    ],
-   "indigo": [
-    "#2E3C5D",
-    "#41547F",
-    "#566DA0",
-    "#738BC0",
-    "#95ABD8",
-    "#BBCBEC",
-    "#DEE8FD"
+   "violet": [
+    "#453065",
+    "#60438D",
+    "#7C58B3",
+    "#9A76D4",
+    "#B699EB",
+    "#D2BFF8",
+    "#EBE3FF"
    ],
-   "ochre": [
-    "#4C3A13",
-    "#68521E",
-    "#856B2F",
-    "#A4884D",
-    "#BFA878",
-    "#DAC9A6",
-    "#F1E7D2"
+   "amber": [
+    "#543600",
+    "#734C00",
+    "#956300",
+    "#BB7E00",
+    "#D79F4C",
+    "#EAC490",
+    "#F8E5CB"
    ],
-   "mauve": [
-    "#50314A",
-    "#6F4566",
-    "#8D5B82",
-    "#AD78A1",
-    "#C79BBD",
-    "#E0BFD8",
-    "#F5E1F0"
+   "leaf": [
+    "#274710",
+    "#356312",
+    "#48801F",
+    "#659E41",
+    "#89BC6D",
+    "#B4D7A2",
+    "#DDEED4"
    ],
-   "moss": [
-    "#2C4526",
-    "#3E5F37",
-    "#537B4B",
-    "#709967",
-    "#94B68C",
-    "#BAD3B4",
-    "#DEEDDA"
+   "berry": [
+    "#60263F",
+    "#863359",
+    "#AA4673",
+    "#CC6490",
+    "#E68AAF",
+    "#F6B5CD",
+    "#FFDDE9"
    ]
   },
   "diverging": [
-   "#E8C0B2",
-   "#D29C8A",
-   "#B97A65",
-   "#995D48",
-   "#784634",
-   "#585550",
-   "#066166",
-   "#1B7D82",
-   "#429CA0",
-   "#73B9BC",
-   "#A5D5D7"
+   "#FAB8A8",
+   "#EC8E76",
+   "#D3694F",
+   "#B14A31",
+   "#8B3722",
+   "#55505E",
+   "#00635F",
+   "#00807B",
+   "#00A19B",
+   "#2AC3BB",
+   "#8BDCD6"
   ],
   "status": {
    "good": "#5FC27A",
@@ -336,138 +369,145 @@
    "critical": "#F06B6B"
   },
   "checks": {
-   "min_nv": 18.4,
-   "min_cvd": 11.3,
-   "min_contrast": 5.03
+   "min_nv": 21.8,
+   "min_cvd": 11.5,
+   "min_contrast": 5.54
+  },
+  "fill_checks": {
+   "min_nv": 18.6,
+   "min_cvd": 9.9,
+   "min_contrast": 4.15
   }
  },
  "gradients": {
   "lagoon": {
    "hues": [
-    140,
-    200,
-    265
+    135,
+    190,
+    300
    ],
-   "use": "general magnitude with more range than one family: moss to teal to indigo",
+   "use": "general magnitude with more range than one family: leaf to jade to violet",
    "light": [
-    "#E4EFE2",
-    "#BADEC5",
-    "#8FCBB5",
-    "#66B6AC",
-    "#459FA4",
-    "#378598",
-    "#386C86",
-    "#3A536B",
-    "#383D48"
+    "#E6EEE1",
+    "#B2E2B8",
+    "#74D3A7",
+    "#11C0A3",
+    "#00A59E",
+    "#0088A2",
+    "#1F6A9F",
+    "#424D7A",
+    "#3F3B46"
    ],
    "dark": [
-    "#333B31",
-    "#34533E",
-    "#2F6A58",
-    "#2D8178",
-    "#3B969A",
-    "#5BA8BC",
-    "#84B9D6",
-    "#AFCBE7",
-    "#D7DEEC"
+    "#343A30",
+    "#2A5633",
+    "#006F4C",
+    "#008570",
+    "#009A94",
+    "#00ADCD",
+    "#72B8F3",
+    "#B6C5F9",
+    "#E0DBEA"
    ]
   },
   "ember": {
    "hues": [
-    85,
-    40,
-    -25
+    80,
+    35,
+    -5
    ],
-   "use": "warm magnitude, a heat or a risk: ochre to terracotta to mauve",
+   "use": "warm magnitude, a heat or a risk: amber to coral to berry",
    "light": [
-    "#F1EADC",
-    "#E8CFB0",
-    "#DDB38E",
-    "#CF9777",
-    "#BC7D67",
-    "#A46662",
-    "#87545D",
-    "#664554",
-    "#443941"
+    "#F2EADD",
+    "#F5CB9E",
+    "#F2AA73",
+    "#E9895A",
+    "#D66C51",
+    "#BB5550",
+    "#994750",
+    "#733E4B",
+    "#46393E"
    ],
    "dark": [
     "#3D372C",
-    "#5B462B",
-    "#7A5533",
-    "#976344",
-    "#B2745F",
-    "#C98883",
-    "#D99FA9",
-    "#E2BBCB",
-    "#E7D9E3"
+    "#654216",
+    "#8B4B0A",
+    "#AE5423",
+    "#CC6349",
+    "#E27871",
+    "#EF939A",
+    "#F3B3C1",
+    "#EAD9DF"
    ]
   },
   "shore": {
    "hues": [
-    85,
-    140,
-    200
+    75,
+    135,
+    190
    ],
-   "use": "neutral-warm to cool magnitude: ochre to moss to teal",
+   "use": "neutral-warm to cool magnitude: amber to leaf to jade",
    "light": [
-    "#F1EADC",
-    "#DBD5AF",
-    "#BCC18E",
-    "#98AF77",
-    "#739C6A",
-    "#508864",
-    "#37725F",
-    "#2D5A54",
-    "#314041"
+    "#F3EADD",
+    "#E7D29A",
+    "#C7C068",
+    "#9BB149",
+    "#68A244",
+    "#348E4B",
+    "#007851",
+    "#0F5E4F",
+    "#31413F"
    ],
    "dark": [
-    "#3D372C",
-    "#514B2A",
-    "#5E6232",
-    "#657A45",
-    "#6A9362",
-    "#72AB85",
-    "#84C0AA",
-    "#A3D2CB",
-    "#D0E2E3"
+    "#3E372D",
+    "#5A480F",
+    "#676000",
+    "#687C00",
+    "#5F983A",
+    "#5AB26C",
+    "#68C79C",
+    "#91D8C6",
+    "#D0E3E1"
    ]
   }
  },
  "typography": {
-  "title": "Palatino Linotype",
-  "body": "Corbel",
+  "title": "Arial",
+  "body": "Arial",
   "mono": "Consolas",
   "latex": {
-   "title": "TeX Gyre Pagella (tgpagella)",
-   "body": "Lato (lato)",
+   "title": "TeX Gyre Heros (tgheros)",
+   "body": "TeX Gyre Heros (tgheros)",
    "engine": "any; lualatex or xelatex for fontspec"
   },
   "web": {
-   "title": "'Palatino Linotype', 'TeX Gyre Pagella', Palatino, serif",
-   "body": "Corbel, Lato, 'Segoe UI', sans-serif"
+   "title": "Arial, Helvetica, 'Liberation Sans', sans-serif",
+   "body": "Arial, Helvetica, 'Liberation Sans', sans-serif"
   }
  },
  "marks": {
-  "line_pt": 1.6,
+  "line_pt": 1.8,
   "thin_line_pt": 0.7,
-  "ring_pt": 1.2,
-  "marker_pt2": 28,
+  "ring_pt": 0.9,
+  "marker_pt2": 30,
+  "outline_pt": 0.9,
+  "corner_pt": 3,
   "bar_gap_px": 2,
-  "band_alpha": 0.55,
-  "grid_pt": 0.6,
+  "band_alpha": 0.7,
+  "grid_pt": 0.5,
   "dotted": [
    1,
    3
   ]
  },
  "sizes": {
-  "title": 13,
-  "subtitle": 9,
-  "panel_title": 9,
-  "unit_line": 7.5,
-  "axis_label": 9,
+  "title": 10,
+  "subtitle": 8,
+  "panel_title": 10,
+  "unit_line": 8,
+  "axis_label": 8,
   "tick": 8,
-  "annotation": 7.5,
-  "footer": 6.5
+  "annotation": 8,
+  "footer": 6
  }
 }

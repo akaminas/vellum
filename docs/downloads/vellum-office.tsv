@@ -1,115 +1,127 @@
 role	name	hex	R	G	B
 neutral	surface	#FFFFFF	255	255	255
-neutral	card	#FAF6EE	250	246	238
-neutral	grid	#E6E0D4	230	224	212
-neutral	rule	#C7C3BD	199	195	189
-neutral	muted	#8A857C	138	133	124
-neutral	secondary	#5A5650	90	86	80
-neutral	ink	#2A2825	42	40	37
-tone	teal	#419BA0	65	155	160
-tint	teal	#A5D5D7	165	213	215
-deep	teal	#004C50	0	76	80
-tone	terracotta	#A1644F	161	100	79
-tint	terracotta	#E8C0B2	232	192	178
-deep	terracotta	#613425	97	52	37
-tone	indigo	#415688	65	86	136
-tint	indigo	#BBCBEC	187	203	236
-deep	indigo	#304168	48	65	104
-tone	ochre	#806629	128	102	41
-tint	ochre	#DAC9A6	218	201	166
-deep	ochre	#533F0D	83	63	13
-tone	mauve	#AD78A1	173	120	161
-tint	mauve	#E0BFD8	224	191	216
-deep	mauve	#593351	89	51	81
-tone	moss	#567E4D	86	126	77
-tint	moss	#BAD3B4	186	211	180
-deep	moss	#2D4B27	45	75	39
+neutral	card	#F7F5FA	247	245	250
+neutral	grid	#E9E6EE	233	230	238
+neutral	rule	#C6C1CE	198	193	206
+neutral	muted	#6F6A7A	111	106	122
+neutral	secondary	#4F4A59	79	74	89
+neutral	ink	#231F2B	35	31	43
+fill	coral	#F4957D	244	149	125
+fill	jade	#2AC3BC	42	195	188
+fill	violet	#CDB2FF	205	178	255
+fill	amber	#D19945	209	153	69
+fill	leaf	#A8DC8C	168	220	140
+fill	berry	#E286AB	226	134	171
+tone	coral	#C6553A	198	85	58
+tint	coral	#FFDED5	255	222	213
+deep	coral	#772C1A	119	44	26
+tone	jade	#00A6A0	0	166	160
+tint	jade	#C5F0ED	197	240	237
+deep	jade	#005350	0	83	80
+tone	violet	#663E9E	102	62	158
+tint	violet	#EAE0FF	234	224	255
+deep	violet	#523779	82	55	121
+tone	amber	#C98700	201	135	0
+tint	amber	#F8E3C6	248	227	198
+deep	amber	#624000	98	64	0
+tone	leaf	#336700	51	103	0
+tint	leaf	#DAEED0	218	238	208
+deep	leaf	#2B5409	43	84	9
+tone	berry	#CC5C8D	204	92	141
+tint	berry	#FFDBE8	255	219	232
+deep	berry	#73294B	115	41	75
 status	good	#007835	0	120	53
 status	warning	#DAB327	218	179	39
 status	serious	#CA6719	202	103	25
 status	critical	#B02A2D	176	42	45
 
 dark mode
-neutral	surface	#2A2520	42	37	32
-neutral	card	#342F2A	52	47	42
-neutral	grid	#413C36	65	60	54
-neutral	rule	#5A544D	90	84	77
-neutral	muted	#A29E96	162	158	150
-neutral	secondary	#C9C4BB	201	196	187
-neutral	ink	#ECE7DF	236	231	223
-tone	teal	#8AE2E7	138	226	231
-tint	teal	#3F6C6E	63	108	110
-deep	teal	#BFEFF2	191	239	242
-tone	terracotta	#E8A68F	232	166	143
-tint	terracotta	#7D5A4E	125	90	78
-deep	terracotta	#FFDCD0	255	220	208
-tone	indigo	#8099CF	128	153	207
-tint	indigo	#556380	85	99	128
-deep	indigo	#D8E5FF	216	229	255
-tone	ochre	#E1C487	225	196	135
-tint	ochre	#706142	112	97	66
-deep	ochre	#F4E3BF	244	227	191
-tone	mauve	#B984AD	185	132	173
-tint	mauve	#76596F	118	89	111
-deep	mauve	#FBD9F2	251	217	242
-tone	moss	#93BD89	147	189	137
-tint	moss	#546B4F	84	107	79
-deep	moss	#D4EDCE	212	237	206
+neutral	surface	#1F1C26	31	28	38
+neutral	card	#2A2633	42	38	51
+neutral	grid	#37323F	55	50	63
+neutral	rule	#524C5E	82	76	94
+neutral	muted	#A29CAC	162	156	172
+neutral	secondary	#C9C4D1	201	196	209
+neutral	ink	#EFECF4	239	236	244
+fill	coral	#E88A73	232	138	115
+fill	jade	#1DBCB5	29	188	181
+fill	violet	#9578C7	149	120	199
+fill	amber	#A97416	169	116	22
+fill	leaf	#89BC6D	137	188	109
+fill	berry	#D2789D	210	120	157
+tone	coral	#FF9B81	255	155	129
+tint	coral	#563229	86	50	41
+deep	coral	#FFD7CC	255	215	204
+tone	jade	#22D2CA	34	210	202
+tint	jade	#104643	16	70	67
+deep	jade	#B4EFEA	180	239	234
+tone	violet	#A584DC	165	132	220
+tint	violet	#423656	66	54	86
+deep	violet	#E6DAFF	230	218	255
+tone	amber	#C78B28	199	139	40
+tint	amber	#4E3919	78	57	25
+deep	amber	#F9DCB6	249	220	182
+tone	leaf	#ABE48C	171	228	140
+tint	leaf	#304426	48	68	38
+deep	leaf	#D1EBC3	209	235	195
+tone	berry	#EA86AF	234	134	175
+tint	berry	#54313F	84	49	63
+deep	berry	#FFD4E3	255	212	227
 
 gradients, light mode, nine stops from the low end to the high end
-gradient	lagoon 1	#E4EFE2	228	239	226
-gradient	lagoon 2	#BADEC5	186	222	197
-gradient	lagoon 3	#8FCBB5	143	203	181
-gradient	lagoon 4	#66B6AC	102	182	172
-gradient	lagoon 5	#459FA4	69	159	164
-gradient	lagoon 6	#378598	55	133	152
-gradient	lagoon 7	#386C86	56	108	134
-gradient	lagoon 8	#3A536B	58	83	107
-gradient	lagoon 9	#383D48	56	61	72
-gradient	ember 1	#F1EADC	241	234	220
-gradient	ember 2	#E8CFB0	232	207	176
-gradient	ember 3	#DDB38E	221	179	142
-gradient	ember 4	#CF9777	207	151	119
-gradient	ember 5	#BC7D67	188	125	103
-gradient	ember 6	#A46662	164	102	98
-gradient	ember 7	#87545D	135	84	93
-gradient	ember 8	#664554	102	69	84
-gradient	ember 9	#443941	68	57	65
-gradient	shore 1	#F1EADC	241	234	220
-gradient	shore 2	#DBD5AF	219	213	175
-gradient	shore 3	#BCC18E	188	193	142
-gradient	shore 4	#98AF77	152	175	119
-gradient	shore 5	#739C6A	115	156	106
-gradient	shore 6	#508864	80	136	100
-gradient	shore 7	#37725F	55	114	95
-gradient	shore 8	#2D5A54	45	90	84
-gradient	shore 9	#314041	49	64	65
+gradient	lagoon 1	#E6EEE1	230	238	225
+gradient	lagoon 2	#B2E2B8	178	226	184
+gradient	lagoon 3	#74D3A7	116	211	167
+gradient	lagoon 4	#11C0A3	17	192	163
+gradient	lagoon 5	#00A59E	0	165	158
+gradient	lagoon 6	#0088A2	0	136	162
+gradient	lagoon 7	#1F6A9F	31	106	159
+gradient	lagoon 8	#424D7A	66	77	122
+gradient	lagoon 9	#3F3B46	63	59	70
+gradient	ember 1	#F2EADD	242	234	221
+gradient	ember 2	#F5CB9E	245	203	158
+gradient	ember 3	#F2AA73	242	170	115
+gradient	ember 4	#E9895A	233	137	90
+gradient	ember 5	#D66C51	214	108	81
+gradient	ember 6	#BB5550	187	85	80
+gradient	ember 7	#994750	153	71	80
+gradient	ember 8	#733E4B	115	62	75
+gradient	ember 9	#46393E	70	57	62
+gradient	shore 1	#F3EADD	243	234	221
+gradient	shore 2	#E7D29A	231	210	154
+gradient	shore 3	#C7C068	199	192	104
+gradient	shore 4	#9BB149	155	177	73
+gradient	shore 5	#68A244	104	162	68
+gradient	shore 6	#348E4B	52	142	75
+gradient	shore 7	#007851	0	120	81
+gradient	shore 8	#0F5E4F	15	94	79
+gradient	shore 9	#31413F	49	65	63
 
 gradients, dark mode, nine stops from the low end to the high end
-gradient	lagoon 1	#333B31	51	59	49
-gradient	lagoon 2	#34533E	52	83	62
-gradient	lagoon 3	#2F6A58	47	106	88
-gradient	lagoon 4	#2D8178	45	129	120
-gradient	lagoon 5	#3B969A	59	150	154
-gradient	lagoon 6	#5BA8BC	91	168	188
-gradient	lagoon 7	#84B9D6	132	185	214
-gradient	lagoon 8	#AFCBE7	175	203	231
-gradient	lagoon 9	#D7DEEC	215	222	236
+gradient	lagoon 1	#343A30	52	58	48
+gradient	lagoon 2	#2A5633	42	86	51
+gradient	lagoon 3	#006F4C	0	111	76
+gradient	lagoon 4	#008570	0	133	112
+gradient	lagoon 5	#009A94	0	154	148
+gradient	lagoon 6	#00ADCD	0	173	205
+gradient	lagoon 7	#72B8F3	114	184	243
+gradient	lagoon 8	#B6C5F9	182	197	249
+gradient	lagoon 9	#E0DBEA	224	219	234
 gradient	ember 1	#3D372C	61	55	44
-gradient	ember 2	#5B462B	91	70	43
-gradient	ember 3	#7A5533	122	85	51
-gradient	ember 4	#976344	151	99	68
-gradient	ember 5	#B2745F	178	116	95
-gradient	ember 6	#C98883	201	136	131
-gradient	ember 7	#D99FA9	217	159	169
-gradient	ember 8	#E2BBCB	226	187	203
-gradient	ember 9	#E7D9E3	231	217	227
-gradient	shore 1	#3D372C	61	55	44
-gradient	shore 2	#514B2A	81	75	42
-gradient	shore 3	#5E6232	94	98	50
-gradient	shore 4	#657A45	101	122	69
-gradient	shore 5	#6A9362	106	147	98
-gradient	shore 6	#72AB85	114	171	133
-gradient	shore 7	#84C0AA	132	192	170
-gradient	shore 8	#A3D2CB	163	210	203
-gradient	shore 9	#D0E2E3	208	226	227
+gradient	ember 2	#654216	101	66	22
+gradient	ember 3	#8B4B0A	139	75	10
+gradient	ember 4	#AE5423	174	84	35
+gradient	ember 5	#CC6349	204	99	73
+gradient	ember 6	#E27871	226	120	113
+gradient	ember 7	#EF939A	239	147	154
+gradient	ember 8	#F3B3C1	243	179	193
+gradient	ember 9	#EAD9DF	234	217	223
+gradient	shore 1	#3E372D	62	55	45
+gradient	shore 2	#5A480F	90	72	15
+gradient	shore 3	#676000	103	96	0
+gradient	shore 4	#687C00	104	124	0
+gradient	shore 5	#5F983A	95	152	58
+gradient	shore 6	#5AB26C	90	178	108
+gradient	shore 7	#68C79C	104	199	156
+gradient	shore 8	#91D8C6	145	216	198
+gradient	shore 9	#D0E3E1	208	227	225

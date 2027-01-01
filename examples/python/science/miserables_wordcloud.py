@@ -11,7 +11,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import re
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: Knuth, The Stanford GraphBase (1993), via vega-datasets 2.8.0"
 D = load_json("miserables.json")
@@ -36,7 +36,7 @@ RANK = [1 + int((W > W[i]).sum()) for i in ORDER]        # competition ranking: 
 def colour(V, rank):
     """Words are the marks here, so they carry colour. By rank, not by group: the claim is about who is most connected,
     and the dataset's groups would scatter six hues over dozens of small words that the eye then tries to read as
-    clusters the layout does not make. So: the top five (with ties) in teal (slot 1), ranks 6 to 20 in secondary text, the rest muted."""
+    clusters the layout does not make. So: the top five (with ties) in jade (slot 1), ranks 6 to 20 in secondary text, the rest muted."""
     return V.tone(0) if rank < TOP else V.secondary if rank < 20 else V.muted
 
 

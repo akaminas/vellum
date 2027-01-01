@@ -29,7 +29,7 @@
   "tool": "matplotlib",
   "data": "Palmer penguins, Gorman, Williams and Fraser (2014), Palmer Station LTER, via vega-datasets 2.8.0 (CC0)",
   "script": "examples/python/threed/penguins_3d.py",
-  "alt": "A 3D scatter of beak length, beak depth and flipper length for 342 penguins of three species (Adelie teal, Chinstrap terracotta, Gentoo indigo), with two 2D projections. Assigned to the nearest species mean, 97 % of birds are placed correctly with all three measurements, 94 % with beak length and depth, 80 % with beak depth and flipper length, where Adelie and Chinstrap overlap.",
+  "alt": "A 3D scatter of beak length, beak depth and flipper length for 342 penguins of three species (Adelie jade, Chinstrap coral, Gentoo violet), with two 2D projections. Assigned to the nearest species mean, 97 % of birds are placed correctly with all three measurements, 94 % with beak length and depth, 80 % with beak depth and flipper length, where Adelie and Chinstrap overlap.",
   "note": "Separation: nearest-centroid rule on z-scored measurements, resubstitution (no hold-out). 3D 0.971; beak length × depth 0.936; beak depth × flipper 0.795.",
   "files": {
    "light": "figures/threed/penguins_scatter3d_light.png",

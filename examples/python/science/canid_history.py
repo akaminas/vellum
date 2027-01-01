@@ -29,9 +29,9 @@ def M(k): return float(P["m" + k]["raw_x1e4"])
 LEAF = {"BOX": 0.00, "BSJ": 0.55, "DNG": 1.10, "CHW": 2.05, "ISW": 3.25, "CRW": 4.75, "GLJ": 6.35}
 NAME = {"BOX": "Boxer", "BSJ": "Basenji", "DNG": "Dingo", "CHW": "Chinese\nwolf", "ISW": "Israeli\nwolf",
         "CRW": "Croatian\nwolf", "GLJ": "Golden\njackal"}
-FAMILY = {"BOX": "teal", "BSJ": "teal", "DNG": "teal", "ancDOG1": "teal", "ancDOG": "teal",
-          "CHW": "ochre", "ISW": "ochre", "CRW": "ochre", "ancWLF1": "ochre", "ancWLF": "ochre",
-          "GLJ": "terracotta", "ancDW": None, "root": None}
+FAMILY = {"BOX": "jade", "BSJ": "jade", "DNG": "jade", "ancDOG1": "jade", "ancDOG": "jade",
+          "CHW": "amber", "ISW": "amber", "CRW": "amber", "ancWLF1": "amber", "ancWLF": "amber",
+          "GLJ": "coral", "ancDW": None, "root": None}
 SPLIT = {"ancDOG1": ("BOX", "BSJ", "ancDOG1"), "ancDOG": ("ancDOG1", "DNG", "ancDOG"),
          "ancWLF1": ("CHW", "ISW", "ancWLF1"), "ancWLF": ("ancWLF1", "CRW", "ancWLF"),
          "ancDW": ("ancDOG", "ancWLF", "ancDW"), "root": ("ancDW", "GLJ", "root")}

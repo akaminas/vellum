@@ -12,10 +12,11 @@ Usage
     V.title(fig, "The claim, in one sentence", "unit line or settings", "source and git stamp")
     V.panel(ax, "a", "The claim of this panel", unit="morphospecies")
     V.endlabel(ax, x_end, y_end, "series name")
-    V.dot(ax, x, y, V.tone(1))        # marker with a surface ring
+    V.dot(ax, x, y, V.fill(1))        # marker with a deep outline of its hue
+    V.finish(fig)                     # outlines every remaining filled shape
     fig.savefig("figure.pdf")
 
-Rules the helpers enforce: title left aligned, a unit line instead of a rotated y label, no top or right spine,
+Rules the helpers enforce: title left aligned in bold sans, filled shapes outlined in their own deep step (finish), a unit line instead of a rotated y label, no top or right spine,
 hairline grid on y only, direct end labels, markers ringed in the surface colour, a footer with the source.
 """
 import json, os
@@ -30,7 +31,7 @@ SPEC = json.load(open(os.path.join(HERE, "vellum.json"), encoding="utf-8"))
 
 # figure widths in inches: single column, double column, slide, poster panel
 SIZES = {"single": (3.5, 2.5), "single_tall": (3.5, 3.2), "double": (7.2, 2.8), "double_tall": (7.2, 4.6),
-         "slide": (10.0, 5.2), "slide_half": (4.9, 5.2), "poster": (12.0, 7.0), "square": (3.5, 3.5)}
+         "journal_1col": (3.54, 2.6), "journal_2col": (7.09, 3.4), "slide": (10.0, 5.2), "slide_half": (4.9, 5.2), "poster": (12.0, 7.0), "square": (3.5, 3.5)}
 
 
 class Vellum:
@@ -41,11 +42,13 @@ class Vellum:
         self.surface, self.card, self.grid, self.rule = N["surface"], N["card"], N["grid"], N["rule"]
         self.muted, self.secondary, self.ink = N["muted"], N["secondary"], N["ink"]
         self.names = SPEC["order"]
-        self._tone, self._tint, self._deep = M["tone"], M["tint"], M["deep"]
+        self._tone, self._fill, self._tint, self._deep = M["tone"], M["fill"], M["tint"], M["deep"]
         self.sequential, self.diverging, self.status = M["sequential"], M["diverging"], M["status"]
         self.title_font, self.body_font, self.mono_font = SPEC["typography"]["title"], SPEC["typography"]["body"], SPEC["typography"]["mono"]
+        self.title_font = self.fonts()[0]            # the face actually installed, so titles never fall back silently
         mk = SPEC["marks"]; self.lw, self.thin, self.band_alpha = mk["line_pt"] * scale, mk["thin_line_pt"] * scale, mk["band_alpha"]
         self.dotted = (0, tuple(mk["dotted"]))
+        self.outline, self.ring, self.corner = mk["outline_pt"] * scale, mk["ring_pt"] * scale, mk["corner_pt"] * scale
         self.sz = {k: v * scale for k, v in SPEC["sizes"].items()}
 
     # ---- colours by job
@@ -53,20 +56,23 @@ class Vellum:
         return self.names.index(k) if isinstance(k, str) else k
 
     def tone(self, k=0): return self._tone[self._idx(k)]
+    def fill(self, k=0): return self._fill[self._idx(k)]
     def tint(self, k=0): return self._tint[self._idx(k)]
     def deep(self, k=0): return self._deep[self._idx(k)]
     def tones(self, n=None): return self._tone[:n] if n else list(self._tone)
     def tints(self, n=None): return self._tint[:n] if n else list(self._tint)
 
-    def cmap(self, family="teal"):
+    def fills(self, n=None): return self._fill[:n] if n else list(self._fill)
+
+    def cmap(self, family="jade"):
         """Sequential colormap of one hue family, surface to deep."""
         return LinearSegmentedColormap.from_list(f"vellum_{family}", [self.surface] + self.sequential[family])
 
     def cmap_div(self):
-        """Diverging colormap, terracotta to teal through a neutral midpoint."""
+        """Diverging colormap, coral to jade through a neutral midpoint."""
         return LinearSegmentedColormap.from_list("vellum_div", self.diverging)
 
-    def listed(self, family="teal", n=7):
+    def listed(self, family="jade", n=7):
         return ListedColormap(self.sequential[family][:n])
 
     # ---- rcParams
@@ -75,7 +81,7 @@ class Vellum:
         for every text it draws with a missing face."""
         from matplotlib import font_manager
         have = {f.name for f in font_manager.fontManager.ttflist}
-        return [f for f in (self.body_font, "Lato", "Segoe UI") if f in have] + ["DejaVu Sans"]
+        return [f for f in (self.body_font, "Helvetica", "Liberation Sans", "TeX Gyre Heros") if f in have] + ["DejaVu Sans"]
 
     def rc(self):
         plt.rcdefaults()
@@ -108,7 +114,8 @@ class Vellum:
     # ---- anatomy helpers
     def title(self, fig, title, subtitle=None, source=None, x=0.02):
         """Claim title in the serif face, subtitle in muted text, footer with the source. Leaves room with top=0.80, bottom=0.14."""
-        fig.text(x, 0.985, title, fontsize=self.sz["title"], fontfamily=self.title_font, color=self.ink, va="top", ha="left")
+        fam = self.fonts()
+        fig.text(x, 0.985, title, fontsize=self.sz["title"], fontfamily=fam, fontweight="bold", color=self.ink, va="top", ha="left")
         if subtitle:
             # the subtitle sits one title height plus a gap below the title, whatever the figure height
             y_sub = 0.985 - (self.sz["title"] / 72) * 1.45 / fig.get_size_inches()[1]
@@ -150,15 +157,68 @@ class Vellum:
         ax.annotate(text, xy, xytext=xytext, textcoords="offset points", fontsize=self.sz["annotation"], color=self.ink,
                     arrowprops=dict(arrowstyle="-", color=self.muted, lw=0.6 * self.scale, shrinkB=4 * self.scale), **kw)
 
-    def dot(self, ax, x, y, color=None, s=None, z=4, ring=None):
-        """Marker ringed in the surface colour so it stays legible where it crosses a line.
-        s: area in pt² (default marker_pt2, scaled); ring: ring width in pt (default ring_pt, scaled), e.g. 1.0 for a paper figure."""
-        ax.scatter(x, y, s=s or SPEC["marks"]["marker_pt2"] * self.scale ** 2, color=color or self.tone(0), edgecolor=self.surface,
-                   linewidth=ring if ring is not None else SPEC["marks"]["ring_pt"] * self.scale, zorder=z)
+    def dot(self, ax, x, y, color=None, s=None, z=4, ring=None, edge=None):
+        """Marker with an outline in the deep step of its own hue (the surface colour for a colour outside the palette).
+        s: area in pt² (default marker_pt2, scaled); ring: outline width in pt (default ring_pt, scaled)."""
+        color = color or self.fill(0)
+        ax.scatter(x, y, s=s or SPEC["marks"]["marker_pt2"] * self.scale ** 2, color=color, edgecolor=edge or self.edge_of(color),
+                   linewidth=ring if ring is not None else self.ring, zorder=z)
+
+    # ---- the outline rule
+    def _family_of(self, colour):
+        """(family index, step) of a palette colour given in any matplotlib form, or None."""
+        h = matplotlib.colors.to_hex(colour).upper()
+        for step, row in (("fill", self._fill), ("tone", self._tone), ("tint", self._tint)):
+            if h in row: return row.index(h), step
+        return None
+
+    def edge_of(self, colour):
+        """The outline colour of a filled shape: the deep step of its family, else the surface colour."""
+        hit = self._family_of(colour)
+        return self._deep[hit[0]] if hit else self.surface
+
+    def finish(self, fig, max_points=400, min_area=12.0):
+        """Apply the outline rule to a finished matplotlib figure, in place. Call it just before saving.
+
+        Bars, wedges and other patches filled with a palette colour get a deep outline of the same hue; bars and markers
+        drawn in a tone take the brighter fill step. Markers are outlined only when they are at least `min_area` pt²
+        and their collection has at most `max_points` points: outlines on a dense cloud hide its density. Translucent
+        shapes (bands) and shapes that already have an edge colour of their own are left alone."""
+        from matplotlib.collections import PathCollection
+        from matplotlib.patches import Patch, Rectangle, Wedge
+        from matplotlib.colors import to_hex, to_rgba
+        surface = self.surface.upper()
+
+        def free(edge):      # no edge of its own: invisible, or a gap in the surface colour
+            return len(edge) == 0 or edge[3] == 0 or to_hex(edge).upper() == surface
+
+        for art in fig.findobj(Patch):
+            face, edge = art.get_facecolor(), art.get_edgecolor()
+            if face[3] < 0.5 or (art.get_alpha() or 1) < 0.5 or not (free(edge) or art.get_linewidth() == 0): continue
+            hit = self._family_of(face)
+            if not hit: continue
+            k, step = hit
+            if step == "tone" and isinstance(art, (Rectangle, Wedge)): art.set_facecolor(to_rgba(self._fill[k], face[3]))
+            art.set_edgecolor(self._deep[k]); art.set_linewidth(self.outline)
+        for art in fig.findobj(PathCollection):
+            faces, n = art.get_facecolors(), len(art.get_offsets())
+            sizes = art.get_sizes()
+            if not len(faces) or n > max_points or not len(sizes) or np.median(sizes) < min_area: continue
+            if (art.get_alpha() or 1) < 0.5: continue
+            edges = art.get_edgecolors()
+            hits = [self._family_of(f) for f in faces]
+            if not all(hits): continue
+            # an edge equal to the face is matplotlib's default, not a choice
+            if not all(free(e) or np.allclose(e, faces[i % len(faces)]) for i, e in enumerate(edges)): continue
+            art.set_edgecolor([self._deep[k] for k, _ in hits])
+            art.set_facecolor([to_rgba(self._fill[k] if step == "tone" else matplotlib.colors.to_hex(f), f[3])
+                               for (k, step), f in zip(hits, faces)])
+            art.set_linewidth(self.ring)
+        return fig
 
     def reference(self, ax, y=None, x=None, text=None, color=None):
         """A reference line (a bound, a prediction) as a thin dotted line with its label at the right end."""
-        c = color or self.tone("ochre")
+        c = color or self.tone("amber")
         d = 4 * self.scale
         if y is not None:
             ax.axhline(y, color=c, lw=self.thin, ls=self.dotted)
@@ -189,9 +249,22 @@ class Vellum:
         cb.set_label(label, color=self.muted, fontsize=self.sz["unit_line"])
         return cb
 
-    def bars(self, ax, x, h, color=None, width=0.6, **kw):
-        """Bars with the surface gap built in (the width leaves air) and no edge stroke."""
-        return ax.bar(x, h, width=width, color=color or self.tone(0), edgecolor="none", **kw)
+    def bars(self, ax, x, h, color=None, width=0.6, edge=None, **kw):
+        """Bars in the fill step with a deep outline of the same hue. Corners stay square: a rounded end hides the value."""
+        color = color or self.fill(0)
+        kw.setdefault("linewidth", self.outline)
+        return ax.bar(x, h, width=width, color=color, edgecolor=edge or self.edge_of(color), **kw)
+
+    def box(self, ax, xy, width, height, family=None, text=None, **kw):
+        """A rounded diagram container: tint with a deep outline of one family (card with a rule outline if family is None),
+        its label centred in ink. Drawn in data coordinates; use it for schematics, never for data."""
+        from matplotlib.patches import FancyBboxPatch
+        face, edge = (self.card, self.rule) if family is None else (self.tint(family), self.deep(family))
+        patch = FancyBboxPatch(xy, width, height, boxstyle=f"round,pad=0,rounding_size={min(width, height) * 0.18}",
+                               facecolor=face, edgecolor=edge, linewidth=self.outline, **kw)
+        ax.add_patch(patch)
+        if text: ax.text(xy[0] + width / 2, xy[1] + height / 2, text, ha="center", va="center", fontsize=self.sz["annotation"], color=self.ink)
+        return patch
 
     # ---- gradients (multi-hue sequential scales; see "Vellum - colour gradients")
     def gradient(self, name="lagoon", n=9):
@@ -237,7 +310,7 @@ class Vellum:
     def surface3d(self, ax, X, Y, Z, cmap=None, floor=True, levels=7, **kw):
         """A flat-shaded surface coloured by height (the colour repeats the z value), no mesh lines, with contour lines on the floor.
         The surface layer is rasterised so a PDF stays small and the text stays vector."""
-        cm = cmap or self.cmap("teal")
+        cm = cmap or self.cmap("jade")
         surf = ax.plot_surface(X, Y, Z, cmap=cm, linewidth=0, antialiased=False, shade=False, rstride=1, cstride=1, rasterized=True, **kw)
         if floor:
             zmin = float(np.min(Z)) - 0.06 * float(np.ptp(Z))
@@ -255,11 +328,11 @@ class Vellum:
         from matplotlib.patches import Rectangle
         for k, nm in enumerate(self.names):
             x = 0.3 + k * 1.12
-            for row, col in enumerate((self.tint(k), self.tone(k), self.deep(k))):
-                y = 1.75 - row * 0.5
-                ax.add_patch(Rectangle((x, y), 1.0, 0.42, facecolor=col, edgecolor="none"))
-                ax.text(x + 0.05, y + 0.06, col, fontsize=6.5, color=self.deep(k) if row == 0 else (self.surface if self.mode == "light" else self.ink) if row == 1 else (self.surface if self.mode == "light" else self.surface))
-            ax.text(x, 2.23, nm, fontsize=8, color=self.ink, va="bottom")
+            for row, col in enumerate((self.tint(k), self.fill(k), self.tone(k), self.deep(k))):
+                y = 1.85 - row * 0.4
+                ax.add_patch(Rectangle((x, y), 1.0, 0.34, facecolor=col, edgecolor="none"))
+                ax.text(x + 0.05, y + 0.06, col, fontsize=6.5, color=self.ink if row < 2 else self.surface)
+            ax.text(x, 2.25, nm, fontsize=8, color=self.ink, va="bottom")
         for k, (nm, col) in enumerate(self.status.items()):
             x = 0.3 + k * 0.6
             ax.add_patch(Rectangle((x, 0.3), 0.5, 0.3, facecolor=col, edgecolor="none")); ax.text(x, 0.65, nm, fontsize=6.5, color=self.muted)

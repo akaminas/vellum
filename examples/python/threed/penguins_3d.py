@@ -9,14 +9,14 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 from matplotlib import patheffects as pe
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: Gorman, Williams and Fraser (2014), Palmer Station LTER, via vega-datasets 2.8.0 (CC0)"
 KEYS = ("Beak Length (mm)", "Beak Depth (mm)", "Flipper Length (mm)")
 NAMES = ("beak length", "beak depth", "flipper length")
 ROWS = penguins()
 X = np.array([[r[k] for k in KEYS] for r in ROWS], float)
-SP = np.array([r["Species"] for r in ROWS]); SPECIES = ("Adelie", "Chinstrap", "Gentoo")      # slot order: teal, terracotta, indigo
+SP = np.array([r["Species"] for r in ROWS]); SPECIES = ("Adelie", "Chinstrap", "Gentoo")      # slot order: jade, coral, violet
 assert set(SP) == set(SPECIES) and len(X) <= 500
 
 
@@ -98,8 +98,8 @@ META = dict(
     kind="3d", form="3D scatter with 2D twins", medium="paper", tool="matplotlib",
     data="Palmer penguins, Gorman, Williams and Fraser (2014), Palmer Station LTER, via vega-datasets 2.8.0 (CC0)",
     script=rel(__file__),
-    alt=f"A 3D scatter of beak length, beak depth and flipper length for {len(X)} penguins of three species (Adelie teal, Chinstrap "
-        f"terracotta, Gentoo indigo), with two 2D projections. Assigned to the nearest species mean, {pct(ACC3)} of birds are placed correctly "
+    alt=f"A 3D scatter of beak length, beak depth and flipper length for {len(X)} penguins of three species (Adelie jade, Chinstrap "
+        f"coral, Gentoo violet), with two 2D projections. Assigned to the nearest species mean, {pct(ACC3)} of birds are placed correctly "
         f"with all three measurements, {pct(ACC_B)} with beak length and depth, {pct(ACC_C)} with beak depth and flipper length, where Adelie "
         f"and Chinstrap overlap.",
     note=f"Separation: nearest-centroid rule on z-scored measurements, resubstitution (no hold-out). 3D {ACC3:.3f}; beak length × depth "

@@ -1,5 +1,5 @@
 """treemap.py: what the United States burns as petroleum products in 2025, as a treemap: each rectangle's area is the barrels a
-day supplied, laid out by the squarified algorithm, the leading product in terracotta. Data: data/eia_petroleum.csv (EIA
+day supplied, laid out by the squarified algorithm, the leading product in coral. Data: data/eia_petroleum.csv (EIA
 Monthly Energy Review, table 3.5), written by examples/python/science/fetch_eia_petroleum.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -55,11 +55,11 @@ def draw(V):
         ax.add_patch(Rectangle((x, y), w, h, fc=V.tone(1 if i == 0 else [0, 2, 3, 5, 4][i - 1]), ec=V.surface, lw=3, zorder=2))
         fs = V.sz["annotation"]
         small = w < 16 or h < 9
-        ax.text(x + 1.4, y + h - 1.6, name, ha="left", va="top", fontsize=fs, color=V.surface if V.mode == "light" else V.card,
+        ax.text(x + 1.4, y + h - 1.6, name, ha="left", va="top", fontsize=fs, color=V.ink if V.mode == "light" else V.surface,
                 fontweight="bold", wrap=True) if not small else None
         if not small:
             ax.text(x + 1.4, y + h - 5.4, f"{v:.1f} million, {v / TOTAL * 100:.0f} %", ha="left", va="top", fontsize=fs,
-                    color=V.surface if V.mode == "light" else V.card)
+                    color=V.ink if V.mode == "light" else V.surface)
         else:
             ax.annotate(f"{name}, {v:.1f} million", (x + w, y + h), xytext=(0, 5), textcoords="offset points", ha="right", va="bottom",
                         fontsize=V.sz["annotation"], color=V.ink, annotation_clip=False)

@@ -1,16 +1,16 @@
 % vellum-twin.sty: what every LaTeX example shares. Fonts, packages, the switch between the light and the dark twin,
-% the anatomy sizes from vellum.json (via data/vellum_sizes.tex), Lato tick labels with a true minus, and the footer.
+% the anatomy sizes from vellum.json (via data/vellum_sizes.tex), Heros tick labels with a true minus, and the footer.
 % One .tex file makes both twins: `lualatex x.tex` draws the light twin, `lualatex -jobname=x_dark x.tex` the dark one.
-% In a figure, write every colour as <name>\vD (vInk\vD, vteal\vD): \vD is empty in the light twin and D in the dark twin,
-% so the dark twin uses the package's dark names (vInkD, vtealD) and nothing is recoloured by hand.
+% In a figure, write every colour as <name>\vD (vInk\vD, vjade\vD): \vD is empty in the light twin and D in the dark twin,
+% so the dark twin uses the package's dark names (vInkD, vjadeD) and nothing is recoloured by hand.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{vellum-twin}[Vellum examples: fonts and the twin switch]
 \RequirePackage{fontspec}
-\setmainfont{TeX Gyre Pagella}                       % the claim
-\setsansfont{Lato}                                   % everything else
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}                       % the claim
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}                                   % everything else
 \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}{}   % file names, where a figure shows them
 \RequirePackage{unicode-math}
-\setmathfont{TeX Gyre Pagella Math}                  % the document's maths font; variable names are italic maths
+\IfFontExistsTF{Fira Math}{\setmathfont{Fira Math}}{\setmathfont{NotoSansMath-Regular.ttf}}                  % the document's maths font; variable names are italic maths
 \RequirePackage{tikz}
 \usetikzlibrary{positioning, calc}
 \RequirePackage{pgfplots}
@@ -24,7 +24,7 @@
 \ifvdark\def\vD{D}\else\def\vD{}\fi
 
 % ---- type sizes of the anatomy (vellum.json "sizes")
-\newcommand\vTitleFont{\rmfamily\fontsize{\vSizeTitle}{\vSkipTitle}\selectfont}       % the claim, in Pagella
+\newcommand\vTitleFont{\sffamily\bfseries\fontsize{\vSizeTitle}{\vSkipTitle}\selectfont}       % the claim, in Heros
 \newcommand\vSubtitleFont{\sffamily\fontsize{\vSizeSubtitle}{\vSkipSubtitle}\selectfont}
 \newcommand\vLabelFont{\sffamily\fontsize{\vSizeAxis}{\vSkipAxis}\selectfont}         % axis names, box text
 \newcommand\vTickFont{\sffamily\fontsize{\vSizeTick}{\vSkipTick}\selectfont}

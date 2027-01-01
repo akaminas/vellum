@@ -1,7 +1,7 @@
 """anatomy_specimen.py: an annotated specimen of a Vellum line figure, its eleven parts numbered in the margin.
 
 The specimen is a real figure: period life expectancy of four continents, 1950-2023 (Our World in Data), with a band for
-the middle half of Asian countries (countries placed on continents by Natural Earth), a dotted ochre reference line at the
+the middle half of Asian countries (countries placed on continents by Natural Earth), a dotted amber reference line at the
 world's 1950 level, end labels (pushed apart with a leader where they would collide) and a quiet note. Numbered callouts
 in the secondary colour with 0.5 pt muted leaders point at each part from the margin; the key (number, part, rule) is
 written into the manifest under "parts" for the site to print beside the image.
@@ -10,12 +10,12 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 from matplotlib.patches import Circle
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: UN WPP (2024) and others, processed by Our World in Data (CC BY 4.0); continents: Natural Earth"
 W, H = 7.2, 4.6
 SZ, MK = vellum.SPEC["sizes"], vellum.SPEC["marks"]
-REGIONS = ("Asia", "Africa", "Americas", "Europe")            # slot order: teal, terracotta, indigo, ochre
+REGIONS = ("Asia", "Africa", "Americas", "Europe")            # slot order: jade, coral, violet, amber
 ROWS = load_csv("owid-life-expectancy.csv")
 series = lambda e: np.array(sorted((int(r["Year"]), float(r["Life expectancy"])) for r in ROWS if r["Entity"] == e and int(r["Year"]) >= 1950))
 SERIES = {r: series(r) for r in REGIONS}
@@ -42,15 +42,15 @@ def asia_band():
 YEARS, LO, HI, N_ASIA = asia_band()
 
 PARTS = [
-    f"1 · claim title · a sentence with a verb, Palatino {SZ['title']:g} pt in ink, top left",
-    f"2 · subtitle · what, where, when, Corbel {SZ['subtitle']:g} pt in muted, one title height below the claim",
+    f"1 · claim title · a sentence with a verb, Arial {SZ['title']:g} pt in ink, top left",
+    f"2 · subtitle · what, where, when, Arial {SZ['subtitle']:g} pt in muted, one title height below the claim",
     f"3 · unit line · the quantity and unit above the y axis, {SZ['unit_line']:g} pt muted, never a rotated label",
     f"4 · hairline grid · horizontal only, {MK['grid_pt']:g} pt in the grid colour, behind the data",
     "5 · bottom spine · 0.8 pt in the grid colour; no top, left or right spine and no tick marks",
     f"6 · ringed end dot · {MK['marker_pt2']:g} pt² in the tone with a {MK['ring_pt']:g} pt ring in the surface colour",
     f"7 · direct end label · {SZ['annotation']:g} pt in ink beside the dot; pushed apart with a 0.5 pt muted leader when labels collide",
     f"8 · band · the tint at {MK['band_alpha']:g} opacity, no edge, explained by a quiet note",
-    f"9 · reference line · {MK['thin_line_pt']:g} pt dotted ({MK['dotted'][0]:g} on {MK['dotted'][1]:g} off) in ochre, labelled at its right end in muted",
+    f"9 · reference line · {MK['thin_line_pt']:g} pt dotted ({MK['dotted'][0]:g} on {MK['dotted'][1]:g} off) in amber, labelled at its right end in muted",
     f"10 · quiet note · {SZ['annotation']:g} pt muted, inside the plot where the data are not",
     f"11 · footer · source, script and git stamp, {SZ['footer']:g} pt muted, bottom left",
 ]

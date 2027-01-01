@@ -368,7 +368,7 @@ def twin():
     out = ""
     for k, r in enumerate((32, 24, 16, 8)):
         out += f'<circle cx="46" cy="54" r="{r}" style="fill:var(--v-lagoon-{3 + 2 * k});stroke:var(--v-surface);stroke-width:1.2"/>'
-    return out + dot(46, 54, 3.6, "var(--v-terracotta)")
+    return out + dot(46, 54, 3.6, "var(--v-coral)")
 
 
 def dualaxis():
@@ -386,32 +386,32 @@ def wordcloud():
 
 # family, colour family, anchor on forms.html, [(label, icon, href or None)]
 ROWS = [
-    ("Distribution", "ochre", "distribution", [("Violin", violin, "forms/violin"), ("Density", density, "forms/density"), ("Histogram", histogram, "forms/histogram"),
+    ("Distribution", "amber", "distribution", [("Violin", violin, "forms/violin"), ("Density", density, "forms/density"), ("Histogram", histogram, "forms/histogram"),
         ("Box plot", boxplot, "forms/boxplot"), ("Ridgeline", ridgeline, "science/penguins_distributions"), ("Beeswarm", beeswarm, "forms/beeswarm")]),
     ("Relation", "grey", "relation", [("Scatter", scatter, "science/penguins_scatter"), ("Heat map", heatmap, "science/disasters_heat"),
         ("Correlogram", correlogram, "science/cars_correlogram"), ("Bubble", bubble, "forms/bubble"), ("Connected scatter", connected, "science/driving_connected"),
         ("2D density", hexbin, "forms/hexbin")]),
-    ("Comparison and ranking", "moss", "compare", [("Bar", barh, "forms/bar"), ("Lollipop", lollipop, "forms/lollipop"), ("Dot plot", dotplot, "report/report_dotplot"),
+    ("Comparison and ranking", "leaf", "compare", [("Bar", barh, "forms/bar"), ("Lollipop", lollipop, "forms/lollipop"), ("Dot plot", dotplot, "report/report_dotplot"),
         ("Dumbbell", dumbbell, "report/report_dotplot"), ("Slope", slope, "science/life_slope"), ("Bump", bump, "forms/bump"),
         ("Word cloud", wordcloud, "science/miserables_wordcloud")]),
-    ("Part of a whole", "terracotta", "whole", [("Stacked bar", stackedbar, "forms/stackedbar"), ("Waffle", waffle, "infographic/story"),
+    ("Part of a whole", "coral", "whole", [("Stacked bar", stackedbar, "forms/stackedbar"), ("Waffle", waffle, "infographic/story"),
         ("Treemap", treemap, "forms/treemap"), ("Pie", pie, "forms/pie"), ("Doughnut", doughnut, "forms/doughnut")]),
-    ("Change over time", "indigo", "time", [("Line", lines, "science/co2_keeling"), ("Line with a band", band, "report/report_projection"),
+    ("Change over time", "violet", "time", [("Line", lines, "science/co2_keeling"), ("Line with a band", band, "report/report_projection"),
         ("Area", shrunk(area), "forms/area"), ("Stacked area", shrunk(stackedarea), "science/population_stacked"), ("Streamgraph", stream, "forms/streamgraph"),
         ("Small multiples", multiples, "science/life_small_multiples"),
         ("Second y axis", dualaxis, "science/driving_dual_axis")]),
-    ("Maps", "mauve", "maps", [("Choropleth", choropleth, "report/report_choropleth"), ("Bubble map", bubblemap, "forms/bubblemap"),
+    ("Maps", "berry", "maps", [("Choropleth", choropleth, "report/report_choropleth"), ("Bubble map", bubblemap, "forms/bubblemap"),
         ("Tile map", tilemap, "forms/tilemap")]),
-    ("Flow, trees and networks", "teal", "networks", [("Tree", tree, "science/primates_tree"), ("Network", network, "science/miserables_network"),
+    ("Flow, trees and networks", "jade", "networks", [("Tree", tree, "science/primates_tree"), ("Network", network, "science/miserables_network"),
         ("Sankey", sankey, "science/petroleum_sankey"), ("Chord", chord, "forms/chord")]),
     ("3D plotting", "lagoon", "threed", [("Surface", surface, "threed/landscape_surface"), ("3D scatter", scatter3d, "threed/penguins_scatter3d"),
         ("Pseudo-3D", twin, "threed/landscape_surface")]),
 ]
 
 
-TOOLS = [("vellum.json", "teal", "{ }", "source"), ("vellum.py", "indigo", "py", "matplotlib"),
-         ("vellum.R", "moss", "R", "ggplot2"), ("vellum-colors.sty", "ochre", "TeX", "LaTeX"),
-         ("vellum.css", "mauve", "css", "web"), ("vellum-web.js", "terracotta", "js", "SVG"),
+TOOLS = [("vellum.json", "jade", "{ }", "source"), ("vellum.py", "violet", "py", "matplotlib"),
+         ("vellum.R", "leaf", "R", "ggplot2"), ("vellum-colors.sty", "amber", "TeX", "LaTeX"),
+         ("vellum.css", "berry", "css", "web"), ("vellum-web.js", "coral", "js", "SVG"),
          ("vellum-office.tsv", "grey", "tsv", "Office")]
 
 
@@ -419,7 +419,7 @@ def family_vars(fam):
     if fam == "grey":
         return "--ic:var(--v-secondary);--ic-tint:var(--v-grid);--ic-deep:var(--v-ink)"
     if fam == "lagoon":
-        return "--ic:var(--v-teal);--ic-tint:var(--v-card);--ic-deep:var(--v-indigo)"
+        return "--ic:var(--v-jade);--ic-tint:var(--v-card);--ic-deep:var(--v-violet)"
     return f"--ic:var(--v-{fam});--ic-tint:var(--v-{fam}-tint);--ic-deep:var(--v-{fam}-deep)"
 
 
@@ -442,7 +442,7 @@ def index(by_id=None, link_prefix=""):
                 href = f"{link_prefix}forms.html#{anchor}"
             out.append(f'<li><a class="fi-item" href="{href}">{disc(fn, label)}<span class="fi-label">{label}</span></a></li>')
         out.append("</ul></section>")
-    out.append(f'<section class="fi-row" style="{family_vars("teal")}"><h3 class="fi-name"><span class="fi-key"></span>The style files</h3><ul class="fi-items fi-hexes">')
+    out.append(f'<section class="fi-row" style="{family_vars("jade")}"><h3 class="fi-name"><span class="fi-key"></span>The style files</h3><ul class="fi-items fi-hexes">')
     for fn, fam, glyph, use in TOOLS:
         out.append(f'<li><a class="fi-item" href="{link_prefix}downloads/{fn}" style="{family_vars(fam)}">'
                    f'<span class="ic-hex"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'

@@ -11,7 +11,7 @@
   "data": "UN World Population Prospects (2024), Human Mortality Database (2024), Zijdeman and Ribeira da Silva (2015), Riley (2005); processed by Our World in Data, downloaded 2026-10-12; CC BY 4.0. Natural Earth v5.1.2 (outlines, UN regions, population estimates), public domain",
   "script": "examples/python/infographic/make_infographics.py",
   "alt": "World life expectancy fell 1.7 years in 2020–21, from 72.6 to 70.9 years, the deepest fall since 1960; by 2023 it reached a record 73.2 years.",
-  "words": 501,
+  "words": 497,
   "note": "One story, three formats: every number is computed from the data files by the script, nothing typed.",
   "files": {
    "light": "media/infographic/story.png",

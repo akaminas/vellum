@@ -11,7 +11,7 @@ from _common import *
 from matplotlib.patches import Rectangle
 sys.path.insert(0, os.path.join(REPO, "generators"))
 import colorlab as CL
-import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the Lato fallback is not installed
+import logging; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # some fallback faces are not installed
 
 SOURCE = "Data: UN WPP (2024) and others, processed by Our World in Data (CC BY 4.0); simulation: generators/colorlab.py"
 W, H = 7.2, 4.35

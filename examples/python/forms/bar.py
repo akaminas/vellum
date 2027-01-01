@@ -25,7 +25,7 @@ def draw(V):
     n = len(ITEMS)
     for i, (name, v) in enumerate(ITEMS):
         y = n - 1 - i
-        ax.barh(y, v / 1e6, height=0.62, color=V.tone(1 if i < 2 else 0), zorder=3)
+        ax.barh(y, v / 1e6, height=0.62, color=V.fill("coral") if i < 2 else V.rule, zorder=3)
         ax.text(v / 1e6 + 0.12, y, f"{v / 1e6:.1f} million" if v >= 1e5 else f"{v / 1e3:.0f} thousand", va="center", ha="left",
                 fontsize=V.sz["annotation"], color=V.ink)
         ax.text(-0.15, y, name, va="center", ha="right", fontsize=V.sz["annotation"], color=V.ink)

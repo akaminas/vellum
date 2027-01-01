@@ -9,7 +9,7 @@ from matplotlib.ticker import FuncFormatter
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 
 SOURCE = "Quinlan (1993), UCI Machine Learning Repository, Auto MPG data set; via vega-datasets 2.8.0"
-ORIGINS = ("USA", "Europe", "Japan")                     # slot order: teal, terracotta, indigo
+ORIGINS = ("USA", "Europe", "Japan")                     # slot order: jade, coral, violet
 C = load_json("cars.json")
 W = {o: np.array([r["Weight_in_lbs"] for r in C if r["Origin"] == o and r["Weight_in_lbs"]], float) for o in ORIGINS}
 XS = np.linspace(1200, 5400, 400)

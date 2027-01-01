@@ -1,0 +1,112 @@
+# Builds every example on Windows (real Arial, Edge, R, TinyTeX) and keeps the renders as a downloadable artifact.
+# PowerPoint is not on the runner, so slide previews come from LibreOffice.
+name: windows
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}   # the footers name this commit
+      - uses: actions/setup-python@v5
+        id: python
+        timeout-minutes: 5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Python packages
+        id: pip
+        timeout-minutes: 10
+        shell: bash
+        run: set -o pipefail; pip install -r tools/requirements.txt 2>&1 | tee -a setup.log
+      - uses: r-lib/actions/setup-r@v2
+        id: r
+        timeout-minutes: 15
+        with:
+          use-public-rspm: true
+      - name: R packages
+        id: rpkgs
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -o pipefail
+          Rscript -e 'p <- c("ggplot2","scales","ragg","png","jsonlite","mgcv","vegan","ade4"); r <- Sys.getenv("RSPM"); install.packages(p, repos = if (nzchar(r)) r else "https://cloud.r-project.org"); m <- p[!sapply(p, requireNamespace, quietly = TRUE)]; if (length(m)) stop("not installed: ", paste(m, collapse = " "))' 2>&1 | tee -a setup.log
+      - name: Poppler and LibreOffice
+        id: tools
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          choco install poppler libreoffice-fresh -y --no-progress 2>&1 | Tee-Object -Append -FilePath setup.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      # TinyTeX (a small TeX Live): running install-tl ourselves hung at its first package on this runner,
+      # and the MiKTeX package on Chocolatey timed out
+      - uses: r-lib/actions/setup-tinytex@v2
+        id: tinytex
+        timeout-minutes: 15
+      - name: LaTeX packages
+        id: texlive
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          # what the .tex files read (lualatex -recorder), plus the Fira Math font
+          tlmgr install amscls amsfonts amsmath auxhook beamer beamerposter bigintcalc bitset cm epstopdf-pkg etoolbox firamath fontspec fp geometry gettitlestring graphics graphics-cfg graphics-def hycolor hyperref iftex infwarerr intcalc kvdefinekeys kvoptions kvsetkeys l3backend l3kernel l3packages latexconfig lm lm-math ltxcmds lua-uni-algos lualatex-math lualibs luaotfload luatex85 notomath pdfescape pdftexcmds pgf pgfplots qrcode refcount rerunfilecheck standalone stringenc tex-gyre tex-ini-files tools translator type1cm unicode-data unicode-math uniquecounter url xcolor xkeyval 2>&1 | Tee-Object -Append -FilePath setup.log
+          lualatex --version
+      - name: Build everything
+        id: build
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/build_all.py 2>&1 | tee build.log
+      - name: Report failures as annotations
+        if: failure()
+        shell: bash
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          def note(text):
+              print("::error::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+          bad = [k for k, v in json.loads(os.environ["STEPS"]).items() if v["outcome"] == "failure"]
+          note("failed steps: " + ", ".join(bad))
+          read = lambda f: open(f, "rb").read().replace(b"\x00", b"").decode("utf-8", "replace") if os.path.exists(f) else ""
+          fails = [b for b in re.split(r"(?m)^(?=(?:ok  |FAIL) )", read("build.log")) if b.startswith("FAIL")]
+          if not fails:
+              note("setup.log tail:\n" + read("setup.log")[-3000:])
+              if read("build.log"):               # a build cut off by its time limit: the step after the last one listed hung
+                  note("build.log tail:\n" + read("build.log")[-3000:])
+          else:
+              note("failed build steps:\n" + "\n".join(b.splitlines()[0] for b in fails))
+              for block in fails[:8]:                 # GitHub keeps ten annotations a step
+                  note(block[:200] + "\n...\n" + block[-1500:])
+          PY
+      # renders only from a build that succeeded: otherwise docs/ and style/ are the committed files, not Windows output
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: vellum-windows
+          path: |
+            docs/
+            style/
+            build.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: vellum-windows-logs
+          path: |
+            build.log
+            setup.log
+          if-no-files-found: ignore

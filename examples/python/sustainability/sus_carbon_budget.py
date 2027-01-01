@@ -6,7 +6,7 @@ b  the yearly rise of CO2 in the air (difference of complete calendar-year means
    what the ocean and the land took up
 c  the airborne fraction, year by year and as a centred eleven-year mean, with the fraction over the whole period
 d  global surface temperature (GISTEMP v4, against 1880–1900) against cumulative CO2 since 1850, with the least-squares
-   line; the last ten years in terracotta
+   line; the last ten years in coral
 e  yearly CO2 emissions by source since 1850: coal, oil, gas, cement and other industry, land-use change
 
 Data: data/sustainability/co2_mm_mlo.csv (NOAA GML and Scripps), gistemp_v4.csv (NASA GISS), owid-co2.csv (Global Carbon
@@ -144,9 +144,9 @@ def panel_d(V, ax):
 
 
 def panel_e(V, ax):
-    seq = V.sequential["terracotta"]
+    seq = V.sequential["coral"]
     cols = [seq[5], seq[4], seq[2], seq[1]] if V.mode == "light" else [seq[1], seq[2], seq[4], seq[5]]
-    cols = cols + [V.tint("moss")]
+    cols = cols + [V.tint("leaf")]
     base = np.zeros(len(EY))
     tops = []
     for (name, _), col, v in zip(SOURCES, cols, SRC):

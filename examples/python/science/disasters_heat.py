@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from _common import *
 import collections, logging
 from matplotlib.patches import Rectangle
-logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence the Lato fallback lookups
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # silence lookups of fonts that are not installed
 
 SOURCE = "EM-DAT, CRED / UCLouvain; processed by Our World in Data; via vega-datasets 2.8.0"
 DECADES = list(range(1900, 2020, 10))
@@ -37,11 +37,11 @@ def draw(V):
     plt.rcParams["hatch.linewidth"] = 0.8
     im = ax.imshow(np.ma.masked_invalid(L), cmap=V.cmap_gradient("lagoon"), vmin=VMIN, vmax=VMAX, aspect="auto",
                    interpolation="nearest")
-    # no value: the card colour with a terracotta hatch, never a stop of the scale. Numbers stay out of the cells: about a
+    # no value: the card colour with a coral hatch, never a stop of the scale. Numbers stay out of the cells: about a
     # quarter of them fall on stop 6, which reaches 4.5:1 with neither ink nor surface, and the claim is in orders of magnitude
     for i, j in zip(*np.where(np.isnan(M))):
         ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=V.card, edgecolor="none", hatch="////",
-                               hatchcolor=V.tone("terracotta"), lw=0, zorder=1))
+                               hatchcolor=V.tone("coral"), lw=0, zorder=1))
     V.heat_gaps(ax, len(DECADES), len(TYPES))
     ax.set_xticks(range(len(DECADES))); ax.set_xticklabels([f"{d}s" for d in DECADES])
     ax.set_yticks(range(len(TYPES))); ax.set_yticklabels(["Dry mass movement" if t == "Mass movement (dry)" else t for t in TYPES])

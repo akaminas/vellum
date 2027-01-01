@@ -6,18 +6,19 @@
 Commit the inputs (style/, examples/, data/) first: each figure's footer carries the commit it was drawn from, with
 -dirty when the inputs had uncommitted changes.
 """
-import glob, os, subprocess, sys, time
+import glob, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PY = sys.executable
-RSCRIPT = r"C:\Program Files\R\R-4.6.1\bin\Rscript.exe" if os.name == "nt" else "Rscript"
+# Rscript from the PATH; on Windows, where the installer does not add it, the newest version under Program Files
+RSCRIPT = shutil.which("Rscript") or max(glob.glob(r"C:\Program Files\R\R-*\bin\Rscript.exe"), default="Rscript")
 
 steps = [("ecology data", [RSCRIPT, "examples/python/ecology/export_data.R"])]
-for group in ("science", "threed", "colour", "ecology", "sustainability", "maps"):
+for group in ("science", "threed", "colour", "ecology", "sustainability", "maps", "forms", "abstract"):
     scripts = sorted(glob.glob(os.path.join(REPO, "examples", "python", group, "*.py")))
     # helpers start with "_" or "nl_"; fetch_* scripts download data, which is committed, so they are run by hand
     steps += [(f"{group}/{os.path.basename(f)}", [PY, f]) for f in scripts
-              if not os.path.basename(f).startswith(("_", "fetch", "nl_"))]
+              if not os.path.basename(f).startswith(("_", "fetch", "nl_", "pencil_"))]   # pencil_*: a library
 steps += [
     ("report", [PY, "examples/python/report/make_report.py"]),
     ("infographic", [PY, "examples/python/infographic/make_infographics.py"]),

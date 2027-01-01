@@ -1,6 +1,6 @@
 // palette_explorer.js: every colour of the current twin from vellum.json, by job, with the checks the palette passes.
 //
-// Seven neutrals, six families in three steps (tint, tone, deep), four status colours. Each swatch is a button: a click
+// Seven neutrals, six families in four steps (tint, fill, tone, deep), four status colours. Each swatch is a button: a click
 // copies its hex, hover or focus shows its OKLCH coordinates and its contrast on the surface. Below, the checks computed
 // live from the JSON: colour distance between neighbouring tones in slot order (normal vision, protanopia, deuteranopia)
 // and each tone's contrast on the surface and on the card, with the smallest of each against its floor.
@@ -11,7 +11,7 @@ const NEUTRAL_JOBS = {
   rule: "identity line, greyed-out series", muted: "ticks, unit line, footer", secondary: "body text, error bars",
   ink: "titles, claims, labels",
 };
-const STEPS = [["tint", "areas and bands"], ["tone", "lines, dots, bars"], ["deep", "emphasis and text on a tint"]];
+const STEPS = [["tint", "containers and bands"], ["fill", "bars, dots, shapes"], ["tone", "lines"], ["deep", "outlines, text on a tint"]];
 const STATUS_ICON = { good: "✓", warning: "!", serious: "▲", critical: "✕" };
 const FLOOR = { nv: 15, cvd: 8, contrast: 3 };
 
@@ -161,7 +161,7 @@ function draw(node, width, P, S) {
   // ---- neutrals
   let sec = V.el("section", { class: "vpal-sec", "aria-label": "Neutrals" }, plot);
   V.el("p", { class: "vpal-head" }, sec, "Seven neutrals");
-  V.el("p", { class: "vpal-sub" }, sec, "Warm greys on hue 80");
+  V.el("p", { class: "vpal-sub" }, sec, "Lilac greys on hue 300");
   let grid = V.el("div", { class: "vpal-grid vpal-neutrals" }, sec);
   for (const [k, job] of Object.entries(NEUTRAL_JOBS)) {
     const cell = V.el("div", {}, grid);
@@ -172,7 +172,7 @@ function draw(node, width, P, S) {
 
   // ---- six families: columns of tint, tone, deep (rows of three on a phone)
   sec = V.el("section", { class: "vpal-sec", "aria-label": "Six families" }, plot);
-  V.el("p", { class: "vpal-head" }, sec, "Six families, three steps of one hue angle each");
+  V.el("p", { class: "vpal-head" }, sec, "Six families, four steps of one hue angle each");
   V.el("p", { class: "vpal-sub" }, sec, "In slot order");
   const hueOf = (name) => S.families.find((f) => f.name === name).hue;
   if (!narrow) {

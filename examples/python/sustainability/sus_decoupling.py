@@ -19,8 +19,8 @@ NAME = "sus_decoupling"
 C, ISO = owid("owid-co2.csv")
 CONT = continent_of()
 Y0, Y1 = 2005, 2022                       # 2022 is the last year of the Maddison GDP series
-HUE = {"Asia": "teal", "Europe": "terracotta", "North America": "indigo", "Africa": "ochre", "South America": "mauve",
-       "Oceania": "moss"}
+HUE = {"Asia": "jade", "Europe": "coral", "North America": "violet", "Africa": "amber", "South America": "berry",
+       "Oceania": "leaf"}
 cs = [c for c in C if is_country(ISO[c]) and ISO[c] in CONT]
 
 

@@ -1,9 +1,9 @@
 """membrane.py: a graphical abstract of the cell membrane as a fluid mosaic, drawn as a Vellum block to molecular scale.
 
 A slab of membrane 34 x 20 nm, seen in the Vellum 3D view (orthographic, elevation 24 degrees, azimuth -58), cut on two
-faces to show the bilayer. Every part has one family: phospholipid heads in teal, a seven-helix receptor in
-terracotta (cut open by the front face, so it is seen to span the bilayer), a channel in indigo, cholesterol in ochre,
-a peripheral protein in mauve, sugars in moss. Flat colour, no shading, ringed heads and sugars as the style's ringed
+faces to show the bilayer. Every part has one family: phospholipid heads in jade, a seven-helix receptor in
+coral (cut open by the front face, so it is seen to span the bilayer), a channel in violet, cholesterol in amber,
+a peripheral protein in berry, sugars in leaf. Flat colour, no shading, ringed heads and sugars as the style's ringed
 markers. The scene is a schematic, not data; the sizes follow the published structure of fluid bilayers: heads about
 0.8 nm apart, 3.9 nm between the head planes (Nagle and Tristram-Nagle 2000), a helix about 1 nm across.
 """
@@ -108,8 +108,8 @@ def cylinder(V, ax, cx, cy, r, z0, z1, fc, top_fc, z, half=False):
 def draw(V):
     fig = plt.figure(figsize=(7.2, 4.3))
     ax = fig.add_axes([0.0, 0.03, 1.0, 0.80])
-    teal, terra, indigo, ochre, mauve, moss = (V.tone(k) for k in range(6))
-    head_fc = V.tint("teal") if V.mode == "light" else V.tone("teal")
+    jade, terra, violet, amber, berry, leaf = (V.tone(k) for k in range(6))
+    head_fc = V.tint("jade") if V.mode == "light" else V.tone("jade")
     tail = V.rule
     face_fc = V.card if V.mode == "light" else V.grid
     top_fc = V.grid if V.mode == "light" else V.rule
@@ -136,29 +136,29 @@ def draw(V):
         elif kind == "glycan":
             pts, links = sugar_tree(*a)
             sp = P(pts[:, 0], pts[:, 1], pts[:, 2])
-            ax.add_collection(LineCollection([[sp[i], sp[j]] for i, j in links], colors=moss, linewidths=0.9, zorder=z))
-            for q in sp[1:]: ringed(V, ax, q, 0.34, moss, z + 0.0005, lw=0.5)
+            ax.add_collection(LineCollection([[sp[i], sp[j]] for i, j in links], colors=leaf, linewidths=0.9, zorder=z))
+            for q in sp[1:]: ringed(V, ax, q, 0.34, leaf, z + 0.0005, lw=0.5)
             ringed(V, ax, sp[0], R_HEAD, head_fc, z + 0.0004)
         elif kind == "channel":
             cx, cy, r, zt = a
-            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("indigo"), V.card if V.mode == "light" else V.grid, z)
+            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("violet"), V.card if V.mode == "light" else V.grid, z)
             # four subunits and the pore
             for k in range(4):
                 th = np.pi / 4 + k * np.pi / 2
                 seg = P([cx + 0.75 * np.cos(th), cx + r * np.cos(th)], [cy + 0.75 * np.sin(th), cy + r * np.sin(th)], [zt, zt])
                 ax.plot(seg[:, 0], seg[:, 1], color=V.surface, lw=0.8, zorder=z + 0.02)
             pore = P(cx + 0.7 * np.cos(np.linspace(0, 2 * np.pi, 60)), cy + 0.7 * np.sin(np.linspace(0, 2 * np.pi, 60)), zt)
-            ax.add_patch(Polygon(pore, closed=True, fc=indigo, ec="none", zorder=z + 0.03))
+            ax.add_patch(Polygon(pore, closed=True, fc=violet, ec="none", zorder=z + 0.03))
         elif kind == "glyco":
             cx, cy, r, zt = a
-            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("terracotta"), V.card if V.mode == "light" else V.grid, z)
+            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("coral"), V.card if V.mode == "light" else V.grid, z)
             pts, links = sugar_tree(cx, cy, zt, n=11, seed=3)
             sp = P(pts[:, 0], pts[:, 1], pts[:, 2])
-            ax.add_collection(LineCollection([[sp[i], sp[j]] for i, j in links], colors=moss, linewidths=0.9, zorder=z + 0.02))
-            for q in sp[1:]: ringed(V, ax, q, 0.34, moss, z + 0.03, lw=0.5)
+            ax.add_collection(LineCollection([[sp[i], sp[j]] for i, j in links], colors=leaf, linewidths=0.9, zorder=z + 0.02))
+            for q in sp[1:]: ringed(V, ax, q, 0.34, leaf, z + 0.03, lw=0.5)
         elif kind == "receptor":
             cx, cy, r, zt = a
-            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("terracotta"), V.card if V.mode == "light" else V.grid, z, half=True)
+            cylinder(V, ax, cx, cy, r, Z_OUT, zt, V.tint("coral"), V.card if V.mode == "light" else V.grid, z, half=True)
 
     # the cut faces: the front (y = 0) and the right (x = L)
     def face(us, fixed, along):
@@ -186,14 +186,14 @@ def draw(V):
             for du, z0, z1 in ((0.41, Z_OUT - 0.55, Z_OUT - 1.9), (2.87, Z_IN + 0.55, Z_IN + 1.9)):
                 if u + du > us - 0.6: continue
                 seg = pt(np.array([u + du, u + du]), np.array([z0, z1]))
-                ax.plot(seg[:, 0], seg[:, 1], color=ochre, lw=2.4, solid_capstyle="round", zorder=5.3)
+                ax.plot(seg[:, 0], seg[:, 1], color=amber, lw=2.4, solid_capstyle="round", zorder=5.3)
         return poly
 
     face(L, 0.0, "x"); face(D, L, "y")
     # the receptor in section on the front face: helices spanning the bilayer, joined by loops on both sides
     for k, hx in enumerate(RECEPTOR_X):
         a = P(np.array([hx - 0.48, hx + 0.48, hx + 0.48, hx - 0.48]), 0.0, np.array([Z_BOT - 0.6, Z_BOT - 0.6, Z_TOP + 0.6, Z_TOP + 0.6]))
-        ax.add_patch(Polygon(a, closed=True, fc=V.tint("terracotta"), ec=terra, lw=0.7, zorder=5.4))
+        ax.add_patch(Polygon(a, closed=True, fc=V.tint("coral"), ec=terra, lw=0.7, zorder=5.4))
     for k in range(len(RECEPTOR_X) - 1):
         zl = Z_TOP + 0.6 if k % 2 == 0 else Z_BOT - 0.6
         t = np.linspace(0, np.pi, 20)
@@ -203,8 +203,8 @@ def draw(V):
         ax.plot(q[:, 0], q[:, 1], color=terra, lw=1.2, zorder=5.45, solid_capstyle="round")
     # a peripheral protein held on the inner face, under the receptor
     pc = P(10.6, 1.2, Z_BOT - 2.0)
-    ax.add_patch(Ellipse(pc, 5.0, 2.4, angle=-6, fc=V.tint("mauve"), ec=V.surface, lw=0.8, zorder=5.5))
-    ax.add_patch(Ellipse(pc + np.array([1.4, -0.3]), 2.4, 1.6, angle=-6, fc=mauve, ec=V.surface, lw=0.8, zorder=5.55))
+    ax.add_patch(Ellipse(pc, 5.0, 2.4, angle=-6, fc=V.tint("berry"), ec=V.surface, lw=0.8, zorder=5.5))
+    ax.add_patch(Ellipse(pc + np.array([1.4, -0.3]), 2.4, 1.6, angle=-6, fc=berry, ec=V.surface, lw=0.8, zorder=5.55))
 
     # labels: ink text, thin muted leaders, no arrowheads
     def call(xyz, text, dxy, ha="left", va="center"):
