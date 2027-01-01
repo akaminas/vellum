@@ -1,4 +1,4 @@
-# Builds every example on Windows (real Arial, Edge, R, MiKTeX) and keeps the renders as a downloadable artifact.
+# Builds every example on Windows (real Arial, Edge, R, TeX Live) and keeps the renders as a downloadable artifact.
 # PowerPoint is not on the runner, so slide previews come from LibreOffice.
 name: windows
 on:
@@ -39,17 +39,28 @@ jobs:
         run: |
           set -o pipefail
           Rscript -e 'p <- c("ggplot2","scales","ragg","png","jsonlite","mgcv","vegan","ade4"); r <- Sys.getenv("RSPM"); install.packages(p, repos = if (nzchar(r)) r else "https://cloud.r-project.org"); m <- p[!sapply(p, requireNamespace, quietly = TRUE)]; if (length(m)) stop("not installed: ", paste(m, collapse = " "))' 2>&1 | tee -a setup.log
-      - name: MiKTeX, Poppler, LibreOffice
+      - name: Poppler and LibreOffice
         id: tools
         shell: pwsh
         run: |
-          choco install miktex poppler libreoffice-fresh -y --no-progress 2>&1 | Tee-Object -Append -FilePath setup.log
-          $bin = "C:\Program Files\MiKTeX\miktex\bin\x64"
+          choco install poppler libreoffice-fresh -y --no-progress 2>&1 | Tee-Object -Append -FilePath setup.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      # TeX Live from CTAN: the MiKTeX package on Chocolatey times out on this runner
+      - name: TeX Live
+        id: texlive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          curl.exe -sSfL --retry 5 -o install-tl.zip https://mirror.ctan.org/systems/texlive/tlnet/install-tl.zip
+          Expand-Archive install-tl.zip -DestinationPath $env:RUNNER_TEMP\install-tl
+          $installer = Get-ChildItem $env:RUNNER_TEMP\install-tl -Recurse -Filter install-tl-windows.bat | Select-Object -First 1
+          @("selected_scheme scheme-basic", "TEXDIR C:/texlive", "tlpdbopt_install_docfiles 0",
+            "tlpdbopt_install_srcfiles 0") | Set-Content texlive.profile -Encoding ascii
+          & $installer.FullName -no-gui -profile texlive.profile 2>&1 | Tee-Object -Append -FilePath setup.log
+          $bin = "C:\texlive\bin\windows"
           $bin | Out-File -Append -FilePath $env:GITHUB_PATH
-          & "$bin\initexmf.exe" --admin --set-config-value "[MPM]AutoInstall=1"
-          & "$bin\miktex.exe" --admin packages update-package-database
-          foreach ($p in "tex-gyre", "notomath", "firamath") { & "$bin\miktex.exe" --admin packages install $p }
-          exit 0
+          & "$bin\tlmgr.bat" install collection-latexrecommended collection-latexextra collection-pictures collection-luatex collection-fontsrecommended collection-mathscience tex-gyre notomath firamath 2>&1 | Tee-Object -Append -FilePath setup.log
+          & "$bin\lualatex.exe" --version
       - name: Build everything
         id: build
         shell: bash
