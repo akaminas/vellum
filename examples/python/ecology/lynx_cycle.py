@@ -149,7 +149,7 @@ def panel_b(V, ax):
     ax.xaxis.set_minor_locator(NullLocator()); ax.set_xticklabels(["2", "5", "10", "20", "50", "100"])
     ax.set_ylim(0, 66); ax.set_yticks([0, 20, 40, 60])
     ax.set_xlabel("period, years")
-    head(V, ax, "b", f"One period holds {SHARE[K] * 100:.0f} % of the variance", unit="share of variance, %")
+    head(V, ax, "b", f"One period: {SHARE[K] * 100:.0f} % of variance", unit="share of variance, %")
     return pk_ar
 
 
@@ -169,7 +169,7 @@ def panel_c(V, ax, pk_ar):
     ax.tick_params(axis="y", labelcolor=V.secondary)
     ax.set_xlim(8.3, 12.7); ax.set_xticks([9, 10, 11, 12]); ax.set_xlabel("period, years")
     ax.grid(False)
-    head(V, ax, "c", "Three estimates, one period", unit="estimate with 95 % interval")
+    head(V, ax, "c", "Estimates agree", unit="estimate with 95 % interval")
 
 
 def panel_d(V, fig, ax, cax):
@@ -190,7 +190,7 @@ def panel_d(V, fig, ax, cax):
     ax.set_xlim(np.log10(30), np.log10(9000)); ax.set_ylim(np.log10(30), np.log10(9000))
     ax.set_xlabel("lynx two years before")
     ax.grid(True, axis="both")
-    head(V, ax, "d", "The same loop for a century", unit="lynx in year t, log scale")
+    head(V, ax, "d", "One loop, a century", unit="lynx in year t, log scale")
     cb = fig.colorbar(sc, cax=cax); cb.outline.set_visible(False)
     cb.ax.tick_params(size=0, labelsize=V.sz["unit_line"], colors=V.muted); cb.set_ticks([1830, 1880, 1930])
     cax.set_title("year", fontsize=V.sz["unit_line"], color=V.muted, loc="left", pad=4, fontweight="normal")

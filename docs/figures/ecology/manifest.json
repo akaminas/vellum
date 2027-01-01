@@ -1,5 +1,23 @@
 [
  {
+  "id": "bci_infographic",
+  "group": "ecology",
+  "title": "The forest in numbers: 15 of 225 species hold half of Barro Colorado's 21 457 trees",
+  "subtitle": "Portrait infographic, 1080 × 1920: hero number, three tiles, waffle, long tail, grid map, accumulation",
+  "kind": "composite",
+  "form": "infographic: hero number, stat tiles, waffle, bar chart, grid map, accumulation curve",
+  "medium": "infographic",
+  "tool": "matplotlib",
+  "data": "Barro Colorado Island 50-ha plot, 1982 census, Condit et al. (2002), via R vegan::BCI",
+  "script": "examples/python/ecology/bci_infographic.py",
+  "alt": "A portrait infographic about the Barro Colorado Island forest plot: 21 457 trees of 225 species in 50 hectares. 15 species hold half of the trees, 19 species were found once, 7 grow in every hectare. A waffle shows the share of the commonest species, a bar chart the long tail of rare species, a grid map 77 to 109 species per hectare, and an accumulation curve that reaches 225 with estimates of 236 to 246 species in all.",
+  "files": {
+   "light": "figures/ecology/bci_infographic_light.png",
+   "dark": "figures/ecology/bci_infographic_dark.png",
+   "pdf": "figures/ecology/bci_infographic_light.pdf"
+  }
+ },
+ {
   "id": "bci_forest",
   "group": "ecology",
   "title": "Fifteen of 225 tree species hold half of Barro Colorado's 21 457 trees, while 19 were found once",
@@ -16,24 +34,6 @@
    "light": "figures/ecology/bci_forest_light.png",
    "dark": "figures/ecology/bci_forest_dark.png",
    "pdf": "figures/ecology/bci_forest_light.pdf"
-  }
- },
- {
-  "id": "bci_infographic",
-  "group": "ecology",
-  "title": "The forest in numbers: 15 of 225 species hold half of Barro Colorado's 21 457 trees",
-  "subtitle": "Portrait infographic, 1080 × 1920: hero number, three tiles, waffle, long tail, grid map, accumulation",
-  "kind": "composite",
-  "form": "infographic: hero number, stat tiles, waffle, bar chart, grid map, accumulation curve",
-  "medium": "infographic",
-  "tool": "matplotlib",
-  "data": "Barro Colorado Island 50-ha plot, 1982 census, Condit et al. (2002), via R vegan::BCI",
-  "script": "examples/python/ecology/bci_infographic.py",
-  "alt": "A portrait infographic about the Barro Colorado Island forest plot: 21 457 trees of 225 species in 50 hectares. 15 species hold half of the trees, 19 species were found once, 7 grow in every hectare. A waffle shows the share of the commonest species, a bar chart the long tail of rare species, a grid map 77 to 109 species per hectare, and an accumulation curve that reaches 225 with estimates of 236 to 246 species in all.",
-  "files": {
-   "light": "figures/ecology/bci_infographic_light.png",
-   "dark": "figures/ecology/bci_infographic_dark.png",
-   "pdf": "figures/ecology/bci_infographic_light.pdf"
   }
  },
  {

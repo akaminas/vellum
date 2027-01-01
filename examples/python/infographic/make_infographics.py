@@ -349,8 +349,8 @@ def story(F):
     y += max(80 + rh, 88 + uh) + gap
     # 05
     B.append(section(g, y, 48, 5, f"The eight most populous countries, 2015–{last}", "", 0, 12, 24, 17, 24, 36))
-    B.append(box("fig", g.x(0), y + 50, g.w(12), 168, story_multiples(F, g.w(12), 168)))
-    y += 50 + 168 + gap
+    B.append(box("fig", g.x(0), y + 50, g.w(12), 154, story_multiples(F, g.w(12), 154)))
+    y += 50 + 154 + gap - 4
     B.append(footer(g, y, 1920 - 16 - y, F, f"fall = the lower of {base + 1} and {low} minus {base}; {F['n']} countries and "
                     f"territories with an ISO code, {len(F['mapped'])} of them on the map; most populous by Natural Earth estimates."))
     return f'<main class="sheet" style="width:1080px;height:1920px">{"".join(B)}</main>'

@@ -62,7 +62,7 @@ def draw(V):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis("off")
     pt = lambda y, s, **kw: ax.text(0.15, y, s, fontsize=V.sz["panel_title"], fontweight="bold", color=V.ink, va="baseline", **kw)
     # a: the three gradients over their greyscale
-    pt(1.02, "a  Three gradients over their greyscale: the order survives without the hue")
+    pt(1.02, "a  Three gradients: the order survives in greyscale")
     for r, g in enumerate(NAMES):
         y = 1.32 + r * 0.66
         cols = V.gradient(g, 9)
@@ -75,7 +75,7 @@ def draw(V):
     # b, c: lightness and chroma per stop, the three gradients side by side at each stop, dots in the stop colours
     for (y, key, claim, unit, lim, ticks) in (
             (0.95, 0, f"b  Lightness {'falls' if V.mode == 'light' else 'rises'} {N['step']:.2f} per stop", "OKLCH lightness L", (0.25, 1.0), [0.4, 0.6, 0.8, 1.0]),
-            (2.5, 1, f"c  Chroma peaks at {N['cmax']:.3f} mid-way", "OKLCH chroma C", (0, 0.1), [0, 0.05, 0.1])):
+            (2.5, 1, f"c  Chroma peaks at {N['cmax']:.3f} mid-way", "OKLCH chroma C", (0, 1.12 * N["cmax"]), [0, 0.05, 0.1])):
         a = inch_axes(fig, 4.85, y + 0.3, 2.15, 0.8)
         a.plot(np.arange(1, 10), np.mean([N["P"][g][:, key] for g in NAMES], axis=0), color=V.rule, lw=V.thin, zorder=2)
         for k, g in enumerate(NAMES):
@@ -86,7 +86,7 @@ def draw(V):
         a.text(0, 1.04, unit, transform=a.transAxes, fontsize=V.sz["unit_line"], color=V.muted, va="bottom")
     a.set_xlabel("stop, lagoon · ember · shore side by side", fontsize=V.sz["unit_line"])
     # d: one family and the diverging scale
-    pt(4.3, "d  One family orders by lightness; the diverging scale orders from its middle")
+    pt(4.3, "d  One hue orders by lightness; diverging, from the middle")
     for r, (name, cols, note) in enumerate((("jade", V.sequential["jade"], "single-family ramp, seven steps"),
                                             ("diverging", V.diverging, "coral to jade through a neutral on the baseline"))):
         y = 4.6 + r * 0.66
@@ -95,7 +95,7 @@ def draw(V):
         strip(ax, cols, 0.15, y, 4.2, 0.28); strip(ax, [grey(c) for c in cols], 0.15, y + 0.3, 4.2, 0.12)
     # e: complements joined directly
     J, Jc = N["J"], N["Jc"]; m = len(J) // 2
-    ax.text(4.85, 4.3, "e  Complements joined directly go grey", fontsize=V.sz["panel_title"], fontweight="bold", color=V.ink,
+    ax.text(4.85, 4.3, "e  Complements go grey", fontsize=V.sz["panel_title"], fontweight="bold", color=V.ink,
             va="baseline")
     ax.text(4.85, 4.48, "the jade and coral tones interpolated in OKLab", fontsize=V.sz["footer"], color=V.muted, va="baseline")
     strip(ax, J, 4.85, 4.6, 2.15, 0.28, gap=0)
@@ -106,7 +106,7 @@ def draw(V):
                fontsize=V.sz["footer"], color=V.ink)
     a.text(0.4, Jc[0] + 0.008, f"C {Jc[0]:.3f}", fontsize=V.sz["footer"], color=V.muted, va="bottom", ha="left")
     a.text(len(J) - 1.4, Jc[-1] + 0.008, f"C {Jc[-1]:.3f}", fontsize=V.sz["footer"], color=V.muted, va="bottom", ha="right")
-    a.set_xlim(-0.3, len(J) - 0.7); a.set_ylim(-0.05, 0.115); a.set_yticks([0, 0.04, 0.08]); a.set_xticks([])
+    a.set_xlim(-0.3, len(J) - 0.7); a.set_ylim(-0.05, 1.3 * max(Jc)); a.set_yticks([0, 0.1]); a.set_xticks([])
     a.text(0, 1.04, "OKLCH chroma C along the join", transform=a.transAxes, fontsize=V.sz["unit_line"], color=V.muted, va="bottom")
     V.title(fig, "Lightness carries the order, hue adds the range",
             f"Vellum gradients, {V.mode} twin · nine stops each, built in OKLCH · greys of equal luminance computed with colorlab", footer(SOURCE, __file__))

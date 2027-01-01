@@ -140,7 +140,7 @@ def panel_c(V, ax):
                 fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V),
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkB=4))
     first = TOT[OCC == 50].min()
-    ax.annotate(f"{EVERY} species in all 50", (first, 50), xytext=(30, 50), textcoords="data", ha="right", va="center",
+    ax.annotate(f"{EVERY} species in all 50", (first, 50), xytext=(30, 44), textcoords="data", ha="right", va="center",
                 fontsize=V.sz["annotation"], color=V.muted, path_effects=halo(V),
                 arrowprops=dict(arrowstyle="-", color=V.muted, lw=0.5, shrinkB=4))
     ax.set_xscale("log"); ax.set_xlim(0.7, 3000); log_ticks(ax, "x", [1, 10, 100, 1000])
@@ -167,7 +167,7 @@ def panel_d(V, ax):
     ax.set_xlim(0, 61); ax.set_xticks([1, 10, 20, 30, 40, 50]); ax.set_ylim(80, 268); ax.set_yticks([100, 150, 200, 250])
     ax.set_xlabel("hectares sampled")
     missing = (POOL["chao"][0] - NSP, POOL["jack1"][0] - NSP)
-    head(V, ax, "d", f"50 ha still miss {missing[0]:.0f} to {missing[1]:.0f} species", unit="species")
+    head(V, ax, "d", f"50 ha miss {missing[0]:.0f} to {missing[1]:.0f} species", unit="species")
 
 
 def panel_e(V, ax):
@@ -182,7 +182,7 @@ def panel_e(V, ax):
                 va="bottom", fontsize=V.sz["annotation"], color=V.ink, path_effects=halo(V))
     ax.set_xlim(60, 1010); ax.set_xticks([100, 400, 700, 1000]); ax.set_ylim(0.2, 0.76); ax.set_yticks([0.2, 0.4, 0.6])
     ax.set_xlabel("distance between plots, m")
-    head(V, ax, "e", f"Similarity falls from {NEAR:.2f} to {FAR:.2f} with distance", unit="Bray–Curtis similarity · dots: 1 225 pairs")
+    head(V, ax, "e", "Similarity falls with distance", unit="Bray–Curtis similarity · dots: 1 225 pairs")
 
 
 def grid_map(V, fig, ax, cax, Z, cmap, label, ticks, fmt="{:.0f}", outline=None, lim=None, yticks=True):
