@@ -7,10 +7,20 @@ no figure or viewer marker may be left without its content. Prints the problems 
 """
 import html, json, os, re, sys
 from urllib.parse import urlparse, unquote
+import asset_version as assets
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOCS = os.path.join(REPO, "docs")
 problems = []
+
+v = assets.version()
+for path in assets.pages():
+    rel = os.path.relpath(path, DOCS).replace("\\", "/")
+    t = open(path, encoding="utf-8").read()
+    for m in assets.LINK.finditer(t):
+        if not m.group(0).endswith(f'?v={v}"'): problems.append(f"{rel}: stale or missing version on {m.group(2)}")
+    if os.path.dirname(rel) == "" and assets.import_map(v) not in t:
+        problems.append(f"{rel}: import map missing or stale")
 
 for root, _, files in os.walk(DOCS):
     if os.path.relpath(root, DOCS).startswith("dev"): continue

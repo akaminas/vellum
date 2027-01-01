@@ -13,6 +13,7 @@
 
 // On this site vellum.json sits one folder up from the module. Elsewhere, call V.load("path/to/vellum.json") first.
 const SPEC_URL = new URL("../vellum.json", import.meta.url);
+SPEC_URL.search = new URL(import.meta.url).search;        // a version stamp on this module applies to the spec too
 let specPromise = null;
 
 export function load(url) {
